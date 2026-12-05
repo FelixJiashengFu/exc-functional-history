@@ -1,0 +1,88 @@
+{
+ "htmlLang": "de",
+ "kicker": "1927 — 2026 · das fehlende Puzzleteil der DFT",
+ "title": "Eine mathematische Geschichte des Austausch-Korrelations-Funktionals $E_{xc}[\\rho]$",
+ "lede": "Sechs Wege, sechs Zeitachsen, auf einer einzigen Drehscheibe. Wählen Sie einen Weg, und die Scheibe dreht sich dorthin. Klicken Sie auf einen Knoten, und unten erscheint nur dieser. Jedes exakte Ergebnis wird Schritt für Schritt hergeleitet.",
+ "hint": "Scheibe ziehen oder die Tasten ← → benutzen",
+ "footer": "Durchgehend atomare Einheiten. Mit „Skizze“ oder „Argument“ gekennzeichnete Stellen sind keine vollständigen Beweise. Dafür lese man die Originalarbeiten.",
+ "refs": "Literatur",
+ "prev": "Zurück",
+ "next": "Weiter",
+ "routeWord": "Weg",
+ "routes": [
+  {
+   "tab": "Existenz & Definition",
+   "name": "Existenz und rigorose Definition",
+   "q": "Was für ein mathematisches Objekt ist $F[\\rho]$, wo ist es definiert und wie regulär ist es?",
+   "tools": "Werkzeuge: Variationsrechnung, Funktionalanalysis, konvexe Analysis."
+  },
+  {
+   "tab": "Exakte Darstellung",
+   "name": "Exakte Darstellung",
+   "q": "Lässt sich $E_{xc}$ als exakte Formel schreiben, der man sich schrittweise nähern kann?",
+   "tools": "Werkzeuge: Kopplungskonstanten-Integration, Störungstheorie, Fluktuations-Dissipations-Theorem."
+  },
+  {
+   "tab": "Bedingungen & Grenzfälle",
+   "name": "Ungleichungen, Skalierung und Grenzfälle",
+   "q": "Kann man, ohne das Funktional selbst zu kennen, wissen, was es erfüllen muss und was es in Extremfällen ergibt?",
+   "tools": "Werkzeuge: Skalentransformationen, potentialtheoretische Ungleichungen, Ensembles, optimaler Transport."
+  },
+  {
+   "tab": "Konstruktion",
+   "name": "Konstruktion aus Bedingungen",
+   "q": "Wie gut kann eine Näherung werden, wenn man die Ergebnisse der ersten drei Wege als Bauvorschrift nimmt?",
+   "tools": "Werkzeuge: homogenes Elektronengas, Gradientenentwicklung, Interpolation, angemessene Normen."
+  },
+  {
+   "tab": "Quantenrechnen",
+   "name": "Quantenrechnen",
+   "q": "Und wenn man die Formel überspringt und $E_{xc}$ einfach direkt ausrechnet?",
+   "tools": "Werkzeuge: Fermionenkodierungen, VQE, Phasenschätzung, Komplexitätstheorie."
+  },
+  {
+   "tab": "Gesamtbild",
+   "name": "Gesamtbild und offene Probleme",
+   "q": "",
+   "tools": ""
+  }
+ ],
+ "short": {
+  "setup": "Notation",
+  "hk": "HK-Satz",
+  "ks": "Kohn–Sham-Gleichungen",
+  "levy": "Levys Suche",
+  "lieb": "Lieb-Funktional",
+  "ac": "Adiabatische Verbindung",
+  "gl": "Görling–Levy",
+  "pbe0": "Das 1/4 der Hybride",
+  "lo": "Lieb–Oxford",
+  "pplb": "Ableitungs­sprung",
+  "scaling": "Koordinaten­skalierung",
+  "constraints": "Liste der Bedingungen",
+  "sce": "Streng korrelierte Elektronen",
+  "frac": "Gebrochene Ladung & Spin",
+  "ot": "Optimaler Transport",
+  "tf": "Thomas–Fermi",
+  "dirac": "Dirac-Austausch",
+  "ldac": "LDA-Korrelation",
+  "sic": "Selbstwechsel­wirkung",
+  "pbe": "PBE",
+  "ladder": "Jakobsleiter",
+  "scan": "SCAN",
+  "r2scan": "r²SCAN",
+  "rsx": "RSX-r²SCAN",
+  "qc-why": "Zwei Ziele",
+  "jw": "JW & BK",
+  "vqe": "VQE",
+  "qpe": "Phasen­schätzung",
+  "ksinv": "KS-Inversion",
+  "qma": "QMA-Schwere",
+  "qc-papers": "Vier Arbeiten",
+  "qc-ai": "Arbeitsteilung",
+  "routes": "Vier Wege",
+  "status": "Stand",
+  "open": "Offene Probleme",
+  "audit": "Zitatprüfung"
+ }
+}

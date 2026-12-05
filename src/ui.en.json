@@ -1,0 +1,88 @@
+{
+ "htmlLang": "en",
+ "kicker": "1927 — 2026 · the missing piece of DFT",
+ "title": "A mathematical history of the exchange–correlation functional $E_{xc}[\\rho]$",
+ "lede": "Six routes, six timelines, mounted on one dial. Pick a route and the dial turns to it. Click a node and only that node is shown below. Every exact result comes with its derivation, step by step.",
+ "hint": "Drag the dial, or use the ← → keys",
+ "footer": "Atomic units throughout. Passages marked “sketch” or “argument” are not complete proofs. For those, read the original papers.",
+ "refs": "References",
+ "prev": "Previous",
+ "next": "Next",
+ "routeWord": "Route",
+ "routes": [
+  {
+   "tab": "Existence & definition",
+   "name": "Existence and rigorous definition",
+   "q": "What kind of mathematical object is $F[\\rho]$, where is it defined, and how regular is it?",
+   "tools": "Tools: calculus of variations, functional analysis, convex analysis."
+  },
+  {
+   "tab": "Exact representation",
+   "name": "Exact representation",
+   "q": "Can $E_{xc}$ be written as an exact formula that can be approached step by step?",
+   "tools": "Tools: coupling-constant integration, perturbation theory, the fluctuation–dissipation theorem."
+  },
+  {
+   "tab": "Constraints & limits",
+   "name": "Inequalities, scaling and limits",
+   "q": "Without knowing the functional itself, can we know what it must satisfy and what it equals in extreme cases?",
+   "tools": "Tools: scaling transformations, potential-theoretic inequalities, ensembles, optimal transport."
+  },
+  {
+   "tab": "Construction",
+   "name": "Construction from constraints",
+   "q": "Taking the results of the first three routes as a design specification, how good an approximation can be built?",
+   "tools": "Tools: the uniform electron gas, gradient expansions, interpolation, appropriate norms."
+  },
+  {
+   "tab": "Quantum computing",
+   "name": "Quantum computing",
+   "q": "What if we skip the formula and just compute $E_{xc}$ directly?",
+   "tools": "Tools: fermion encodings, VQE, phase estimation, complexity theory."
+  },
+  {
+   "tab": "Big picture",
+   "name": "The big picture and open problems",
+   "q": "",
+   "tools": ""
+  }
+ ],
+ "short": {
+  "setup": "Notation",
+  "hk": "HK theorem",
+  "ks": "Kohn–Sham equations",
+  "levy": "Levy constrained search",
+  "lieb": "Lieb functional",
+  "ac": "Adiabatic connection",
+  "gl": "Görling–Levy",
+  "pbe0": "The 1/4 in hybrids",
+  "lo": "Lieb–Oxford",
+  "pplb": "Derivative discontinuity",
+  "scaling": "Coordinate scaling",
+  "constraints": "List of constraints",
+  "sce": "Strictly correlated electrons",
+  "frac": "Fractional charge & spin",
+  "ot": "Optimal transport",
+  "tf": "Thomas–Fermi",
+  "dirac": "Dirac exchange",
+  "ldac": "LDA correlation",
+  "sic": "Self-interaction correction",
+  "pbe": "PBE",
+  "ladder": "Jacob's ladder",
+  "scan": "SCAN",
+  "r2scan": "r²SCAN",
+  "rsx": "RSX-r²SCAN",
+  "qc-why": "Two goals",
+  "jw": "JW & BK mappings",
+  "vqe": "VQE",
+  "qpe": "Phase estimation",
+  "ksinv": "KS inversion",
+  "qma": "QMA-hardness",
+  "qc-papers": "Four papers",
+  "qc-ai": "Division of labour",
+  "routes": "Four routes",
+  "status": "Status table",
+  "open": "Open problems",
+  "audit": "Citation check"
+ }
+}
