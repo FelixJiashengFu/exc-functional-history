@@ -357,7 +357,7 @@ Die Korrelation wird vollständig abgeschaltet. Die seltsam aussehende Form von 
 [[6]]</li>
 <li><b>Bestandsaufnahme.</b>Alle vier Zahlen haben eine Herkunft: $\gamma$ aus dem Elektronengas hoher Dichte, $\beta$ aus der Gradientenentwicklung, $\mu$ aus der linearen Antwort, $\kappa$ aus Lieb–Oxford. Kein Molekül war an dem Vorgang beteiligt.</li>
 </ol></details>
-<p>Schon vor PBE hatten Langreth–Mehl (1983) und Perdew–Wang (1986, 1991) das Loch der Gradientenentwicklung im Ortsraum abgeschnitten, sodass es die Summenregeln wieder erfüllte. Das ist der Ursprung der GGA. Beckes B88-Austausch und die LYP-Korrelation von Lee, Yang und Parr aus derselben Zeit enthalten angepasste Parameter. Sie gehören zur empirischen Route und sind in der Chemie weiterhin sehr verbreitet, liegen aber nicht auf der Hauptlinie dieser Seite.</p>
+<p>Schon vor PBE hatten Langreth–Mehl (1983) und Perdew–Wang (1986, 1991) das Loch der Gradientenentwicklung im Ortsraum abgeschnitten, sodass es die Summenregeln wieder erfüllte. Das ist der Ursprung der GGA. Beckes B88-Austausch und die LYP-Korrelation von Lee, Yang und Parr aus derselben Zeit enthalten angepasste Parameter. Sie gehören zur empirischen Route und sind in der Chemie weiterhin sehr verbreitet. Aus dem Festlegen von Parametern durch Daten sind später die <a href="#ml-fit">maschinell gelernten Funktionale</a> hervorgegangen, die auf dieser Seite einen eigenen Weg haben.</p>
 </section>
 
 <section id="pbe0" y="1993–1996" tag="Eine Anwendung der adiabatischen Verbindung" who="A. D. Becke (1993); J. P. Perdew, M. Ernzerhof, K. Burke (1996)">
@@ -641,13 +641,253 @@ Die Stationaritätsbedingung lautet genau „die Kohn–Sham-Dichte ist gleich d
 <tr><td>Quantenrechnen</td><td>Datenpunkte $(\rho,E_{xc})$ für stark korrelierte Systeme, die klassische Methoden nicht genau berechnen können</td><td>Ein universelles Funktional; Effizienz im schlimmsten Fall</td></tr>
 <tr><td>Maschinelles Lernen</td><td>Verdichtung teurer Datenpunkte zu einer billigen Näherung $E_{xc}^{NN}[\rho;\theta]\approx E_{xc}[\rho]$</td><td>Garantien für die Extrapolation jenseits der Trainingsverteilung</td></tr>
 </table></div>
-<p>Derzeit werden Neuronalnetz-Funktionale wie Skala überwiegend mit Daten aus klassischen hochgenauen Methoden wie CCSD(T) trainiert, und gerade diese Methoden sind bei stark korrelierten Systemen unzuverlässig. Wenn fehlertolerante Quantencomputer diese Daten eines Tages liefern können und die <a href="#constraints">Liste der exakten Bedingungen</a> die Form des Netzes einschränkt, könnte eine neue Generation von Funktionalen entstehen. Dieses Grenzgebiet wird oft Quanten-Maschinenlernen für DFT genannt.</p>
+<p>Derzeit werden Neuronalnetz-Funktionale wie <a href="#ml-skala">Skala</a> überwiegend mit Daten aus klassischen hochgenauen Methoden wie CCSD(T) trainiert, und gerade diese Methoden sind bei stark korrelierten Systemen unzuverlässig. Wenn fehlertolerante Quantencomputer diese Daten eines Tages liefern können und die <a href="#constraints">Liste der exakten Bedingungen</a> die Form des Netzes einschränkt, könnte eine neue Generation von Funktionalen entstehen. Dieses Grenzgebiet wird oft Quanten-Maschinenlernen für DFT genannt.</p>
 <p>Sein heutiger Stand sollte genau beschrieben werden: Es gibt kein universelles exaktes Funktional, kein allgemeiner Quantenvorteil ist nachgewiesen, und der <a href="#qma">QMA-Satz</a> zeigt, dass das Ziel „universell und effizient und exakt“ selbst unerreichbar ist. Erreichbar ist das Ziel „genau genug auf dem chemisch wichtigen Teil des Dichteraums“, und das ist eine empirische Frage. Man muss es bauen und nachsehen.</p>
+</section>
+
+<section id="ml-why" y="Ausgangspunkt" tag="" who="">
+<h3>Die Suche nach dem Funktional als Regressionsproblem</h3>
+<p>Die bisherigen Wege fragen alle, was das exakte Funktional erfüllen muss. Der Weg des maschinellen Lernens stellt eine andere Frage: Wenn sich keine Formel hinschreiben lässt, kann man dann eine hinreichend flexible Funktionenfamilie vorgeben und die Daten auswählen lassen?</p>
+<div class="thm"><b>Problemstellung</b>　Man nehme eine parametrisierte Familie von Funktionalen $E_{xc}^{\theta}[\rho]$ und einen Satz von Referenzdaten aus hochgenauen Wellenfunktionsmethoden. Training heißt, das Problem
+[[1]]
+zu lösen. Dabei ist $\Delta E_i$ meist eine Reaktions- oder Atomisierungsenergie und keine Gesamtenergie. Die Punkte stehen für Dichteterme, Potentialterme und Regularisierer, die hinzukommen können.</div>
+<p>Jedes maschinell gelernte Funktional muss drei Fragen beantworten. Die folgenden Abschnitte lassen sich alle entlang dieser drei Fragen lesen:</p>
+<ol>
+<li><b>Was das Modell sieht.</b>Die Eingabemerkmale legen fest, auf welcher Sprosse der <a href="#ladder">Jakobsleiter</a> es steht: nur $\rho$, oder zusätzlich $\nabla\rho$, $\tau$, exakter Austausch, oder nichtlokale Merkmale, die das Netz selbst lernt.</li>
+<li><b>Was fest eingebaut ist.</b>Welche <a href="#constraints">exakten Bedingungen</a> die Architektur garantiert und welche man sich nur von den Daten erhoffen kann.</li>
+<li><b>Womit trainiert wird.</b>Nur mit Energien oder auch mit Dichten; ausgewertet auf festen Dichten oder auf selbstkonsistenten.</li>
+</ol>
+<details class="deriv" open><summary>Herleitung<span>warum fast jedes Modell als Verstärkungsfaktor geschrieben wird</span></summary>
+<ol class="steps">
+<li><b>Die Form.</b>
+[[2]]
+Dabei ist $\mathbf x$ ein Satz dimensionsloser Merkmale, etwa der reduzierte Gradient $s=|\nabla\rho|/\big(2(3\pi^2)^{1/3}\rho^{4/3}\big)$ und das $\alpha$ von <a href="#scan">SCAN</a>. Das Netz ist nur für $F_\theta$ zuständig.</li>
+<li><b>Die Merkmale sind unter gleichmäßiger Skalierung invariant.</b>Sei $\rho_\gamma(\mathbf r)=\gamma^3\rho(\gamma\mathbf r)$. Dann gilt $\nabla\rho_\gamma(\mathbf r)=\gamma^4(\nabla\rho)(\gamma\mathbf r)$ und $\rho_\gamma^{4/3}(\mathbf r)=\gamma^4\rho^{4/3}(\gamma\mathbf r)$, also $s_\gamma(\mathbf r)=s(\gamma\mathbf r)$. Ebenso $\alpha_\gamma(\mathbf r)=\alpha(\gamma\mathbf r)$.</li>
+<li><b>Damit gilt die Skalierungsrelation des Austauschs automatisch.</b>Hängt $F_\theta$ nur von diesen Merkmalen ab, so setze man ein und substituiere $\mathbf u=\gamma\mathbf r$:
+[[3]]
+Genau das verlangen <a href="#scaling">Levy und Perdew</a> von der Austauschenergie. Es gilt für beliebige Werte der Netzgewichte. Die Bedingung steckt in der Architektur und verbraucht keinerlei Daten.</li>
+<li><b>Bei der Korrelation geht das nicht.</b>Die Korrelationsenergie erfüllt $E_c[\rho_\gamma]=\gamma E_c[\rho]$ nicht, also muss das $F_\theta$ des Korrelationsteils zusätzlich von der dimensionsbehafteten Größe $r_s$ abhängen. Auch deshalb teilen viele Modelle Austausch und Korrelation auf zwei Netze auf.</li>
+</ol></details>
+<p>Dieser Weg steht nicht im Gegensatz zur <a href="#pbe">Konstruktion durch Erfüllen von Bedingungen</a>. PBE legt mit vier Bedingungen vier Zahlen fest, und es bleibt kein Freiheitsgrad übrig. Ein neuronales Netz hat Hunderttausende von Freiheitsgraden, Bedingungen können nur einen kleinen Teil davon festnageln, der Rest hängt an den Daten. Der Unterschied zwischen beiden liegt im Verhältnis von Freiheitsgraden zu Bedingungen.</p>
+</section>
+
+<section id="ml-fit" y="1996–2017" tag="Vorgeschichte" who="A. D. Becke; D. J. Tozer, V. E. Ingamells, N. C. Handy; N. Mardirossian, M. Head-Gordon; M. G. Medvedev et al.">
+<h3>Vorgeschichte: kleinste Quadrate, das erste neuronale Netz und eine Warnung</h3>
+<p>Ein Funktional mit Daten festzulegen ist keine Erfindung der Deep-Learning-Ära. Die empirische Route, die im <a href="#pbe">PBE-Abschnitt</a> erwähnt wird, ist mathematisch gesehen maschinelles Lernen mit sehr wenigen Parametern.</p>
+<div class="tbl"><table>
+<tr><th>Jahr</th><th>Arbeit</th><th>Vorgehen</th></tr>
+<tr><td class="num">1996</td><td>Tozer, Ingamells, Handy</td><td>Gilt meist als erste Arbeit, die das Austausch-Korrelations-Potential durch ein neuronales Netz darstellt: $v_{xc}$ aus hochgenauen Dichten gewinnen und dann mit einem Netz anpassen</td></tr>
+<tr><td class="num">1997</td><td>Becke, B97</td><td>Den Verstärkungsfaktor in eine Potenzreihe entwickeln und 10 lineare Koeffizienten per kleinste Quadrate an thermochemische Daten anpassen</td></tr>
+<tr><td class="num">2016</td><td>Mardirossian, Head-Gordon, ωB97M-V</td><td>Kombinatorischer Entwurf: aus rund zehn Milliarden Kandidaten eine Form mit 12 Parametern auswählen</td></tr>
+<tr><td class="num">2017</td><td>Medvedev et al.</td><td>Zeigen, dass die angepassten Energien immer besser wurden, während die Dichten schlechter wurden</td></tr>
+</table></div>
+<details class="deriv" open><summary>Herleitung<span>die geschlossene Lösung der linearen Anpassung, und warum sie die Dichte nicht im Griff hat</span></summary>
+<ol class="steps">
+<li><b>Die Form von B97.</b>
+[[1]]
+Die Variable $u$ bildet $s\in[0,\infty)$ auf ein endliches Intervall ab, damit die Potenzreihe bei großen Gradienten nicht divergiert.</li>
+<li><b>Normalgleichungen.</b>Auf festen Dichten ist die Energie linear in den Koeffizienten: $E_i=\sum_kA_{ik}c_k$ mit $A_{ik}=\int\rho_i\,\varepsilon_x^{unif}u^k\,d\mathbf r$. Man leite $\sum_iw_i(E_i-b_i)^2$ ab und setze das Ergebnis null:
+[[2]]
+Eine Iteration ist nicht nötig, ein einziger Schritt linearer Algebra liefert das globale Optimum. Becke stellte fest, dass der Anpassungsfehler für $m$ über 2 weiter sinkt, der Verstärkungsfaktor aber unphysikalisch zu oszillieren beginnt. Das ist Überanpassung.</li>
+<li><b>Energiedaten können die Ableitung nicht festlegen.</b>Der Trainingssatz bestehe aus endlich vielen Dichten $\rho_1,\dots,\rho_M$. Man wähle beliebige Gewichtsfunktionen $g_i(\mathbf r)$ und setze
+[[3]]
+Für jede Trainingsdichte ist $\Delta E[\rho_j]=0$. Addiert man $\Delta E$ zum Funktional, ändert sich also kein Trainingsfehler. Die Funktionalableitung bei $\rho_j$ ist aber
+[[4]]
+und im Allgemeinen nicht null.</li>
+<li><b>Folge.</b>Die Dichte wird über die Kohn–Sham-Gleichungen von $v_{xc}=\delta E_{xc}/\delta\rho$ bestimmt. Ein Funktional, das nur an Energien auf festen Dichten angepasst wurde, kann alle Energien richtig und das Potential falsch haben, und dann ist auch die selbstkonsistent berechnete Dichte falsch.</li>
+</ol></details>
+<p>Medvedev, Bushmarinov, Sun, Perdew und Lyssenko machten 2017 aus den Schritten 3 und 4 ein Messergebnis. Sie verglichen die Dichten einer Reihe von Atomen und Ionen und fanden: Bis Anfang der 2000er Jahre wurden Energien und Dichten der Funktionale gemeinsam besser; danach wurden stark parametrisierte Funktionale in der Energie weiter besser, in der Dichte aber schlechter. Der Titel der Arbeit lautet „Density functional theory is straying from the path toward the exact functional“. Jedes der folgenden maschinell gelernten Funktionale muss sich dieser Warnung stellen.</p>
+</section>
+
+<section id="ml-krr" y="2012" tag="Kernmethoden" who="J. C. Snyder, M. Rupp, K. Hansen, K.-R. Müller, K. Burke">
+<h3>Das erste wirklich „gelernte“ Dichtefunktional</h3>
+<p>Snyder und Mitarbeiter wählten ein exakt lösbares Spielzeugsystem: $N$ nicht wechselwirkende spinlose Fermionen in einem eindimensionalen Kasten, mit einem äußeren Potential aus drei Gauß-Mulden. Gelernt wird die nicht wechselwirkende kinetische Energie $T_s[n]$, also genau die Größe, die <a href="#tf">Thomas und Fermi</a> mehr als achtzig Jahre zuvor nähern wollten. Das ist nicht $E_{xc}$, aber es war der erste Nachweis, dass sich ein Funktional ohne Herleitung direkt aus Beispielen lernen lässt.</p>
+<div class="thm"><b>Modell</b>　Die Dichte wird auf einem Gitter zu einem Vektor $\mathbf n$ diskretisiert, und man verwendet Kernel-Ridge-Regression
+[[1]]
+Die Originalarbeit enthält zusätzlich einen Normierungsfaktor, die mittlere kinetische Energie. Er ist hier in $\alpha_j$ aufgenommen.</div>
+<details class="deriv" open><summary>Herleitung<span>geschlossene Lösung, erstaunliche Genauigkeit, miserable Ableitung</span></summary>
+<ol class="steps">
+<li><b>Geschlossene Lösung für die Koeffizienten.</b>Man minimiere $\|\mathbf K\boldsymbol\alpha-\mathbf T\|^2+\lambda\,\boldsymbol\alpha^{\!\top}\mathbf K\boldsymbol\alpha$ mit $K_{ij}=k(\mathbf n_i,\mathbf n_j)$. Ableiten nach $\boldsymbol\alpha$ ergibt
+[[2]]
+Die Gaußsche Kernmatrix ist positiv definit, der Faktor $\mathbf K$ links lässt sich also kürzen.</li>
+<li><b>Genauigkeit.</b>Für $N=1$ und 100 Trainingsdichten beträgt der mittlere absolute Fehler auf dem Testsatz 0.15 kcal/mol; mit 200 sinkt auch der maximale Fehler unter 1 kcal/mol. Die lokale Näherung liegt beim selben System um 217 kcal/mol daneben.</li>
+<li><b>Die Ableitung.</b>Eine selbstkonsistente Rechnung braucht die Funktionalableitung. Man bilde den Gradienten des Modells mit $\partial k(\mathbf n_j,\mathbf n)/\partial\mathbf n=(\mathbf n_j-\mathbf n)\,k/\sigma^2$:
+[[3]]
+Laut der Arbeit „oszilliert“ sie gegenüber der exakten Kurve „wild“, und mehr Trainingsbeispiele helfen nicht.</li>
+<li><b>Warum.</b>Das äußere Potential hat nur 9 Parameter, die Trainingsdichten liegen also auf einer höchstens 9-dimensionalen Mannigfaltigkeit im 500-dimensionalen Gitterraum. Auf der Mannigfaltigkeit ist das Modell durch Daten festgelegt, in den dazu senkrechten Richtungen ist es völlig frei, und die Komponenten des Gradienten in diesen Richtungen sind Rauschen. Das ist <a href="#ml-fit">Schritt 3 der Vorgeschichte</a> in konkreter Gestalt.</li>
+<li><b>Abhilfe.</b>Man nehme die $m$ Trainingsdichten, die $\mathbf n$ am nächsten liegen, führe eine Hauptkomponentenanalyse ihrer Differenzen durch, behalte die ersten $\ell$ Richtungen und erhalte so einen Projektor $\mathbf P_{m,\ell}(\mathbf n)$. Der Gradientenabstieg läuft nur in diesem Unterraum:
+[[4]]
+Mit $m=30$ und $\ell=5$ beträgt der Fehler auf selbstkonsistenten Dichten 3.0 kcal/mol. Das ist etwa 20-mal mehr als auf exakten Dichten, aber immer noch brauchbar.</li>
+</ol></details>
+<p>Die Lehre aus dieser Arbeit ist wichtiger als ihre Zahlen: <b>Der Wert eines Funktionals ist leicht zu lernen, seine Ableitung schwer</b>. Der methodische Fortschritt des folgenden Jahrzehnts besteht zum großen Teil darin, auch die Ableitung verlässlich zu machen.</p>
+</section>
+
+<section id="ml-hk" y="2017" tag="Ohne Funktionalableitung" who="F. Brockherde, L. Vogt, L. Li, M. E. Tuckerman, K. Burke, K.-R. Müller">
+<h3>An den Kohn–Sham-Gleichungen vorbei: die Hohenberg–Kohn-Abbildung direkt lernen</h3>
+<p>Wenn die Ableitung schwer zu lernen ist, leitet man eben nicht ab. Der <a href="#hk">HK-Satz</a> besagt, dass das äußere Potential die Grundzustandsdichte eindeutig bestimmt. Es gibt also eine Abbildung $v\mapsto n[v]$. Brockherde und Mitarbeiter lernen diese Abbildung direkt und danach eine zweite Abbildung $n\mapsto E$. Im ganzen Verfahren wird nirgends über Dichten minimiert, und deshalb braucht man keine Funktionalableitung.</p>
+<div class="thm"><b>Zwei Abbildungen</b>
+[[1]]
+Die Dichte wird nach Basisfunktionen $\phi_l$ entwickelt, und jeder Entwicklungskoeffizient wird mit einer eigenen Kernel-Ridge-Regression gelernt.</div>
+<details class="deriv" open><summary>Herleitung<span>warum der Fehler beherrschbar bleibt</span></summary>
+<ol class="steps">
+<li><b>Die Abbildung ist wohldefiniert.</b>Für einen nicht entarteten Grundzustand liefert die Schrödinger-Gleichung zu gegebenem $v$ ein eindeutiges $n[v]$. Also ist $v\mapsto n$ eine gewöhnliche Funktion, und überwachtes Lernen ist anwendbar.</li>
+<li><b>Beim exakten Funktional geht ein Dichtefehler erst in zweiter Ordnung in die Energie ein.</b>Sei $n$ der Minimierer von $E_v[n]=F[n]+\int vn$ und $\delta n$ eine kleine teilchenzahlerhaltende Abweichung. Die Euler–Lagrange-Gleichung $\delta F/\delta n+v=\mu$ ergibt
+[[2]]</li>
+<li><b>Die gelernte Energieabbildung hat diesen Schutz nicht.</b>$E^{\rm ML}$ ist nicht variationell, und sein eigener Regressionsfehler geht direkt in die Energie ein. Dieser Fehler tritt aber innerhalb der Trainingsverteilung auf und lässt sich durch mehr Beispiele drücken. Eine Iteration auf einem verrauschten Gradienten kommt nicht vor.</li>
+</ol></details>
+<p>Geprüft wurde das Verfahren an H₂, H₂O sowie an Molekülen wie Benzol, Ethan und Malonaldehyd, und mit den gelernten Abbildungen wurde eine Molekulardynamik des intramolekularen Protonentransfers in Malonaldehyd gerechnet. Der Preis ist ebenso klar: Die Abbildungen werden <b>für jedes Molekül einzeln trainiert</b>, mit den äußeren Potentialen dieses Moleküls bei verschiedenen Geometrien als Eingabe. Das ist ein effizienter Interpolator einer Potentialfläche und kein universelles Funktional. Das Ziel der Universalität kam erst wieder auf, als neuronale Netze in den Kohn–Sham-Rahmen zurückkehrten.</p>
+</section>
+
+<section id="ml-nn" y="2019–2021" tag="Neuronalnetz-Funktionale" who="R. Nagai, R. Akashi, O. Sugino; S. Dick, M. Fernandez-Serra; Y. Chen, L. Zhang, H. Wang, W. E">
+<h3>Neuronale Netze kehren in die Kohn–Sham-Gleichungen zurück</h3>
+<p>Der nächste Schritt lässt ein Netz die Energiedichte ausgeben und setzt es wirklich in eine selbstkonsistente Rechnung ein. Das Hindernis ist wieder die Ableitung, und die Lösung kommt diesmal aus dem Deep Learning selbst: Backpropagation liefert genau die partiellen Ableitungen, die die Funktionalableitung braucht.</p>
+<div class="thm"><b>Ergebnis</b>　Sei $E_{xc}^{\theta}=\int e_\theta(\rho,\sigma,\tau)\,d\mathbf r$ mit $\sigma=|\nabla\rho|^2$ und $\tau=\frac12\sum_i|\nabla\phi_i|^2$. Dann ist der Beitrag zur Kohn–Sham-Matrix
+[[1]]
+Alle drei partiellen Ableitungen ergeben sich aus einem einzigen Rückwärtsdurchlauf.</div>
+<details class="deriv" open><summary>Herleitung<span>vier Schritte</span></summary>
+<ol class="steps">
+<li><b>Variation der Dichte.</b>Bei $\rho\to\rho+\delta\rho$ ist $\delta\sigma=2\nabla\rho\cdot\nabla\delta\rho$, also
+[[2]]</li>
+<li><b>Partielle Integration liefert das Potential.</b>Man wälze den Gradienten im zweiten Term nach vorn:
+[[3]]
+Das verlangt zweite Ableitungen von $e$. Programme gehen in der Praxis nicht so vor, sondern verwenden direkt die schwache Form aus Schritt 1.</li>
+<li><b>Die schwache Form ist das Matrixelement.</b>In einer Basis ist $\rho=\sum_{\mu\nu}P_{\mu\nu}\chi_\mu\chi_\nu$ und damit $\partial\rho/\partial P_{\mu\nu}=\chi_\mu\chi_\nu$. Setzt man $\delta\rho=\chi_\mu\chi_\nu$ in Schritt 1 ein, erhält man die ersten beiden Terme des Ergebnisses. $\tau=\frac12\sum_{\mu\nu}P_{\mu\nu}\nabla\chi_\mu\cdot\nabla\chi_\nu$ liefert den dritten.</li>
+<li><b>Zusammenhang mit dem automatischen Differenzieren.</b>Das Netz bildet an jedem Gitterpunkt $(\rho,\sigma,\tau)$ auf $e_\theta$ ab. Automatisches Differenzieren im Rückwärtsmodus berechnet die drei partiellen Ableitungen in einem Durchlauf, mit Kosten von der Größenordnung einer Vorwärtsauswertung. Jedes differenzierbare Netz bringt also automatisch ein brauchbares $v_{xc}$ mit.</li>
+</ol></details>
+<div class="tbl"><table>
+<tr><th>Arbeit</th><th>Was gelernt wird</th><th>Merkmale</th></tr>
+<tr><td>Nagai–Akashi–Sugino (Preprint 2019, veröffentlicht 2020)</td><td>Das gesamte $E_{xc}$, über die Netzarchitektur wahlweise mit nichtlokalen Termen</td><td>Mit nur wenigen kleinen Molekülen trainiert und dennoch auf mehr als hundert Moleküle übertragbar, mit einer Genauigkeit wie gängige Funktionale. Die Funktionalableitung kommt aus der Backpropagation</td></tr>
+<tr><td>NeuralXC (Dick, Fernandez-Serra, 2020)</td><td>Eine Korrektur auf PBE, $E=E_{\rm PBE}+E_{\rm ML}$</td><td>Die Dichte wird auf atomzentrierte Basisfunktionen projiziert, aus den Koeffizienten werden rotationsinvariante Deskriptoren gebildet und in ein Netz gegeben. Ziel sind CCSD(T)-Energien</td></tr>
+<tr><td>DeePKS (Chen, Zhang, Wang, E, 2021)</td><td>Eine Korrektur auf ein Basisfunktional</td><td>Die Deskriptoren sind Eigenwerte projizierter Dichtematrizen, Training und selbstkonsistente Rechnung wechseln sich ab, und die Labels umfassen Energien und Kräfte</td></tr>
+</table></div>
+<p>Das Potential von NeuralXC passt in eine Zeile. Rohmaterial der Deskriptoren sind die Projektionskoeffizienten $c_{nlm}=\int\rho\,\psi_{nlm}\,d\mathbf r$, und die Kettenregel ergibt</p>
+[[4]]
+<p>Das Potential liegt automatisch in dem glatten Raum, den die Basisfunktionen aufspannen, und das Rauschproblem von Snyder ist verschwunden. Die Ergebnisse der Autoren für Wasser: Der quadratische Mittelwert des Fehlers der Monomerenergie sinkt von 61 meV bei PBE auf 1.8 meV, und das Dipolmoment verbessert sich von 1.814 D auf 1.851 D (Experiment: 1.855 D). Sie sagen aber auch ausdrücklich, dass solche Funktionale auf die Klasse der Trainingssysteme zugeschnitten und nicht universell sind.</p>
+</section>
+
+<section id="ml-diff" y="2021" tag="Ende-zu-Ende-Training" who="L. Li, S. Hoyer, R. Pederson, R. Sun, E. D. Cubuk, P. Riley, K. Burke; M. F. Kasim, S. M. Vinko; S. Dick, M. Fernandez-Serra">
+<h3>Differenzierbares Kohn–Sham: die selbstkonsistente Iteration im Training</h3>
+<p>Zwischen dem Training auf festen Dichten und dem Einsatz in einer selbstkonsistenten Rechnung klafft eine Lücke: Im Training bekommt das Funktional Dichten vorgesetzt, die jemand anderes berechnet hat, im Einsatz muss es die Dichte selbst finden. 2021 schlossen drei Gruppen unabhängig voneinander diese Lücke, indem sie die gesamte Kohn–Sham-Rechnung differenzierbar machten.</p>
+<div class="thm"><b>Zwei Gradientenformeln</b>　Die selbstkonsistente Dichte sei der Fixpunkt $\rho^\star=G(\rho^\star,\theta)$, wobei $G$ für den Schritt „Potential aus der Dichte bilden, Eigenwertproblem lösen, Orbitale besetzen“ steht. Dann gilt
+[[1]]</div>
+<details class="deriv" open><summary>Herleitung<span>vier Schritte</span></summary>
+<ol class="steps">
+<li><b>Der Gradient der Energie muss nicht durch die selbstkonsistente Iteration hindurch.</b>Die selbstkonsistente Lösung ist ein stationärer Punkt des Gesamtenergiefunktionals bei fester Teilchenzahl: $\delta E^{\theta}/\delta\rho\,|_{\rho^\star}=\mu$. Nach der Kettenregel ist
+[[2]]
+Die Teilchenzahl hängt nicht von $\theta$ ab, der zweite Term verschwindet also. In $E^\theta$ hängt nur $E_{xc}^\theta$ explizit von $\theta$ ab. Das ist der Hellmann–Feynman-Satz für einen Parameter.</li>
+<li><b>Der Gradient der Dichte braucht lineare Antwort.</b>Man bilde die totale Ableitung der Fixpunktgleichung:
+[[3]]
+Umstellen ergibt die zweite Formel des Ergebnisses. $(\mathbf I-\partial G/\partial\rho)^{-1}$ ist der Antwortoperator des selbstkonsistenten Feldes, derselbe wie in den gekoppelt gestörten Kohn–Sham-Gleichungen.</li>
+<li><b>Die Alternative: die Iteration ausrollen.</b>Li und Mitarbeiter verwenden die implizite Formel nicht. Sie fassen $K$ Iterationsschritte (samt Dichtemischung) als Rechengraphen mit $K$ Schichten auf und führen die Backpropagation durch jeden Schritt. Die Verlustfunktion ist
+[[4]]
+Der Energieterm bewertet jeden Schritt der Iterationsbahn. Das Netz lernt deshalb, die Startdichte zur richtigen Lösung zu führen.</li>
+<li><b>Warum das regularisiert.</b>Beim Training auf festen Dichten muss das Netz nur auf den Trainingsdichten die richtigen Werte liefern. In der selbstkonsistenten Iteration muss es außerdem dafür sorgen, dass die richtige Dichte ein Fixpunkt der Iteration ist. Das schränkt zugleich die Ableitung des Funktionals in der Nähe der Trainingsdichten ein und schließt genau die Lücke aus <a href="#ml-fit">Schritt 3 der Vorgeschichte</a>.</li>
+</ol></details>
+<p>Die Wirkung ist deutlich. Li und Mitarbeiter verwendeten ein eindimensionales H₂-Modell mit DMRG-Ergebnissen als Referenz: Mit nur zwei Kernabständen als Trainingsdaten wurde die gesamte Dissoziationskurve innerhalb chemischer Genauigkeit gelernt, einschließlich des stark korrelierten Dissoziationslimes. Ein Vergleichsmodell, das die Energie ohne Kohn–Sham-Gleichungen direkt regressiert, schafft das auch mit 20 Beispielen nicht. Kasim und Vinko übertrugen die Idee auf reale dreidimensionale Moleküle; laut ihrem Abstract verbesserte ein mit nur 8 experimentellen Datenpunkten trainiertes Netz die vorhergesagten Atomisierungsenergien von 104 Molekülen. Dick und Fernandez-Serra trainierten mit derselben Technik eine meta-GGA mit eingebauten Bedingungen, wobei die Verlustfunktion Energien und Dichten enthält.</p>
+<p>Schritt 1 hat noch eine praktische Folgerung: Enthält die Verlustfunktion nur Energien, kann man auf selbstkonsistenten Dichten trainieren, ohne durch die Iteration zurückzupropagieren. Genau so verfährt die Feinabstimmung von <a href="#ml-skala">Skala</a>.</p>
+</section>
+
+<section id="ml-dm21" y="2021" tag="Exakte Bedingungen als Daten" who="J. Kirkpatrick, B. McMorrow, D. H. P. Turban, A. L. Gaunt und 13 weitere, darunter P. Mori-Sánchez und A. J. Cohen (DeepMind)">
+<h3>DM21: Training mit Bedingungen für gebrochene Elektronenzahlen</h3>
+<p>Die <a href="#frac">Bedingungen für gebrochene Ladung und gebrochenen Spin</a> sind exakt, lassen sich aber nicht in die Form eines semilokalen Funktionals schreiben. DeepMind wählte einen anderen Zugang: Man macht Trainingsbeispiele daraus. Cohen und Mori-Sánchez, die diese beiden Bedingungen formuliert haben, stehen beide auf der Autorenliste.</p>
+<div class="thm"><b>Labels, die nichts kosten</b>　Für ein Atom nehme man Referenzdichten und -energien für $N$ und $N+1$ Elektronen und setze $\rho_\delta=(1-\delta)\rho_N+\delta\rho_{N+1}$. <a href="#pplb">PPLB</a> liefert die exakte Energie
+[[1]]
+Also ist $(\rho_\delta,\ E[\rho_\delta])$ ein Trainingspunkt mit vollständig bekanntem Label, ganz ohne zusätzliche quantenchemische Rechnung. Für gebrochenen Spin gilt dasselbe: Bei jeder Konvexkombination entarteter Spinzustände bleibt die Energie unverändert.</div>
+<details class="deriv" open><summary>Herleitung<span>warum ein semilokales Funktional falsch liegen muss, und um wie viel</span></summary>
+<ol class="steps">
+<li><b>Skalierung des exakten Funktionals bei einem Bruchteil eines Elektrons.</b>Man nehme eine Einelektronendichte $\rho_1$ (etwa das Wasserstoffatom) und betrachte $\delta\rho_1$ mit $0\le\delta\le1$. Die exakte Energie ist $\delta E(1)$. Von den Anteilen sind $T_s$ und die Energie im äußeren Potential linear in $\delta$, die Hartree-Energie ist quadratisch: $E_H[\delta\rho_1]=\delta^2E_H[\rho_1]$. Mit der <a href="#sic">Einelektronenbedingung</a> $E_{xc}[\rho_1]=-E_H[\rho_1]$ folgt
+[[2]]
+Das exakte $E_{xc}$ muss quadratisch in $\delta$ sein, damit es den Hartree-Term aufhebt.</li>
+<li><b>Skalierung des LDA-Austauschs.</b>$E_x^{\rm LDA}\propto\int\rho^{4/3}$, also $E_x^{\rm LDA}[\delta\rho_1]=\delta^{4/3}E_x^{\rm LDA}[\rho_1]$. Der Exponent ist $4/3$ und nicht $2$. Auch der Verstärkungsfaktor einer GGA hilft nicht: Bei $\rho\to\delta\rho$ wird $s\to\delta^{-1/3}s$, und um punktweise $\delta^2$ zu erzeugen, bräuchte man $F(s)\propto s^{-2}$, im Widerspruch zu $F(0)=1$.</li>
+<li><b>Die Abweichung von der Geraden.</b>Betrachtet man nur Hartree und Austausch, so gilt auf fester Dichte
+[[3]]</li>
+<li><b>Wasserstoffatom einsetzen.</b>$E_H=0.3125$ Hartree, und die spinpolarisierte LDA-Austauschenergie ist $E_x^{\rm LDA}=-0.2680$ Hartree. Mit $\delta=\tfrac12$:
+[[4]]
+Die Energie eines halben Elektrons fällt um etwa 32 kcal/mol zu niedrig aus. Daher rührt die zu tiefe Energie des gestreckten H₂⁺, also der Delokalisierungsfehler.</li>
+</ol></details>
+<p><b>Wie DM21 vorgeht.</b>Das Netz erhält an jedem Gitterpunkt $\rho$, $|\nabla\rho|$, $\tau$ und dazu zwei lokale Hartree–Fock-Austauschenergiedichten (eine reichweitensepariert, eine vollständig). Die beiden letzten Merkmale tragen nichtlokale Information und machen es dem Modell möglich, das in Schritt 1 verlangte quadratische Verhalten auszudrücken. Der Trainingssatz umfasst insgesamt 2235 Reaktionen: 1161 sind Atomisierungsenergien, Ionisierungsenergien, Elektronenaffinitäten und intermolekulare Bindungsenergien kleiner Moleküle (Elemente H–Kr), 1074 sind Bedingungen für gebrochene Ladung und gebrochenen Spin an den Atomen H–Ar. Neben der Energieregression enthält die Verlustfunktion einen aus der Störungstheorie stammenden Term zur Gradientenregularisierung, der dafür sorgt, dass die Funktionalableitung in selbstkonsistenten Rechnungen brauchbar ist. Das Training selbst läuft auf festen B3LYP-Dichten.</p>
+<p><b>Ergebnisse und Kontroverse.</b>Die Arbeit berichtet, dass DM21 auf Benchmarks der Hauptgruppenchemie die damaligen Hybridfunktionale übertrifft, mit einem Fehler unter 5 kcal/mol auf dem zufällig konstruierten Molekülsatz MB16-43, wo SCAN bei etwa 15 liegt. Sie zeigt auch die Dissoziationskurven von H₂⁺ und H₂. 2022 veröffentlichten Gerasimov und Mitarbeiter in derselben Zeitschrift einen Kommentar: Die veröffentlichten Ergebnisse reichten nicht aus, um zu belegen, dass das Modell auf Systeme mit gebrochener Elektronenzahl außerhalb des Trainings verallgemeinert, und dieser Schluss müsse neu geprüft werden. Die ursprünglichen Autoren antworteten darauf. Der Streit ist eine gute Lektion für das ganze Feld der maschinell gelernten Funktionale: <b>Gute Ergebnisse innerhalb der Trainingsverteilung bedeuten nicht, dass eine Bedingung erfüllt ist</b>. Eine Bedingung ist eine Allaussage über sämtliche Dichten, Daten liefern nur endlich viele Einzelfälle.</p>
+</section>
+
+<section id="ml-cons" y="2021–2022" tag="Architektur als Bedingung" who="R. Nagai, R. Akashi, O. Sugino; K. Pokharel, J. W. Furness, Y. Yao, V. Blum, T. J. P. Irons, A. M. Teale, J. Sun; S. Dick, M. Fernandez-Serra; K. Bystrom, B. Kozinsky">
+<h3>Exakte Bedingungen ins Netz schreiben</h3>
+<p>Der Streit um DM21 weist auf einen saubereren Weg: Was sich in die Architektur schreiben lässt, sollte man nicht den Daten zum Lernen überlassen. In die Architektur geschrieben heißt: gültig für alle Gewichte und alle Dichten, und genau das ist mit einer Bedingung gemeint. Jede der drei folgenden Konstruktionen lässt sich in wenigen Zeilen beweisen.</p>
+<details class="deriv" open><summary>Drei Konstruktionen<span>jede mit Beweis</span></summary>
+<ol class="steps">
+<li><b>Einen Grenzwert festnageln.</b>Verlangt sei $F(\mathbf x_0)=f_0$, zum Beispiel der Grenzfall des homogenen Elektronengases $F(s{=}0,\alpha{=}1)=1$. Man setze
+[[1]]
+mit einem beliebigen Netz $N_\theta$. Einsetzen von $\mathbf x=\mathbf x_0$ ergibt sofort $F_\theta(\mathbf x_0)=f_0$, unabhängig von den Gewichten.</li>
+<li><b>Mehrere Grenzwerte zugleich festnageln.</b>Gegeben seien $n$ Grenzpunkte $\mathbf x_1,\dots,\mathbf x_n$ mit den Werten $f_1,\dots,f_n$. Man wähle Gewichtsfunktionen $\omega_i$ mit $\omega_i(\mathbf x_j)=\delta_{ij}$ und $\sum_i\omega_i=1$ und setze
+[[2]]
+Bei $\mathbf x_j$ überlebt nur der Term $i=j$, mit dem Wert $f_j$. Die Bedingung $\sum_i\omega_i=1$ sorgt dafür, dass die Netzausgabe fern der Grenzpunkte nicht gestaucht wird. Das ist die Idee der Lagrange-Interpolation; Nagai, Akashi und Sugino haben ihrem Netz mit einer Konstruktion dieser Art asymptotische Bedingungen auferlegt.</li>
+<li><b>Ungleichungen: die Ausgabe stauchen.</b>Verlangt sei $0\le F\le F_{\max}$. Man schicke die rohe Netzausgabe $a_\theta(\mathbf x)\in\mathbb R$ durch eine beschränkte Funktion. Die beiden folgenden sind gebräuchlich:
+[[3]]
+Beide nehmen Werte in $(0,F_{\max}]$ an. Da $\varepsilon_x^{unif}$ negativ ist, gilt punktweise $e_{xc}\ge F_{\max}\,\rho\,\varepsilon_x^{unif}$, und Integration ergibt
+[[4]]
+Das ist eine untere Schranke von <a href="#lo">Lieb–Oxford</a>-Form, gültig für jede Dichte und beliebige Gewichte. Pokharel und Mitarbeiter wählen $F_{\max}=2.215$ (das entspricht der Konstanten $2.215\times0.7386=1.636$) und für den Austauschteil zusätzlich die $1.174$ von <a href="#scan">SCAN</a>.</li>
+</ol></details>
+<div class="tbl"><table>
+<tr><th>Bedingung</th><th>Wie man sie einbaut</th><th>Schwierigkeit</th></tr>
+<tr><td>Gleichmäßige Skalierung des Austauschs</td><td>Das Austauschnetz erhält nur dimensionslose Merkmale (siehe <a href="#ml-why">Ausgangspunkt</a>)</td><td><span class="pill ok">Leicht</span></td></tr>
+<tr><td>Spinskalierung</td><td>Nur das unpolarisierte Netz trainieren und den polarisierten Fall aus $E_x[\rho_\uparrow,\rho_\downarrow]=\frac12E_x[2\rho_\uparrow]+\frac12E_x[2\rho_\downarrow]$ erzeugen</td><td><span class="pill ok">Leicht</span></td></tr>
+<tr><td>Grenzfall des homogenen Elektronengases, Einelektronengrenzfall</td><td>Konstruktionen 1 und 2</td><td><span class="pill ok">Leicht</span></td></tr>
+<tr><td>Lieb–Oxford-Schranke, $E_c\le0$</td><td>Konstruktion 3</td><td><span class="pill ok">Leicht</span></td></tr>
+<tr><td>Koeffizienten der Gradientenentwicklung</td><td>Verlangt Bedingungen an die Ableitungen von $F$ in den Grenzpunkten; machbar, aber mühsam</td><td><span class="pill mid">Teilweise machbar</span></td></tr>
+<tr><td>Gebrochene Ladung, gebrochener Spin</td><td>Ihrem Wesen nach nichtlokal; bisher kann man sie nur als Daten zuführen</td><td><span class="pill no">Nicht einbaubar</span></td></tr>
+</table></div>
+<p>Pokharel und Mitarbeiter führten ein sauberes Kontrollexperiment durch: Ein Netz soll SCAN allein mit $\rho$ und seinen Ableitungen (also ohne $\tau$) reproduzieren, alle oben einbaubaren Bedingungen werden eingebaut, und trainiert wird mit nur 20 Atomen und einigen Jellium-Oberflächen als „geeigneten Normen“. Das Ergebnis lässt sich auf Moleküle wie auf periodische Systeme übertragen. Die Bedingungen haben hier die Aufgabe, die Information aus sehr wenigen Daten über den Trainingssatz hinauszutragen. CIDER von Bystrom und Kozinsky wendet denselben Gedanken auf nichtlokale Merkmale an: Man entwirft zuerst nichtlokale Deskriptoren, die unter gleichmäßiger Skalierung invariant sind, und die Skalierungsrelation des Austauschs gilt wieder von selbst.</p>
+<p>Hier treffen der mathematische Weg und der Datenweg tatsächlich zusammen. Die <a href="#constraints">Liste der Bedingungen</a> ist nicht mehr nur eine Entwurfsvorgabe für von Hand gebaute Funktionale. Sie ist auch eine Entwurfsvorgabe für Netzarchitekturen geworden.</p>
+</section>
+
+<section id="ml-skala" y="2025–2026" tag="Gelernte Nichtlokalität" who="G. Luise, C.-W. Huang, T. Vogels, D. P. Kooi, S. Ehlert, S. Lanius, …, P. Gori-Giorgi (Microsoft Research)">
+<h3>Skala: Das Netz lernt die nichtlokalen Merkmale selbst</h3>
+<p>Für jede weitere Sprosse der Jakobsleiter muss ein Mensch eine neue nichtlokale Zutat entwerfen, und der Rechenaufwand steigt mit. Skala setzt darauf, dass sich auch die Nichtlokalität aus Daten lernen lässt, und zwar billig. Die letzte Autorin der Arbeit, Paola Gori-Giorgi, ist dieselbe wie in den Abschnitten über <a href="#sce">streng korrelierte Elektronen</a> und <a href="#ot">DFT als optimalen Transport</a>.</p>
+<div class="tbl"><table>
+<tr><th>Frage</th><th>Antwort von Skala</th></tr>
+<tr><td>Was das Modell sieht</td><td>Meta-GGA-Merkmale auf dem Integrationsgitter. Sie durchlaufen zuerst ein punktweises lokales Netz und tauschen dann über eine Schicht auf einem groben Gitter der Atomzentren Information aus. So entstehen nichtlokale Merkmale. Der Informationsaustausch wird durch eine Hüllfunktion abgeschnitten, die jenseits von 5 bohr auf null abfällt</td></tr>
+<tr><td>Was fest eingebaut ist</td><td>Der Verstärkungsfaktor läuft durch ein Sigmoid mit Wertebereich $(0,2)$, was eine Schranke vom Lieb–Oxford-Typ garantiert (<a href="#ml-cons">Konstruktion 3 des vorigen Abschnitts</a>). Die endliche Reichweite garantiert Größenkonsistenz</td></tr>
+<tr><td>Womit trainiert wird</td><td>Rund 150 000 Reaktionsenergien mit Labels auf CCSD(T)/CBS-Niveau oder besser. Der größte Block sind rund 80 000 Atomisierungsenergien (MSR-ACC/TAE). Moleküle, die sich mit den Test-Benchmarks überschneiden, wurden entfernt</td></tr>
+<tr><td>Wie trainiert wird</td><td>Vortraining auf festen B3LYP-Dichten, dann Feinabstimmung auf selbstkonsistenten Dichten, ohne durch die selbstkonsistente Iteration zurückzupropagieren (Begründung in <a href="#ml-diff">Schritt 1 des Abschnitts über differenzierbares Kohn–Sham</a>)</td></tr>
+<tr><td>Größe</td><td>Rund 276 000 Parameter in der Version der Arbeit. Die Dispersion kommt aus einer festen D3-Korrektur und wird nicht gelernt</td></tr>
+</table></div>
+<details class="deriv" open><summary>Herleitung<span>warum endliche Reichweite Größenkonsistenz liefert</span></summary>
+<ol class="steps">
+<li><b>Ausgangslage.</b>Das System bestehe aus zwei weit voneinander entfernten Teilen $A$ und $B$ mit der Dichte $\rho=\rho_A+\rho_B$. Die Modellenergie ist $E_{xc}=\int e_\theta(\mathbf r;\rho)\,d\mathbf r$, wobei $e_\theta(\mathbf r;\rho)$ nur von den Werten von $\rho$ in der Kugel mit Radius $R_c$ um $\mathbf r$ abhängt. $R_c$ ist die effektive Reichweite des Modells. Die beiden Teile seien mehr als $2R_c$ voneinander entfernt.</li>
+<li><b>Punktweise Zerlegung.</b>Sei $\Omega_A$ das Gebiet, dessen Abstand zu $A$ kleiner als $R_c$ ist, und $\Omega_B$ entsprechend; beide sind disjunkt. Für $\mathbf r\in\Omega_A$ ist in der Kugel $\rho=\rho_A$, also $e_\theta(\mathbf r;\rho)=e_\theta(\mathbf r;\rho_A)$. Außerhalb beider Gebiete enthält die Kugel keine Dichte, und der Integrand ist null.</li>
+<li><b>Addieren.</b>
+[[1]]
+Ein globales nichtlokales Merkmal (etwa ein Pooling über das ganze Molekül) würde diesen Schritt zerstören. Der Abschneideradius ist der Preis für diese Bedingung: Korrelationen jenseits der Reichweite kann das Modell grundsätzlich nicht sehen.</li>
+</ol></details>
+<p><b>Ergebnisse.</b>Die Arbeit berichtet chemische Genauigkeit (etwa 1 kcal/mol) auf dem Atomisierungsenergie-Benchmark W4-17, mit einem Fehler von ungefähr der Hälfte des Fehlers von ωB97M-V; Dipolmomentfehler unter denen von B3LYP; und einen Rechenaufwand auf meta-GGA-Niveau. Für den breiten Hauptgruppen-Benchmark GMTKN55 nennt das Abstract der fünften Version der Arbeit (Februar 2026) 2.8 kcal/mol und erklärt, das übertreffe die besten derzeitigen Hybridfunktionale.</p>
+<p><b>Skala 1.1.</b>Das Code-Repository unterstützt Skala-1.1 seit April 2026. Ein Blogbeitrag von Microsoft Research vom 20. August 2026 sagt, die Trainingsdaten der neuen Version seien 2.5-mal so umfangreich wie die der ersten öffentlichen Version, mit neuen Kategorien wie Elektronenaffinitäten und nichtkovalenten Clustern. Die Modellkarte nennt rund 385 000 Parameter und ein WTMAD-2 von 2.59 kcal/mol auf GMTKN55. Diese Zahl stammt aus einer anderen Quelle als die 2.8 oben, und beide sind nicht unbedingt gleich definiert. Das Modell ist an PySCF (samt GPU-Version), ASE und CP2K angebunden, und laut Blog ist die Laufzeit auf einer GPU mit r²SCAN vergleichbar.</p>
+<p><b>Die Grenzen, die es selbst einräumt.</b>Die Dispersion ist nicht gelernt. Multireferenz- und stark korrelierte Systeme fehlen in den Trainingsdaten, weil hochgenaue Labels für sie selbst schwer in großer Zahl zu erzeugen sind. Die selbstkonsistente Konvergenz ist weniger glatt als bei herkömmlichen Funktionalen. Bei schweren Elementen und Testsätzen außerhalb der Verteilung erreicht es meist nur, nicht schlechter als eine GGA zu sein. Die Arbeit hält außerdem eine bemerkenswerte Beobachtung fest: Dauert die Feinabstimmung zu lange, lernt das Modell, Fehlerkompensation auszunutzen. Die Reaktionsenergien werden weiter besser, die selbstkonsistenten Dichten aber beginnen schlechter zu werden. Auch die Modellkarte formuliert zurückhaltend: Es ist kein Modell für den Produktionseinsatz, und Energiedifferenzen sind verlässlicher als die Gesamtenergie eines einzelnen Moleküls.</p>
+</section>
+
+<section id="ml-limits" y="Grenzen" tag="" who="">
+<h3>Was ein gelerntes Funktional nicht garantieren kann</h3>
+<p>Um diesen Weg ins Gesamtbild einzuordnen, zuerst einige Zahlen. Parameterzahlen und Datenmengen in der Tabelle sind nur als Größenordnungen gemeint.</p>
+<div class="tbl"><table>
+<tr><th>Funktional</th><th>Jahr</th><th>Durch Daten bestimmte Parameter</th><th>Trainingsdaten</th></tr>
+<tr><td>PBE</td><td class="num">1996</td><td class="num">0</td><td>Keine, alles stammt aus Bedingungen</td></tr>
+<tr><td>B97</td><td class="num">1997</td><td class="num">10</td><td>Gut hundert thermochemische Daten</td></tr>
+<tr><td>SCAN</td><td class="num">2015</td><td class="num">7</td><td>Einige Systeme als „geeignete Normen“, keine gebundenen Moleküle</td></tr>
+<tr><td>ωB97M-V</td><td class="num">2016</td><td class="num">12</td><td>870 Trainingspunkte</td></tr>
+<tr><td>DM21</td><td class="num">2021</td><td>Ein mehrschichtiges Perzeptron</td><td>2235 Reaktionen, fast die Hälfte davon Bedingungen für gebrochene Elektronenzahlen</td></tr>
+<tr><td>Skala</td><td class="num">2025</td><td class="num">≈ 276 000</td><td>Rund 150 000 Reaktionsenergien</td></tr>
+</table></div>
+<p>Vier Dinge müssen klar gesagt werden.</p>
+<ol>
+<li><b>Es gibt keine Garantie für Extrapolation.</b>Die Konstruktion aus der <a href="#ml-fit">Vorgeschichte</a> zeigt, dass endlich viele Trainingspunkte mit unendlich vielen Funktionalen verträglich sind. Wie sich ein Modell außerhalb der Trainingsverteilung verhält, bestimmen die fest eingebauten Bedingungen der Architektur und die impliziten Vorlieben der Optimierung gemeinsam, und nur das Erste lässt sich beweisen.</li>
+<li><b>Energie und Dichte können gegeneinander laufen.</b>Von Medvedevs Warnung bis zur Fehlerkompensation, die bei der Feinabstimmung von Skala beobachtet wurde, zieht sich dieses Problem durch die ganze Geschichte. Ein Preprint vom November 2026 (Chen, Truhlar, He) gibt ein Verfahren an, das im Training ohne selbstkonsistente Iteration auskommt: Man invertiert die Referenzdichte zu Orbitalen, sagt mit einem einzigen Aufbau der Fock-Matrix die Dichte vorher, die das Funktional selbstkonsistent erreichen würde (in erster Ordnung), und verwendet deren Abweichung von der Referenzdichte als Strafterm. Für Funktionale, die linear in ihren Parametern sind, wird das Training zu einem konvexen Problem. Das von den Autoren so neu angepasste Hybridfunktional hat einen kleineren Energiefehler als MN15 und einen Dichtefehler von etwa einem Zweiundzwanzigstel dessen von MN15. Es handelt sich um ein Preprint ohne Begutachtung.</li>
+<li><b>Wo die Korrelation stark ist, fehlen die Labels.</b>Die Trainingsdaten stammen aus Methoden vom Typ CCSD(T), die gerade bei Multireferenzsystemen unzuverlässig sind. Dort hat das Modell nicht schlecht gelernt, es hatte nichts zu lernen. Das ist die Lücke, die der <a href="#qc-ai">Weg des Quantenrechnens</a> vielleicht schließen kann.</li>
+<li><b>Die Komplexitätsgrenze verschiebt sich nicht, wenn das Modell wächst.</b>Die <a href="#qma">QMA-Schwere</a> ist eine Aussage über das Problem selbst und hat nichts damit zu tun, mit welcher Funktionenfamilie man es nähert. Ein Netz, das zugleich universell, effizient und exakt ist, gibt es ebenso wenig wie eine solche Formel. Erwarten darf man: genau genug in dem Teil des Dichteraums, der für die Chemie zählt, und mit dem Wissen, wo es nicht genau ist.</li>
+</ol>
+<p>Das Verhältnis dieses Weges zu den mathematischen Wegen ist also Arbeitsteilung und nicht Ablösung. Bedingungen sagen dem Netz, was es dort tun soll, wo es keine Daten gibt, und Daten sagen dem Netz, welche Werte es dort annehmen soll, wo Bedingungen nichts festlegen. <a href="#pbe">PBE</a> steht am einen Ende dieses Spektrums, Skala nahe am anderen, und beide arbeiten mit derselben <a href="#constraints">Liste der Bedingungen</a>.</p>
 </section>
 
 <section id="routes" y="Überblick" tag="" who="">
 <h3>Die Mathematik ist tatsächlich vier Wege gegangen</h3>
-<p>Ordnet man die Meilensteine nach Methode, zeigen sich vier Wege, die recht unabhängig sind und sich doch gegenseitig stützen. Diese Einteilung ist eine Zusammenfassung dieser Seite und keine Standardterminologie der Literatur. Das Quantenrechnen ist ein weiterer Weg außerhalb dieser vier: Es versucht nicht, eine Formel hinzuschreiben, sondern die Zahl direkt auszurechnen.</p>
+<p>Ordnet man die Meilensteine nach Methode, zeigen sich vier Wege, die recht unabhängig sind und sich doch gegenseitig stützen. Diese Einteilung ist eine Zusammenfassung dieser Seite und keine Standardterminologie der Literatur. Das Quantenrechnen ist ein weiterer Weg außerhalb dieser vier: Es versucht nicht, eine Formel hinzuschreiben, sondern die Zahl direkt auszurechnen. <a href="#ml-why">Maschinelles Lernen</a> ist noch ein weiterer: Es leitet keine Formel her, sondern lässt die Daten eine Formel innerhalb der Grenzen auswählen, die die Bedingungen setzen.</p>
 [[routes]]
 <p>Wie die Wege einander stützen, ist klar. Jeder Parameter des Weges „Konstruktion“ stammt aus einem Satz des Weges „exakte Darstellung“ oder des Weges „Bedingungen und Grenzfälle“. Fast jeder Beweis in „Bedingungen und Grenzfälle“ geht von der eingeschränkten Suche des Weges „Existenz und Definition“ aus. Und der Endpunkt $\lambda\to\infty$ der „exakten Darstellung“ ist das SCE aus „Bedingungen und Grenzfälle“.</p>
 </section>
@@ -662,6 +902,7 @@ Die Stationaritätsbedingung lautet genau „die Kohn–Sham-Dichte ist gleich d
 <tr><td>Energieschranken und exakte Bedingungen herleiten</td><td><span class="pill mid">Viele Ergebnisse</span></td><td><a href="#constraints">Liste der Bedingungen</a>. Die optimale Lieb–Oxford-Konstante ist weiter unbekannt; man weiß nur $1.44\le C\le1.58$</td></tr>
 <tr><td>Spezielle Systeme und Grenzfälle lösen</td><td><span class="pill mid">Teilweise erledigt</span></td><td>Homogenes Elektronengas (Austausch analytisch, Korrelation numerisch); der Hochdichtelimes; der <a href="#sce">Limes starker Korrelation</a> ist in einer Dimension und für $N=2$ rigoros lösbar</td></tr>
 <tr><td>Genaue nichtempirische Näherungen bauen</td><td><span class="pill mid">Stetiger Fortschritt</span></td><td><a href="#pbe">PBE</a>, <a href="#scan">SCAN</a>, <a href="#r2scan">r²SCAN</a>, <a href="#rsx">RSX-r²SCAN</a>. Starke Korrelation und gebrochener Spin bleiben Schwachstellen</td></tr>
+<tr><td>Das Funktional aus Daten lernen</td><td><span class="pill mid">Rascher Fortschritt</span></td><td><a href="#ml-dm21">DM21</a>, <a href="#ml-skala">Skala</a>. In der Hauptgruppenchemie nahe an chemischer Genauigkeit; außerhalb der Trainingsverteilung keine Garantie, und bei starker Korrelation fehlen die Labels</td></tr>
 <tr><td>Einen universellen und effizienten exakten Ausdruck finden</td><td><span class="pill no">Ungelöst</span></td><td>Die <a href="#qma">QMA-Schwere</a> deutet darauf hin, dass es ihn im Allgemeinen sehr wahrscheinlich nicht gibt</td></tr>
 </table></div>
 <p>Diese Tabelle wählt repräsentative Meilensteine aus. Ergebnisse verschiedener Art lassen sich nicht in „so und so viel Prozent des Weges zum exakten Funktional“ umrechnen. Wer Ihnen eine solche Prozentzahl nennt, nimmt Sie auf den Arm.</p>
@@ -690,5 +931,6 @@ Die Stationaritätsbedingung lautet genau „die Kohn–Sham-Dichte ist gleich d
 <li>Bände, Seiten und DOIs der übrigen klassischen Arbeiten (1927–2020) stammen aus bibliographischen Standardeinträgen und wurden nicht einzeln durch Anklicken geprüft. Einige Einträge nennen nur Band und Seite ohne DOI. Das liegt daran, dass ich den DOI nicht bestätigen konnte und ihn lieber weggelassen habe.</li>
 <li>Die ursprüngliche Gliederung datiert die DFT als optimalen Transport auf 2012. Die Arbeit von Buttazzo–De Pascale–Gori-Giorgi erschien tatsächlich 2012. Der Preprint der unabhängigen Arbeit von Cotar–Friesecke–Klüppelberg stammt von 2011, die formale Veröffentlichung von 2013.</li>
 <li>Die ursprüngliche Gliederung sagt, SCAN „erfülle 17 exakte Bedingungen“. Genau gesagt erfüllt es alle 17 bekannten Bedingungen, die eine semilokale meta-GGA erfüllen kann.</li>
+<li>Für den Weg des maschinellen Lernens wurden online geprüft: Snyder et al. 2012, Brockherde et al. 2017, Nagai–Akashi–Sugino (die Preprints von 2019 und 2021), NeuralXC, DeePKS, Li et al. 2021, Dick–Fernandez-Serra 2021, die DM21-Arbeit und der Kommentar von Gerasimov et al., Pokharel et al. 2022, das Skala-Preprint samt Modellkarte und Blogbeitrag sowie das Preprint von Chen, Truhlar und He. Band und Seite von B97, ωB97M-V, Medvedev et al. 2017, Kasim–Vinko und CIDER sowie die Parameterzahlen und Trainingspunktzahlen für B97, SCAN und ωB97M-V in der Vergleichstabelle stammen aus dem Gedächtnis und wurden nicht online geprüft. Deshalb steht bei diesen Einträgen kein DOI.</li>
 </ul>
 </section>

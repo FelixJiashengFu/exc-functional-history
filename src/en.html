@@ -356,7 +356,7 @@ Correlation is switched off completely. The odd-looking form of $A$ was obtained
 [[6]]</li>
 <li><b>Inventory.</b>All four numbers have a source: $\gamma$ from the high-density electron gas, $\beta$ from the gradient expansion, $\mu$ from linear response, $\kappa$ from Lieb–Oxford. No molecule took part in the process.</li>
 </ol></details>
-<p>Before PBE, Langreth–Mehl (1983) and Perdew–Wang (1986, 1991) had already cut off the gradient-expansion hole in real space so that it satisfied the sum rules again. That is the origin of the GGA. Becke's B88 exchange and the Lee–Yang–Parr LYP correlation, from the same period, contain fitted parameters. They belong to the empirical route and are still widely used in chemistry, but they are not on the main line of this page.</p>
+<p>Before PBE, Langreth–Mehl (1983) and Perdew–Wang (1986, 1991) had already cut off the gradient-expansion hole in real space so that it satisfied the sum rules again. That is the origin of the GGA. Becke's B88 exchange and the Lee–Yang–Parr LYP correlation, from the same period, contain fitted parameters. They belong to the empirical route and are still widely used in chemistry. Fixing parameters with data later grew into <a href="#ml-fit">machine-learned functionals</a>, which have a route of their own on this page.</p>
 </section>
 
 <section id="pbe0" y="1993–1996" tag="An application of the adiabatic connection" who="A. D. Becke (1993); J. P. Perdew, M. Ernzerhof, K. Burke (1996)">
@@ -640,13 +640,253 @@ The stationarity condition is exactly “the Kohn–Sham density equals the targ
 <tr><td>Quantum computing</td><td>Data points $(\rho,E_{xc})$ for strongly correlated systems that classical methods cannot compute accurately</td><td>A universal functional; efficiency in the worst case</td></tr>
 <tr><td>Machine learning</td><td>Compression of expensive data points into a cheap approximation $E_{xc}^{NN}[\rho;\theta]\approx E_{xc}[\rho]$</td><td>Guarantees of extrapolation beyond the training distribution</td></tr>
 </table></div>
-<p>At present, neural-network functionals such as Skala are trained mainly on data from classical high-accuracy methods such as CCSD(T), and these are precisely the methods that are unreliable for strongly correlated systems. If fault-tolerant quantum computers can one day supply those data, and the <a href="#constraints">list of exact constraints</a> is used to constrain the form of the network, a new generation of functionals may result. This crossover area is often called quantum machine learning for DFT.</p>
+<p>At present, neural-network functionals such as <a href="#ml-skala">Skala</a> are trained mainly on data from classical high-accuracy methods such as CCSD(T), and these are precisely the methods that are unreliable for strongly correlated systems. If fault-tolerant quantum computers can one day supply those data, and the <a href="#constraints">list of exact constraints</a> is used to constrain the form of the network, a new generation of functionals may result. This crossover area is often called quantum machine learning for DFT.</p>
 <p>Its present state should be described accurately: no universal exact functional has been achieved, no general quantum advantage has been established, and the <a href="#qma">QMA theorem</a> shows that the goal “universal and efficient and exact” is itself unreachable. The reachable goal is “accurate enough on the part of density space that matters for chemistry”, and that is an empirical question. The only way to find out is to build it and look.</p>
+</section>
+
+<section id="ml-why" y="Starting point" tag="" who="">
+<h3>Finding the functional as a regression problem</h3>
+<p>The earlier routes all ask what the exact functional must satisfy. The machine-learning route asks something else: if no formula can be written down, can we take a sufficiently flexible family of functions and let data choose?</p>
+<div class="thm"><b>Statement of the problem</b>　Take a parametrized family of functionals $E_{xc}^{\theta}[\rho]$ and a set of reference data computed with accurate wavefunction methods. Training means solving
+[[1]]
+where $\Delta E_i$ is usually a reaction energy or an atomization energy, not a total energy. The dots stand for density terms, potential terms and regularizers that may be added.</div>
+<p>Every machine-learned functional has to answer three questions. The sections that follow are best read with these three in mind:</p>
+<ol>
+<li><b>What the model sees.</b>The input features decide which rung of <a href="#ladder">Jacob's ladder</a> it stands on: $\rho$ alone, or also $\nabla\rho$, $\tau$, exact exchange, or nonlocal features that the network learns for itself.</li>
+<li><b>What is hard-wired.</b>Which <a href="#constraints">exact constraints</a> are guaranteed by the architecture, and which can only be hoped for from the data.</li>
+<li><b>What it is trained on.</b>Energies only, or densities as well; evaluated on fixed densities, or on self-consistent ones.</li>
+</ol>
+<details class="deriv" open><summary>Derivation<span>why nearly every model is written as an enhancement factor</span></summary>
+<ol class="steps">
+<li><b>The form.</b>
+[[2]]
+Here $\mathbf x$ is a set of dimensionless features, for example the reduced gradient $s=|\nabla\rho|/\big(2(3\pi^2)^{1/3}\rho^{4/3}\big)$ and the $\alpha$ of <a href="#scan">SCAN</a>. The network is responsible only for $F_\theta$.</li>
+<li><b>The features are invariant under uniform scaling.</b>Let $\rho_\gamma(\mathbf r)=\gamma^3\rho(\gamma\mathbf r)$. Then $\nabla\rho_\gamma(\mathbf r)=\gamma^4(\nabla\rho)(\gamma\mathbf r)$ and $\rho_\gamma^{4/3}(\mathbf r)=\gamma^4\rho^{4/3}(\gamma\mathbf r)$, so $s_\gamma(\mathbf r)=s(\gamma\mathbf r)$. In the same way $\alpha_\gamma(\mathbf r)=\alpha(\gamma\mathbf r)$.</li>
+<li><b>So the scaling relation for exchange holds automatically.</b>If $F_\theta$ depends only on these features, substitute and change variables to $\mathbf u=\gamma\mathbf r$:
+[[3]]
+This is exactly what <a href="#scaling">Levy and Perdew</a> require of the exchange energy. It holds whatever values the network weights take. The constraint is written into the architecture and uses up no data at all.</li>
+<li><b>Correlation cannot be handled this way.</b>The correlation energy does not satisfy $E_c[\rho_\gamma]=\gamma E_c[\rho]$, so the $F_\theta$ of the correlation part must also depend on the dimensional quantity $r_s$. This is one reason many models split exchange and correlation into two networks.</li>
+</ol></details>
+<p>This route is not opposed to <a href="#pbe">construction by constraint satisfaction</a>. PBE uses four constraints to fix four numbers and has zero degrees of freedom left. A neural network has hundreds of thousands of degrees of freedom, constraints can pin down only a small fraction of them, and the rest is up to the data. What separates the two is the ratio of degrees of freedom to constraints.</p>
+</section>
+
+<section id="ml-fit" y="1996–2017" tag="Pre-history" who="A. D. Becke; D. J. Tozer, V. E. Ingamells, N. C. Handy; N. Mardirossian, M. Head-Gordon; M. G. Medvedev et al.">
+<h3>Pre-history: least squares, the first neural network, and a warning</h3>
+<p>Fixing a functional with data was not invented in the deep-learning era. The empirical route mentioned in the <a href="#pbe">PBE section</a> is, mathematically, machine learning with very few parameters.</p>
+<div class="tbl"><table>
+<tr><th>Year</th><th>Work</th><th>Approach</th></tr>
+<tr><td class="num">1996</td><td>Tozer, Ingamells, Handy</td><td>Usually cited as the first use of a neural network to represent the exchange–correlation potential: obtain $v_{xc}$ from accurate densities, then fit it with a network</td></tr>
+<tr><td class="num">1997</td><td>Becke, B97</td><td>Expand the enhancement factor in a power series and determine 10 linear coefficients by least squares on thermochemical data</td></tr>
+<tr><td class="num">2016</td><td>Mardirossian, Head-Gordon, ωB97M-V</td><td>Combinatorial design: select one 12-parameter form out of roughly ten billion candidate fits</td></tr>
+<tr><td class="num">2017</td><td>Medvedev et al.</td><td>Point out that while fitted energies kept getting better, densities were getting worse</td></tr>
+</table></div>
+<details class="deriv" open><summary>Derivation<span>the closed-form solution of a linear fit, and why it has no hold on the density</span></summary>
+<ol class="steps">
+<li><b>The B97 form.</b>
+[[1]]
+The variable $u$ maps $s\in[0,\infty)$ onto a finite interval, so the power series does not blow up at large gradients.</li>
+<li><b>Normal equations.</b>On fixed densities the energy is linear in the coefficients: $E_i=\sum_kA_{ik}c_k$ with $A_{ik}=\int\rho_i\,\varepsilon_x^{unif}u^k\,d\mathbf r$. Differentiate $\sum_iw_i(E_i-b_i)^2$ and set the result to zero:
+[[2]]
+No iteration is needed: one piece of linear algebra gives the global optimum. Becke found that for $m$ above 2 the fitting error kept falling while the enhancement factor started to show unphysical oscillations. That is overfitting.</li>
+<li><b>Energy data cannot constrain the derivative.</b>Let the training set be finitely many densities $\rho_1,\dots,\rho_M$. Choose any weight functions $g_i(\mathbf r)$ and put
+[[3]]
+For every training density $\Delta E[\rho_j]=0$, so adding $\Delta E$ to the functional changes no training error. Its functional derivative at $\rho_j$, however, is
+[[4]]
+which is in general not zero.</li>
+<li><b>Consequence.</b>The density is determined by $v_{xc}=\delta E_{xc}/\delta\rho$ through the Kohn–Sham equations. A functional fitted only to energies on fixed densities can have every energy right and the potential wrong, and then the density it produces self-consistently is wrong too.</li>
+</ol></details>
+<p>In 2017 Medvedev, Bushmarinov, Sun, Perdew and Lyssenko turned steps 3 and 4 into a measured result. They compared the densities of a set of atoms and ions and found that until the early 2000s the energies and densities of functionals improved together; after that, heavily parametrized functionals kept improving in energy while their densities got worse. The paper is titled “Density functional theory is straying from the path toward the exact functional”. Every machine-learned functional that follows has to face this warning.</p>
+</section>
+
+<section id="ml-krr" y="2012" tag="Kernel methods" who="J. C. Snyder, M. Rupp, K. Hansen, K.-R. Müller, K. Burke">
+<h3>The first density functional that was really learned</h3>
+<p>Snyder and co-workers chose a toy system that can be solved exactly: $N$ noninteracting spinless fermions in a one-dimensional box, with an external potential that is a sum of three Gaussian wells. The quantity to learn is the noninteracting kinetic energy $T_s[n]$, the very thing <a href="#tf">Thomas and Fermi</a> tried to approximate more than eighty years earlier. It is not $E_{xc}$, but it was the first proof that a functional can be learned directly from samples, with no derivation.</p>
+<div class="thm"><b>The model</b>　Discretize the density on a grid as a vector $\mathbf n$ and use kernel ridge regression
+[[1]]
+The original paper carries an additional normalization factor, the mean kinetic energy, which is absorbed into $\alpha_j$ here.</div>
+<details class="deriv" open><summary>Derivation<span>a closed form, astonishing accuracy, a terrible derivative</span></summary>
+<ol class="steps">
+<li><b>Closed form for the coefficients.</b>Minimize $\|\mathbf K\boldsymbol\alpha-\mathbf T\|^2+\lambda\,\boldsymbol\alpha^{\!\top}\mathbf K\boldsymbol\alpha$, where $K_{ij}=k(\mathbf n_i,\mathbf n_j)$. Differentiate with respect to $\boldsymbol\alpha$:
+[[2]]
+The Gaussian kernel matrix is positive definite, so the factor $\mathbf K$ on the left can be cancelled.</li>
+<li><b>Accuracy.</b>For $N=1$ with 100 training densities, the mean absolute error on the test set is 0.15 kcal/mol; with 200, even the maximum error drops below 1 kcal/mol. On the same system the local approximation is off by 217 kcal/mol.</li>
+<li><b>The derivative.</b>A self-consistent calculation needs the functional derivative. Take the gradient of the model, using $\partial k(\mathbf n_j,\mathbf n)/\partial\mathbf n=(\mathbf n_j-\mathbf n)\,k/\sigma^2$:
+[[3]]
+The paper says it “oscillates wildly” relative to the exact curve, and that adding training samples does not help.</li>
+<li><b>Why.</b>The external potential has only 9 parameters, so the training densities lie on a manifold of dimension at most 9 inside a 500-dimensional grid space. On the manifold the model is pinned by data; in the directions perpendicular to it the model is completely free, and the components of the gradient along those directions are noise. This is <a href="#ml-fit">step 3 of the pre-history section</a> in concrete form.</li>
+<li><b>The remedy.</b>Take the $m$ training densities nearest to $\mathbf n$, run a principal component analysis on their differences, keep the first $\ell$ directions to obtain a projector $\mathbf P_{m,\ell}(\mathbf n)$, and do gradient descent only inside that subspace:
+[[4]]
+With $m=30$ and $\ell=5$ the error on self-consistent densities is 3.0 kcal/mol. That is about 20 times larger than on exact densities, but still usable.</li>
+</ol></details>
+<p>The lesson of this paper matters more than its numbers: <b>the value of a functional is easy to learn, its derivative is hard</b>. Most of the methodological progress of the following decade is about making the derivative reliable as well.</p>
+</section>
+
+<section id="ml-hk" y="2017" tag="Avoiding the functional derivative" who="F. Brockherde, L. Vogt, L. Li, M. E. Tuckerman, K. Burke, K.-R. Müller">
+<h3>Bypassing the Kohn–Sham equations: learning the Hohenberg–Kohn map directly</h3>
+<p>If the derivative is hard to learn, do not differentiate. The <a href="#hk">HK theorem</a> says that the external potential determines the ground-state density uniquely, so there is a map $v\mapsto n[v]$. Brockherde and co-workers learn this map directly, and then a second map $n\mapsto E$. Nowhere in the procedure is anything minimized over densities, so no functional derivative is needed.</p>
+<div class="thm"><b>The two maps</b>
+[[1]]
+The density is expanded in a set of basis functions $\phi_l$, and each expansion coefficient is learned by its own kernel ridge regression.</div>
+<details class="deriv" open><summary>Derivation<span>why the error stays under control</span></summary>
+<ol class="steps">
+<li><b>The map is well defined.</b>For a nondegenerate ground state, given $v$, solving the Schrödinger equation yields a unique $n[v]$. So $v\mapsto n$ is an ordinary function and supervised learning applies.</li>
+<li><b>With the exact functional, a density error enters the energy only at second order.</b>Let $n$ be the minimizer of $E_v[n]=F[n]+\int vn$ and $\delta n$ a small particle-number-conserving deviation. The Euler–Lagrange equation $\delta F/\delta n+v=\mu$ gives
+[[2]]</li>
+<li><b>The learned energy map has no such protection.</b>$E^{\rm ML}$ is not variational, and its own regression error enters the energy directly. But that error lives inside the training distribution and can be reduced with more samples. No iteration on a noisy gradient is involved.</li>
+</ol></details>
+<p>They validated the approach on H₂, H₂O, and on molecules such as benzene, ethane and malonaldehyde, and used the learned maps to run molecular dynamics of the intramolecular proton transfer in malonaldehyde. The price is equally clear: the maps are <b>trained separately for each molecule</b>, with the external potentials of that molecule at different geometries as input. This is an efficient interpolator of a potential energy surface, not a universal functional. Universality came back on the agenda only when neural networks returned to the Kohn–Sham framework.</p>
+</section>
+
+<section id="ml-nn" y="2019–2021" tag="Neural-network functionals" who="R. Nagai, R. Akashi, O. Sugino; S. Dick, M. Fernandez-Serra; Y. Chen, L. Zhang, H. Wang, W. E">
+<h3>Neural networks return to the Kohn–Sham equations</h3>
+<p>The next step is to let a network output the energy density and actually put it inside a self-consistent calculation. The obstacle is again the derivative, and this time the answer comes from deep learning itself: backpropagation delivers exactly the partial derivatives that the functional derivative requires.</p>
+<div class="thm"><b>Result</b>　Let $E_{xc}^{\theta}=\int e_\theta(\rho,\sigma,\tau)\,d\mathbf r$ with $\sigma=|\nabla\rho|^2$ and $\tau=\frac12\sum_i|\nabla\phi_i|^2$. Its contribution to the Kohn–Sham matrix is
+[[1]]
+All three partial derivatives come out of a single backward pass.</div>
+<details class="deriv" open><summary>Derivation<span>four steps</span></summary>
+<ol class="steps">
+<li><b>Vary the density.</b>Under $\rho\to\rho+\delta\rho$ we have $\delta\sigma=2\nabla\rho\cdot\nabla\delta\rho$, so
+[[2]]</li>
+<li><b>Integrate by parts to get the potential.</b>Move the gradient in the second term to the front:
+[[3]]
+This needs second derivatives of $e$. Real codes skip this step and work directly with the weak form of step 1.</li>
+<li><b>The weak form is the matrix element.</b>In a basis $\rho=\sum_{\mu\nu}P_{\mu\nu}\chi_\mu\chi_\nu$, hence $\partial\rho/\partial P_{\mu\nu}=\chi_\mu\chi_\nu$. Putting $\delta\rho=\chi_\mu\chi_\nu$ into step 1 gives the first two terms of the result. $\tau=\frac12\sum_{\mu\nu}P_{\mu\nu}\nabla\chi_\mu\cdot\nabla\chi_\nu$ gives the third.</li>
+<li><b>Relation to automatic differentiation.</b>At each grid point the network maps $(\rho,\sigma,\tau)$ to $e_\theta$. Reverse-mode automatic differentiation computes the three partial derivatives in one backward sweep, at a cost of the same order as one forward evaluation. Any differentiable network therefore comes with a usable $v_{xc}$ for free.</li>
+</ol></details>
+<div class="tbl"><table>
+<tr><th>Work</th><th>What is learned</th><th>Characteristics</th></tr>
+<tr><td>Nagai–Akashi–Sugino (preprint 2019, published 2020)</td><td>The whole $E_{xc}$, with nonlocal terms optionally added through the architecture</td><td>Trained on only a few small molecules, yet transferable to more than a hundred molecules with accuracy comparable to standard functionals. The functional derivative is obtained by backpropagation</td></tr>
+<tr><td>NeuralXC (Dick, Fernandez-Serra, 2020)</td><td>A correction on top of PBE, $E=E_{\rm PBE}+E_{\rm ML}$</td><td>The density is projected onto atom-centred basis functions, the coefficients are turned into rotationally invariant descriptors and fed to a network. The target is CCSD(T) energies</td></tr>
+<tr><td>DeePKS (Chen, Zhang, Wang, E, 2021)</td><td>A correction on top of a baseline functional</td><td>Descriptors are eigenvalues of projected density matrices, training alternates with self-consistent calculations, and the labels include energies and forces</td></tr>
+</table></div>
+<p>The NeuralXC potential fits on one line. The raw material of the descriptors is the projection coefficients $c_{nlm}=\int\rho\,\psi_{nlm}\,d\mathbf r$, and the chain rule gives</p>
+[[4]]
+<p>The potential automatically lies in the smooth space spanned by the basis functions, and the noise problem that Snyder ran into is gone. The authors' results for water: the root-mean-square error of the monomer energy drops from 61 meV for PBE to 1.8 meV, and the dipole moment improves from 1.814 D to 1.851 D (experiment: 1.855 D). They also say plainly that functionals of this kind are tailored to the class of systems they were trained on and are not universal.</p>
+</section>
+
+<section id="ml-diff" y="2021" tag="End-to-end training" who="L. Li, S. Hoyer, R. Pederson, R. Sun, E. D. Cubuk, P. Riley, K. Burke; M. F. Kasim, S. M. Vinko; S. Dick, M. Fernandez-Serra">
+<h3>Differentiable Kohn–Sham: putting the self-consistent loop inside training</h3>
+<p>There is a gap between training on fixed densities and use in a self-consistent calculation: during training the functional is fed densities computed by someone else, and in use it has to find the density by itself. In 2021 three groups closed that gap independently, by making the entire Kohn–Sham calculation differentiable.</p>
+<div class="thm"><b>Two gradient formulas</b>　Let the self-consistent density be the fixed point $\rho^\star=G(\rho^\star,\theta)$, where $G$ stands for the step “build the potential from the density, solve the eigenvalue problem, occupy the orbitals”. Then
+[[1]]</div>
+<details class="deriv" open><summary>Derivation<span>four steps</span></summary>
+<ol class="steps">
+<li><b>The gradient of the energy does not have to pass through the self-consistent loop.</b>The self-consistent solution is a stationary point of the total energy functional at fixed particle number: $\delta E^{\theta}/\delta\rho\,|_{\rho^\star}=\mu$. By the chain rule
+[[2]]
+The particle number does not depend on $\theta$, so the second term vanishes. Within $E^\theta$ only $E_{xc}^\theta$ depends on $\theta$ explicitly. This is the Hellmann–Feynman theorem for a parameter.</li>
+<li><b>The gradient of the density needs linear response.</b>Take the total derivative of the fixed-point equation:
+[[3]]
+Rearranging gives the second formula of the result. $(\mathbf I-\partial G/\partial\rho)^{-1}$ is the response operator of the self-consistent field, the same one that appears in the coupled-perturbed Kohn–Sham equations.</li>
+<li><b>Another way: unroll the iterations.</b>Li and co-workers do not use the implicit formula. They treat $K$ iterations (including density mixing) as a computation graph with $K$ layers and backpropagate through every step. The loss is
+[[4]]
+The energy term scores every step along the iteration trajectory, so the network learns to steer the initial density toward the correct solution.</li>
+<li><b>Why this is a regularizer.</b>When trained on fixed densities, the network only has to return the right numbers on the training densities. Inside the self-consistent loop it must also make the correct density a fixed point of the iteration. That amounts to constraining the derivative of the functional near the training densities as well, which closes exactly the loophole identified in <a href="#ml-fit">step 3 of the pre-history section</a>.</li>
+</ol></details>
+<p>The effect is striking. Li and co-workers used a one-dimensional model of H₂ with DMRG results as reference: with only two internuclear separations as training data, the whole dissociation curve was learned to within chemical accuracy, including the strongly correlated dissociation limit. A control model that regresses the energy directly without going through the Kohn–Sham equations cannot do this even with 20 samples. Kasim and Vinko carried the idea over to real three-dimensional molecules; according to their abstract, a network trained on only 8 experimental data points improved the predicted atomization energies of 104 molecules. Dick and Fernandez-Serra used the same technique to train a constrained meta-GGA with both energies and densities in the loss.</p>
+<p>Step 1 has a practical corollary: if the loss contains only energies, one can train on self-consistent densities without backpropagating through the iterations. The fine-tuning stage of <a href="#ml-skala">Skala</a> does exactly that.</p>
+</section>
+
+<section id="ml-dm21" y="2021" tag="Exact conditions as data" who="J. Kirkpatrick, B. McMorrow, D. H. P. Turban, A. L. Gaunt and 13 others, including P. Mori-Sánchez and A. J. Cohen (DeepMind)">
+<h3>DM21: training on fractional-electron conditions</h3>
+<p>The <a href="#frac">fractional-charge and fractional-spin conditions</a> are exact, yet they cannot be written into the form of a semilocal functional. DeepMind took another angle: turn them into training examples. Cohen and Mori-Sánchez, who formulated the two conditions, are both on the author list.</p>
+<div class="thm"><b>Labels that cost nothing</b>　For an atom, take reference densities and energies for $N$ and $N+1$ electrons and put $\rho_\delta=(1-\delta)\rho_N+\delta\rho_{N+1}$. <a href="#pplb">PPLB</a> gives the exact energy
+[[1]]
+So $(\rho_\delta,\ E[\rho_\delta])$ is a training point whose label is known completely, with no additional quantum-chemistry calculation. Fractional spin works the same way: for any convex combination of degenerate spin states the energy is unchanged.</div>
+<details class="deriv" open><summary>Derivation<span>why a semilocal functional must be wrong, and by how much</span></summary>
+<ol class="steps">
+<li><b>How the exact functional scales for a fractional electron.</b>Take a one-electron density $\rho_1$ (the hydrogen atom, say) and consider $\delta\rho_1$ with $0\le\delta\le1$. The exact energy is $\delta E(1)$. Among its components, $T_s$ and the external energy are linear in $\delta$, and the Hartree energy is quadratic: $E_H[\delta\rho_1]=\delta^2E_H[\rho_1]$. With the <a href="#sic">one-electron condition</a> $E_{xc}[\rho_1]=-E_H[\rho_1]$ we solve for
+[[2]]
+The exact $E_{xc}$ has to be quadratic in $\delta$ in order to cancel the Hartree term.</li>
+<li><b>How LDA exchange scales.</b>$E_x^{\rm LDA}\propto\int\rho^{4/3}$, so $E_x^{\rm LDA}[\delta\rho_1]=\delta^{4/3}E_x^{\rm LDA}[\rho_1]$. The exponent is $4/3$, not $2$. A GGA enhancement factor does not rescue this: under $\rho\to\delta\rho$ we get $s\to\delta^{-1/3}s$, and producing $\delta^2$ pointwise would require $F(s)\propto s^{-2}$, which contradicts $F(0)=1$.</li>
+<li><b>The deviation from the straight line.</b>Keeping only Hartree and exchange, on a fixed density
+[[3]]</li>
+<li><b>Plug in the hydrogen atom.</b>$E_H=0.3125$ Hartree, and the spin-polarized LDA exchange energy is $E_x^{\rm LDA}=-0.2680$ Hartree. With $\delta=\tfrac12$:
+[[4]]
+The energy of half an electron comes out too low by about 32 kcal/mol. This is where the too-low energy of stretched H₂⁺ comes from, which is to say the delocalization error.</li>
+</ol></details>
+<p><b>What DM21 does.</b>At each grid point the network receives $\rho$, $|\nabla\rho|$, $\tau$, and in addition two local Hartree–Fock exchange energy densities (one range-separated, one full). The last two features carry nonlocal information and make it possible for the model to express the quadratic behaviour required in step 1. The training set has 2235 reactions in all: 1161 are atomization energies, ionization potentials, electron affinities and intermolecular binding energies of small molecules (elements H–Kr), and 1074 are fractional-charge and fractional-spin conditions for the atoms H–Ar. Besides energy regression, the loss has a gradient-regularization term derived from perturbation theory, which makes the functional derivative usable in self-consistent calculations. The training itself is carried out on fixed B3LYP densities.</p>
+<p><b>Results and controversy.</b>The paper reports that DM21 outperforms the hybrid functionals of the time on main-group chemistry benchmarks, with an error below 5 kcal/mol on the randomly constructed molecule set MB16-43, where SCAN gives about 15. It also shows dissociation curves of H₂⁺ and H₂. In 2022 Gerasimov and co-workers published a Comment in the same journal, arguing that the published results do not suffice to show that the model generalizes to fractional-electron systems outside the training set, and that this conclusion needs to be re-examined. The original authors replied. The dispute is a good lesson for the whole field of machine-learned functionals: <b>doing well inside the training distribution is not the same as satisfying a constraint</b>. A constraint is a universal statement about all densities, and data can supply only finitely many instances.</p>
+</section>
+
+<section id="ml-cons" y="2021–2022" tag="Architecture as constraint" who="R. Nagai, R. Akashi, O. Sugino; K. Pokharel, J. W. Furness, Y. Yao, V. Blum, T. J. P. Irons, A. M. Teale, J. Sun; S. Dick, M. Fernandez-Serra; K. Bystrom, B. Kozinsky">
+<h3>Writing exact constraints into the network</h3>
+<p>The DM21 dispute points to a cleaner way: whatever constraint can be written into the architecture should not be left for the data to teach. Written into the architecture means valid for all weights and all densities, which is what a constraint is supposed to mean. Each of the three constructions below can be proved in a few lines.</p>
+<details class="deriv" open><summary>Three constructions<span>each with its proof</span></summary>
+<ol class="steps">
+<li><b>Pinning one limiting value.</b>Require $F(\mathbf x_0)=f_0$, for example the uniform-gas limit $F(s{=}0,\alpha{=}1)=1$. Put
+[[1]]
+where $N_\theta$ is any network. Setting $\mathbf x=\mathbf x_0$ gives $F_\theta(\mathbf x_0)=f_0$ at once, independently of the weights.</li>
+<li><b>Pinning several limits at once.</b>Suppose there are $n$ limit points $\mathbf x_1,\dots,\mathbf x_n$ with values $f_1,\dots,f_n$. Take weight functions $\omega_i$ with $\omega_i(\mathbf x_j)=\delta_{ij}$ and $\sum_i\omega_i=1$, and put
+[[2]]
+At $\mathbf x_j$ only the term $i=j$ survives, with value $f_j$. The condition $\sum_i\omega_i=1$ ensures that away from the limit points the output of the network is not squashed. This is the idea of Lagrange interpolation; Nagai, Akashi and Sugino used a construction of this type to impose asymptotic constraints on a network.</li>
+<li><b>Inequality constraints: squash the output.</b>Require $0\le F\le F_{\max}$. Pass the raw output $a_\theta(\mathbf x)\in\mathbb R$ of the network through a bounded function. Both of the following are in common use:
+[[3]]
+Both take values inside $(0,F_{\max}]$. Since $\varepsilon_x^{unif}$ is negative, pointwise $e_{xc}\ge F_{\max}\,\rho\,\varepsilon_x^{unif}$, and integration gives
+[[4]]
+which is a lower bound of <a href="#lo">Lieb–Oxford</a> form, valid for any density and any weights. Pokharel and co-workers take $F_{\max}=2.215$ (corresponding to the constant $2.215\times0.7386=1.636$), and for the exchange part separately the $1.174$ of <a href="#scan">SCAN</a>.</li>
+</ol></details>
+<div class="tbl"><table>
+<tr><th>Constraint</th><th>How to build it in</th><th>Difficulty</th></tr>
+<tr><td>Uniform scaling of exchange</td><td>The exchange network receives dimensionless features only (see the <a href="#ml-why">starting-point section</a>)</td><td><span class="pill ok">Easy</span></td></tr>
+<tr><td>Spin scaling</td><td>Train only the unpolarized network and generate the polarized case from $E_x[\rho_\uparrow,\rho_\downarrow]=\frac12E_x[2\rho_\uparrow]+\frac12E_x[2\rho_\downarrow]$</td><td><span class="pill ok">Easy</span></td></tr>
+<tr><td>Uniform-gas limit, one-electron limit</td><td>Constructions 1 and 2</td><td><span class="pill ok">Easy</span></td></tr>
+<tr><td>Lieb–Oxford bound, $E_c\le0$</td><td>Construction 3</td><td><span class="pill ok">Easy</span></td></tr>
+<tr><td>Gradient-expansion coefficients</td><td>Requires constraining derivatives of $F$ at the limit points; feasible but tedious</td><td><span class="pill mid">Partly feasible</span></td></tr>
+<tr><td>Fractional charge, fractional spin</td><td>Intrinsically nonlocal; at present they can only be fed in as data</td><td><span class="pill no">Cannot be built in</span></td></tr>
+</table></div>
+<p>Pokharel and co-workers ran a clean controlled experiment: let a network reproduce SCAN using only $\rho$ and its derivatives (that is, without $\tau$), build in every constraint from the list above that can be built in, and train on just 20 atoms plus a few jellium surfaces as “appropriate norms”. The result transfers to both molecules and periodic systems. The role of the constraints here is to carry the information in a tiny amount of data beyond the training set. The CIDER approach of Bystrom and Kozinsky applies the same idea to nonlocal features: first design nonlocal descriptors that are invariant under uniform scaling, and the scaling relation for exchange again holds automatically.</p>
+<p>This is where the mathematical route and the data route actually join. The <a href="#constraints">list of constraints</a> is no longer only a design specification for hand-built functionals. It has become a design specification for network architectures as well.</p>
+</section>
+
+<section id="ml-skala" y="2025–2026" tag="Learned nonlocality" who="G. Luise, C.-W. Huang, T. Vogels, D. P. Kooi, S. Ehlert, S. Lanius, …, P. Gori-Giorgi (Microsoft Research)">
+<h3>Skala: letting the network learn the nonlocal features itself</h3>
+<p>Each step up Jacob's ladder needs a person to design a new nonlocal ingredient, and the cost rises with it. Skala's bet is that nonlocality, too, can be learned from data, and learned cheaply. The last author of the paper, Paola Gori-Giorgi, is the same person who appears in the sections on <a href="#sce">strictly correlated electrons</a> and <a href="#ot">optimal-transport DFT</a>.</p>
+<div class="tbl"><table>
+<tr><th>Question</th><th>Skala's answer</th></tr>
+<tr><td>What the model sees</td><td>Meta-GGA features on the integration grid. They first pass through a pointwise local network and then exchange information through a layer on a coarse grid of atomic centres, which yields nonlocal features. The message passing is cut off by an envelope function that decays to zero beyond 5 bohr</td></tr>
+<tr><td>What is hard-wired</td><td>The enhancement factor passes through a sigmoid with range $(0,2)$, which guarantees a bound of Lieb–Oxford type (<a href="#ml-cons">construction 3 of the previous section</a>). The finite range guarantees size consistency</td></tr>
+<tr><td>What it is trained on</td><td>About 150,000 reaction energies with labels at the CCSD(T)/CBS level or better. The largest block is about 80,000 atomization energies (MSR-ACC/TAE). Molecules that overlap with the test benchmarks were removed</td></tr>
+<tr><td>How it is trained</td><td>Pretraining on fixed B3LYP densities, then fine-tuning on self-consistent densities without backpropagating through the self-consistent iterations (justified by <a href="#ml-diff">step 1 of the differentiable Kohn–Sham section</a>)</td></tr>
+<tr><td>Size</td><td>About 276,000 parameters in the version of the paper. Dispersion is handled by a fixed D3 correction and is not learned</td></tr>
+</table></div>
+<details class="deriv" open><summary>Derivation<span>why a finite range gives size consistency</span></summary>
+<ol class="steps">
+<li><b>Setting.</b>The system consists of two parts $A$ and $B$ far from each other, with density $\rho=\rho_A+\rho_B$. The model energy is $E_{xc}=\int e_\theta(\mathbf r;\rho)\,d\mathbf r$, where $e_\theta(\mathbf r;\rho)$ depends only on the values of $\rho$ inside the ball of radius $R_c$ centred at $\mathbf r$, and $R_c$ is the effective range of the model. Assume the two parts are more than $2R_c$ apart.</li>
+<li><b>Pointwise decomposition.</b>Let $\Omega_A$ be the region within distance $R_c$ of $A$, and $\Omega_B$ likewise; the two are disjoint. If $\mathbf r\in\Omega_A$, then inside the ball $\rho=\rho_A$, so $e_\theta(\mathbf r;\rho)=e_\theta(\mathbf r;\rho_A)$. Outside both regions the ball contains no density and the integrand is zero.</li>
+<li><b>Add up.</b>
+[[1]]
+A global nonlocal feature (pooling over the whole molecule, for instance) would break this step. The cutoff is the price paid for this constraint: correlations beyond the range are in principle invisible to the model.</li>
+</ol></details>
+<p><b>Results.</b>The paper reports chemical accuracy (about 1 kcal/mol) on the atomization-energy benchmark W4-17, with an error roughly half that of ωB97M-V; dipole-moment errors below those of B3LYP; and a cost that stays at the meta-GGA level. On the broad main-group benchmark GMTKN55, the abstract of the fifth version of the paper (February 2026) gives 2.8 kcal/mol and states that this surpasses the best hybrid functionals available.</p>
+<p><b>Skala 1.1.</b>The code repository added support for Skala-1.1 in April 2026. A Microsoft Research blog post of 20 August 2026 says that the training data of the new version is 2.5 times that of the first public release, with new categories such as electron affinities and noncovalent clusters. The model card gives about 385,000 parameters and a WTMAD-2 of 2.59 kcal/mol on GMTKN55. That number comes from a different source than the 2.8 above, and the two may not be defined in the same way. The model is integrated with PySCF (including the GPU version), ASE and CP2K, and the blog says the run time on a GPU is comparable to r²SCAN.</p>
+<p><b>The limits it admits itself.</b>Dispersion is not learned. Multireference and strongly correlated systems are absent from the training data, because accurate labels for them are themselves hard to produce at scale. Self-consistent convergence is less smooth than with traditional functionals. On heavy elements and out-of-distribution test sets it mostly manages only to be no worse than a GGA. The paper also records a notable phenomenon: when fine-tuning runs too long, the model learns to exploit error cancellation, so that reaction energies keep improving while self-consistent densities begin to degrade. The wording of the model card is equally restrained: this is not a production-grade model, and energy differences are more reliable than the total energy of a single molecule.</p>
+</section>
+
+<section id="ml-limits" y="Limits" tag="" who="">
+<h3>What a learned functional cannot guarantee</h3>
+<p>To put this route back into the whole picture, start with some numbers. The parameter counts and data sizes in the table are meant only as orders of magnitude.</p>
+<div class="tbl"><table>
+<tr><th>Functional</th><th>Year</th><th>Parameters fixed by data</th><th>Training data</th></tr>
+<tr><td>PBE</td><td class="num">1996</td><td class="num">0</td><td>None; everything comes from constraints</td></tr>
+<tr><td>B97</td><td class="num">1997</td><td class="num">10</td><td>A little over a hundred thermochemical data</td></tr>
+<tr><td>SCAN</td><td class="num">2015</td><td class="num">7</td><td>A few “appropriate norm” systems, no bonded molecules</td></tr>
+<tr><td>ωB97M-V</td><td class="num">2016</td><td class="num">12</td><td>870 training points</td></tr>
+<tr><td>DM21</td><td class="num">2021</td><td>One multilayer perceptron</td><td>2235 reactions, nearly half of them fractional-electron conditions</td></tr>
+<tr><td>Skala</td><td class="num">2025</td><td class="num">≈ 276 000</td><td>About 150,000 reaction energies</td></tr>
+</table></div>
+<p>Four things need to be said clearly.</p>
+<ol>
+<li><b>There is no guarantee of extrapolation.</b>The construction in the <a href="#ml-fit">pre-history section</a> shows that finitely many training points are compatible with infinitely many functionals. How a model behaves outside the training distribution is decided jointly by the constraints hard-wired into its architecture and by the implicit preferences of the optimization, and only the former can be proved.</li>
+<li><b>Energy and density may trade off against each other.</b>From Medvedev's warning to the error cancellation observed while fine-tuning Skala, this problem runs through the whole story. A preprint from November 2026 (Chen, Truhlar, He) offers a way that needs no self-consistent iterations during training: invert the reference density to obtain orbitals, predict with a single Fock-matrix build the density the functional would reach self-consistently (to first order), and use its difference from the reference density as a penalty term. For functionals that are linear in their parameters the training becomes a convex problem. The hybrid functional the authors refitted in this way has a lower energy error than MN15 and a density error about one twenty-second of MN15's. It is a preprint and has not been peer reviewed.</li>
+<li><b>There are no labels where correlation is strong.</b>The training data come from methods of the CCSD(T) type, which are unreliable precisely for multireference systems. In that region the model has not learned badly; it has had nothing to learn from. This is the gap that the <a href="#qc-ai">quantum-computing route</a> might fill.</li>
+<li><b>The complexity ceiling does not move when the model gets bigger.</b><a href="#qma">QMA hardness</a> is a statement about the problem itself and has nothing to do with the family of functions used to approximate it. A network that is at once universal, efficient and exact does not exist, any more than a formula with those properties does. What can be hoped for is this: accurate enough on the part of density space that matters for chemistry, and aware of where it is not accurate.</li>
+</ol>
+<p>So the relation between this route and the mathematical routes is a division of labour, not a replacement. Constraints tell the network what to do where there are no data, and data tell the network what values to take where constraints have no say. <a href="#pbe">PBE</a> sits at one end of this spectrum and Skala near the other, and both work from the same <a href="#constraints">list of constraints</a>.</p>
 </section>
 
 <section id="routes" y="Overview" tag="" who="">
 <h3>The mathematics has in fact followed four routes</h3>
-<p>Sorting the milestones by method reveals four routes that are fairly independent and yet lean on one another. This classification is this page's own summary, not standard terminology in the literature. Quantum computing is a further road opened outside these four: it does not try to write down a formula, it tries to compute the number directly.</p>
+<p>Sorting the milestones by method reveals four routes that are fairly independent and yet lean on one another. This classification is this page's own summary, not standard terminology in the literature. Quantum computing is a further road opened outside these four: it does not try to write down a formula, it tries to compute the number directly. <a href="#ml-why">Machine learning</a> is yet another: it does not derive a formula, it lets data pick one out within the bounds the constraints set.</p>
 [[routes]]
 <p>How the routes lean on one another is clear. Every parameter of the “construction” route comes from a theorem of the “exact representation” route or the “constraints and limits” route. Almost every proof in “constraints and limits” starts from the constrained search of the “existence and definition” route. And the endpoint $\lambda\to\infty$ of “exact representation” is the SCE of “constraints and limits”.</p>
 </section>
@@ -661,6 +901,7 @@ The stationarity condition is exactly “the Kohn–Sham density equals the targ
 <tr><td>Derive energy bounds and exact constraints</td><td><span class="pill mid">Many results</span></td><td><a href="#constraints">List of constraints</a>. The optimal Lieb–Oxford constant is still unknown; only $1.44\le C\le1.58$ is known</td></tr>
 <tr><td>Solve special systems and limiting cases</td><td><span class="pill mid">Partly done</span></td><td>Uniform electron gas (exchange analytic, correlation numerical); the high-density limit; the <a href="#sce">strong-correlation limit</a> is rigorously solvable in one dimension and for $N=2$</td></tr>
 <tr><td>Build accurate non-empirical approximations</td><td><span class="pill mid">Steady progress</span></td><td><a href="#pbe">PBE</a>, <a href="#scan">SCAN</a>, <a href="#r2scan">r²SCAN</a>, <a href="#rsx">RSX-r²SCAN</a>. Strong correlation and fractional spin remain weak spots</td></tr>
+<tr><td>Learn the functional from data</td><td><span class="pill mid">Moving fast</span></td><td><a href="#ml-dm21">DM21</a>, <a href="#ml-skala">Skala</a>. Close to chemical accuracy for main-group chemistry; no guarantee outside the training distribution, and no labels where correlation is strong</td></tr>
 <tr><td>Find a universal and efficient exact expression</td><td><span class="pill no">Unsolved</span></td><td><a href="#qma">QMA-hardness</a> indicates that in general it very likely does not exist</td></tr>
 </table></div>
 <p>This table selects representative milestones. Results of different kinds cannot be converted into “so many per cent of the way to the exact functional”. Anyone who quotes you such a percentage is pulling your leg.</p>
@@ -689,5 +930,6 @@ The stationarity condition is exactly “the Kohn–Sham density equals the targ
 <li>Volumes, pages and DOIs of the remaining classic papers (1927–2020) come from standard bibliographic records and were not click-verified one by one. A few entries give only journal volume and page without a DOI. That is because I could not confirm the DOI and preferred to leave it out.</li>
 <li>The original outline dates optimal-transport DFT to 2012. The paper of Buttazzo–De Pascale–Gori-Giorgi was indeed published in 2012. The preprint of the independent work by Cotar–Friesecke–Klüppelberg dates from 2011, with formal publication in 2013.</li>
 <li>The original outline says SCAN “satisfies 17 exact constraints”. The accurate statement is: it satisfies all 17 known constraints that a semilocal meta-GGA can satisfy.</li>
+<li>For the machine-learning route, the following were checked online: Snyder et al. 2012, Brockherde et al. 2017, Nagai–Akashi–Sugino (the 2019 and 2021 preprints), NeuralXC, DeePKS, Li et al. 2021, Dick–Fernandez-Serra 2021, the DM21 paper and the Comment by Gerasimov et al., Pokharel et al. 2022, the Skala preprint with its model card and blog post, and the Chen–Truhlar–He preprint. The volume and page numbers of B97, ωB97M-V, Medvedev et al. 2017, Kasim–Vinko and CIDER, and the parameter counts and numbers of training points given for B97, SCAN and ωB97M-V in the comparison table, are from memory and were not checked online, which is why those entries carry no DOI.</li>
 </ul>
 </section>
