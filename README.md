@@ -48,6 +48,8 @@ The whole page is one dial. The seven routes are seven sectors on it, each with 
 | **VI** | Machine-learned functionals | If no formula can be written down, can data pick one out within the bounds the constraints set? | A regression problem · Before deep learning · Kernel ridge regression · Learning the HK map · Neural functionals · Differentiable Kohn–Sham · DM21 · Constraints built in · Skala · No guarantees |
 | **VII** | The big picture and open problems | Where does each route stand, and what is still open? | Four routes · Status table · Open problems · Citation check |
 
+<br>
+
 <div align="center">
 <img src="docs/routes.png" alt="The overview node, with one card per route" width="720">
 </div>
@@ -56,7 +58,7 @@ The whole page is one dial. The seven routes are seven sectors on it, each with 
 
 ### Derivations written out in full
 
-Each exact result has a collapsible derivation that goes from the starting definition to the final formula in numbered steps, with nothing left as an exercise. There are 33 of these. Below is the first part of the five-step route from the Hartree–Fock exchange integral to Dirac's $\rho^{4/3}$.
+Each exact result has a collapsible derivation that goes from the starting definition to the final formula in numbered steps, with nothing left as an exercise. There are 33 of these. Below are the first three of the five steps from the Hartree–Fock exchange integral to Dirac's $\rho^{4/3}$.
 
 <div align="center">
 <img src="docs/derivation.png" alt="Step-by-step derivation of the Dirac exchange energy" width="760">

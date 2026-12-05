@@ -6,12 +6,12 @@
 七条路线，七段时间轴，装在同一只转盘上。每个精确结果都把推导一步步写出来。</p>
 
 <p>
-  <a href="https://felixjiashengfu.github.io/exc-functional-history/"><img alt="在线访问" src="https://img.shields.io/badge/在线访问-打开-2a47a8?style=flat-square"></a>
-  <img alt="语言" src="https://img.shields.io/badge/语言-6-6d3aa0?style=flat-square">
-  <img alt="路线" src="https://img.shields.io/badge/路线-7-a3264c?style=flat-square">
-  <img alt="节点" src="https://img.shields.io/badge/节点-46-95580a?style=flat-square">
-  <img alt="公式" src="https://img.shields.io/badge/公式-6217%20条经%20KaTeX%20校验-0f7466?style=flat-square">
-  <img alt="运行依赖" src="https://img.shields.io/badge/运行依赖-无-3c7a1e?style=flat-square">
+  <a href="https://felixjiashengfu.github.io/exc-functional-history/"><img alt="在线访问" src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E8%AE%BF%E9%97%AE-%E6%89%93%E5%BC%80-2a47a8?style=flat-square"></a>
+  <img alt="语言" src="https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-6-6d3aa0?style=flat-square">
+  <img alt="路线" src="https://img.shields.io/badge/%E8%B7%AF%E7%BA%BF-7-a3264c?style=flat-square">
+  <img alt="节点" src="https://img.shields.io/badge/%E8%8A%82%E7%82%B9-46-95580a?style=flat-square">
+  <img alt="公式" src="https://img.shields.io/badge/%E5%85%AC%E5%BC%8F-6217%20%E6%9D%A1%E7%BB%8F%20KaTeX%20%E6%A0%A1%E9%AA%8C-0f7466?style=flat-square">
+  <img alt="运行依赖" src="https://img.shields.io/badge/%E8%BF%90%E8%A1%8C%E4%BE%9D%E8%B5%96-%E6%97%A0-3c7a1e?style=flat-square">
 </p>
 
 <p><a href="README.md">English</a> · <b>简体中文</b></p>
@@ -31,7 +31,7 @@
 ## 转盘
 
 <div align="center">
-<img src="docs/dial.gif" alt="转盘从路线 I 转到路线 IV，再转到路线 VI，然后转回来" width="820">
+<img src="docs/dial.zh.gif" alt="转盘从路线 I 转到路线 IV，再转到路线 VI，然后转回来" width="820">
 </div>
 
 整个页面是一只转盘。七条路线是转盘上的七个扇区，各有自己的时间轴。选一条路线，转盘就转到那个扇区。点一个节点，内容就地显示，页面不会滚走。转盘也可以用鼠标拖，或者用 <kbd>←</kbd> <kbd>→</kbd> 键一格一格走。
@@ -48,18 +48,20 @@
 | **VI** | 机器学习泛函 | 写不出公式，能不能让数据在约束划定的范围内把它挑出来？ | 回归问题 · 拟合前史 · 核岭回归 · 学 HK 映射 · 神经网络泛函 · 可微 Kohn–Sham · DM21 · 约束写进网络 · Skala · 保证不了什么 |
 | **VII** | 全景与未解问题 | 每条路线走到了哪一步，还剩什么没解决？ | 四条路线 · 进度表 · 未解问题 · 引用核对 |
 
+<br>
+
 <div align="center">
-<img src="docs/routes.png" alt="总览节点，每条路线一张卡片" width="720">
+<img src="docs/routes.zh.png" alt="总览节点，每条路线一张卡片" width="720">
 </div>
 
 ## 每个节点里有什么
 
 ### 完整写出的推导
 
-每个精确结果都带一段可以折叠的推导，从起点的定义一步一步编号写到最后的公式，不留“读者自证”。这样的推导一共 33 段。下图是从 Hartree–Fock 交换积分推到 Dirac 的 $\rho^{4/3}$ 那五步的前半部分。
+每个精确结果都带一段可以折叠的推导，从起点的定义一步一步编号写到最后的公式，不留“读者自证”。这样的推导一共 33 段。下图是从 Hartree–Fock 交换积分推到 Dirac 的 $\rho^{4/3}$ 那五步里的前三步。
 
 <div align="center">
-<img src="docs/derivation.png" alt="Dirac 交换能的逐步推导" width="760">
+<img src="docs/derivation.zh.png" alt="Dirac 交换能的逐步推导" width="760">
 </div>
 
 ### 六种语言，同一套公式
