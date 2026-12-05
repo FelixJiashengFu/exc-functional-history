@@ -244,6 +244,7 @@ function build(){
 function firstYear(y){var m=/\d{4}/.exec(y);return m?m[0]:y;}
 function labels(){
   document.documentElement.lang=L.ui.htmlLang;
+  document.title=L.ui.title.replace(/\$[^$]*\$/g,'E_xc[ρ]');
   $('kicker').textContent=L.ui.kicker; $('title').innerHTML=L.ui.title; $('lede').textContent=L.ui.lede;
   $('hint').textContent=L.ui.hint; $('foot').textContent=L.ui.footer;
   $('prev').setAttribute('aria-label',L.ui.prev); $('next').setAttribute('aria-label',L.ui.next);

@@ -2,6 +2,8 @@
 
 **English** · [中文](#中文)
 
+**Live site / 在线访问:** https://felixjiashengfu.github.io/exc-functional-history/
+
 A single-page site that walks through the mathematics of the exchange–correlation functional of density functional theory, 1927 – 2026. Every exact result comes with its derivation written out step by step. Available in Chinese, English, German, Japanese and Russian.
 
 The page is one rotating dial. Six routes sit on it as six sectors, each with its own timeline. Choosing a route turns the dial to that sector, and clicking a node shows that node's content in place, with no scrolling.
@@ -21,7 +23,7 @@ Scope: the main line follows the mathematical and exact-constraint route. Empiri
 
 Open `index.html` in a browser. Nothing needs to be installed or served: content is loaded with plain `<script>` tags, so it also works from `file://`. KaTeX and the fonts come from public CDNs, so the first load needs a network connection.
 
-To host it with GitHub Pages: Settings → Pages → Deploy from a branch → `main` / `(root)`.
+The live site is served by GitHub Pages from the `gh-pages` branch, which is kept identical to `main`. After a change, push both: `git push origin main main:gh-pages`.
 
 Links: `index.html#pbe` opens a node directly, `?lang=de` forces a language (`zh`, `en`, `de`, `ja`, `ru`). Without it the page follows the browser language.
 
@@ -75,7 +77,7 @@ Passages labelled "sketch" or "argument" are not complete proofs. The last node 
 
 用浏览器直接打开 `index.html` 即可，不需要安装或起服务。内容用普通的 `<script>` 标签加载，所以 `file://` 下也能用。KaTeX 和字体来自公共 CDN，首次打开需要联网。
 
-用 GitHub Pages 托管：Settings → Pages → Deploy from a branch → `main` / `(root)`。
+在线站点由 GitHub Pages 从 `gh-pages` 分支发布，该分支与 `main` 保持一致。改动后两个分支一起推：`git push origin main main:gh-pages`。
 
 链接：`index.html#pbe` 直接打开某个节点，`?lang=de` 指定语言（`zh`、`en`、`de`、`ja`、`ru`）。不指定时跟随浏览器语言。
 
