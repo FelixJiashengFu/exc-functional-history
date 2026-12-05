@@ -2,7 +2,7 @@
  "htmlLang": "en",
  "kicker": "1927 — 2026 · the missing piece of DFT",
  "title": "A mathematical history of the exchange–correlation functional $E_{xc}[\\rho]$",
- "lede": "Six routes, six timelines, mounted on one dial. Pick a route and the dial turns to it. Click a node and only that node is shown below. Every exact result comes with its derivation, step by step.",
+ "lede": "Seven routes, seven timelines, mounted on one dial. Pick a route and the dial turns to it. Click a node and only that node is shown below. Every exact result comes with its derivation, step by step.",
  "hint": "Drag the dial, or use the ← → keys",
  "footer": "Atomic units throughout. Passages marked “sketch” or “argument” are not complete proofs. For those, read the original papers.",
  "refs": "References",
@@ -39,6 +39,12 @@
    "name": "Quantum computing",
    "q": "What if we skip the formula and just compute $E_{xc}$ directly?",
    "tools": "Tools: fermion encodings, VQE, phase estimation, complexity theory."
+  },
+  {
+   "tab": "Machine learning",
+   "name": "Machine-learned functionals",
+   "q": "If no formula can be written down, can data pick one out within the bounds the constraints set?",
+   "tools": "Tools: regression, automatic differentiation, differentiable Kohn–Sham calculations, high-accuracy reference data."
   },
   {
    "tab": "Big picture",
@@ -80,6 +86,16 @@
   "qma": "QMA-hardness",
   "qc-papers": "Four papers",
   "qc-ai": "Division of labour",
+  "ml-why": "A regression problem",
+  "ml-fit": "Before deep learning",
+  "ml-krr": "Kernel ridge regression",
+  "ml-hk": "Learning the HK map",
+  "ml-nn": "Neural functionals",
+  "ml-diff": "Differentiable KS",
+  "ml-dm21": "DM21",
+  "ml-cons": "Constraints built in",
+  "ml-skala": "Skala",
+  "ml-limits": "No guarantees",
   "routes": "Four routes",
   "status": "Status table",
   "open": "Open problems",

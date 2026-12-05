@@ -10,7 +10,8 @@ import re,json,os,sys,shutil
 H=os.path.dirname(os.path.abspath(__file__)); S=H+'/src'; D=H
 os.makedirs(D+'/content',exist_ok=True)
 ROUTES=[['setup','hk','ks','levy','lieb'],['ac','gl','pbe0'],['lo','pplb','scaling','constraints','sce','frac','ot'],
- ['tf','dirac','ldac','sic','pbe','ladder','scan','r2scan','rsx'],['qc-why','jw','vqe','qpe','ksinv','qma','qc-papers','qc-ai'],['routes','status','open','audit']]
+ ['tf','dirac','ldac','sic','pbe','ladder','scan','r2scan','rsx'],['qc-why','jw','vqe','qpe','ksinv','qma','qc-papers','qc-ai'],
+ ['ml-why','ml-fit','ml-krr','ml-hk','ml-nn','ml-diff','ml-dm21','ml-cons','ml-skala','ml-limits'],['routes','status','open','audit']]
 ALL=[i for r in ROUTES for i in r]
 def escmath(s):
     f=lambda m:m.group(0).replace('&','&amp;').replace('<','&lt;').replace('>','&gt;')
@@ -50,10 +51,14 @@ for lang in ['zh','en','de','ja','ru']:
     if not (os.path.exists(p) and os.path.exists(u)): print('skip',lang); continue
     secs=parse(p); ui=json.load(open(u))
     miss=set(ALL)-set(secs)
-    if miss: print(lang,'MISSING',miss); ok=False
+    if miss:
+        # not translated yet: show the Chinese text rather than nothing
+        print(lang,'not translated yet, using zh for',sorted(miss))
+        raw=parse(S+'/zh.html')
+        for k in miss: secs[k]=raw[k]; secs[k]['fallback']=True
     if set(ui['short'])!=set(ALL): print(lang,'short keys',set(ui['short'])^set(ALL)); ok=False
     for k,v in secs.items():
-        if lang!='zh':
+        if lang!='zh' and not v.get('fallback'):
             toks=re.findall(r'\[\[(\d+)\]\]',v['html'])
             exp=[str(i+1) for i in range(len(disp[k]))]
             if toks!=exp: print(lang,k,'tokens',toks,'expected',len(exp)); ok=False

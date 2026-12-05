@@ -13,7 +13,7 @@
 :root{
   --bg:#f3f5f8; --surface:#ffffff; --sunk:#e9edf3;
   --ink:#182033; --muted:#566178; --line:#d0d7e3;
-  --r1:#2445a6; --r2:#6a3da3; --r3:#a3274f; --r4:#96590a; --r5:#0b6f68; --r6:#47546b;
+  --r1:#2445a6; --r2:#6a3da3; --r3:#a3274f; --r4:#96590a; --r5:#0b6f68; --r6:#3c7a1e; --r7:#47546b;
   --good:#1d7a46; --warn:#96590a; --bad:#a3274f;
   --display:"Source Serif 4","Noto Serif SC","Noto Serif JP","Songti SC","Hiragino Mincho ProN",serif;
   --body:"IBM Plex Sans","Noto Sans SC","Noto Sans JP","PingFang SC","Hiragino Sans","Microsoft YaHei",system-ui,sans-serif;
@@ -29,7 +29,7 @@
     color-scheme:dark;
     --bg:#0e121a; --surface:#161b27; --sunk:#1e2534;
     --ink:#e5e9f2; --muted:#98a3b9; --line:#2d3649;
-    --r1:#93abff; --r2:#c5a5f7; --r3:#f390b3; --r4:#e3ad5c; --r5:#62d2c5; --r6:#aab6cc;
+    --r1:#93abff; --r2:#c5a5f7; --r3:#f390b3; --r4:#e3ad5c; --r5:#62d2c5; --r6:#a5d977; --r7:#aab6cc;
     --good:#6fd39a; --warn:#e3ad5c; --bad:#f390b3;
   }
 }
@@ -37,11 +37,11 @@
   color-scheme:dark;
   --bg:#0e121a; --surface:#161b27; --sunk:#1e2534;
   --ink:#e5e9f2; --muted:#98a3b9; --line:#2d3649;
-  --r1:#93abff; --r2:#c5a5f7; --r3:#f390b3; --r4:#e3ad5c; --r5:#62d2c5; --r6:#aab6cc;
+  --r1:#93abff; --r2:#c5a5f7; --r3:#f390b3; --r4:#e3ad5c; --r5:#62d2c5; --r6:#a5d977; --r7:#aab6cc;
   --good:#6fd39a; --warn:#e3ad5c; --bad:#f390b3;
 }
 [data-r="0"]{--rc:var(--r1)} [data-r="1"]{--rc:var(--r2)} [data-r="2"]{--rc:var(--r3)}
-[data-r="3"]{--rc:var(--r4)} [data-r="4"]{--rc:var(--r5)} [data-r="5"]{--rc:var(--r6)}
+[data-r="3"]{--rc:var(--r4)} [data-r="4"]{--rc:var(--r5)} [data-r="5"]{--rc:var(--r6)} [data-r="6"]{--rc:var(--r7)}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.8;-webkit-text-size-adjust:100%;overflow-x:hidden}
@@ -61,8 +61,8 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(24px,3.6vw,38px);l
 .langs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 
 /* 路线选择 */
-.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:18px 0 0}
-@media (max-width:860px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:18px 0 0}
+@media (max-width:1000px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:430px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tab{position:relative;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px 9px;cursor:pointer;overflow:hidden;min-width:0;transition:border-color .3s,transform .3s}
 .tab::before{content:"";position:absolute;inset:0;background:var(--rc);opacity:0;transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .3s}
@@ -192,7 +192,7 @@ footer{color:var(--muted);font-size:13px;padding:26px 0 50px;text-align:center}
 (function(){
 'use strict';
 var X=window.EXC, ROUTES=X.routes, REFS=X.refs;
-var ROMAN=['I','II','III','IV','V','VI'];
+var ROMAN=['I','II','III','IV','V','VI','VII'];
 var $=function(id){return document.getElementById(id);};
 var stage=$('stage'), wheel=$('wheel'), card=$('card'), tabsEl=$('tabs');
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -291,7 +291,7 @@ function anim(el,frames,ms,opts){
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function routeCards(){
   var h='<div class="rcards">';
-  for(var r=0;r<5;r++){var q=L.ui.routes[r];
+  for(var r=0;r<ROUTES.length-1;r++){var q=L.ui.routes[r];
     h+='<button class="rcard" data-r="'+r+'" data-go="'+ROUTES[r][0]+'"><span class="n">'+L.ui.routeWord+' '+ROMAN[r]+'</span><b>'+esc(q.name)+'</b><span>'+esc(q.q)+'</span><span>'+esc(q.tools)+'</span></button>';}
   return h+'</div>';
 }

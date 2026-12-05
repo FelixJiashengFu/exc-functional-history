@@ -2,7 +2,7 @@
  "htmlLang": "de",
  "kicker": "1927 — 2026 · das fehlende Puzzleteil der DFT",
  "title": "Eine mathematische Geschichte des Austausch-Korrelations-Funktionals $E_{xc}[\\rho]$",
- "lede": "Sechs Wege, sechs Zeitachsen, auf einer einzigen Drehscheibe. Wählen Sie einen Weg, und die Scheibe dreht sich dorthin. Klicken Sie auf einen Knoten, und unten erscheint nur dieser. Jedes exakte Ergebnis wird Schritt für Schritt hergeleitet.",
+ "lede": "Sieben Wege, sieben Zeitachsen, auf einer einzigen Drehscheibe. Wählen Sie einen Weg, und die Scheibe dreht sich dorthin. Klicken Sie auf einen Knoten, und unten erscheint nur dieser. Jedes exakte Ergebnis wird Schritt für Schritt hergeleitet.",
  "hint": "Scheibe ziehen oder die Tasten ← → benutzen",
  "footer": "Durchgehend atomare Einheiten. Mit „Skizze“ oder „Argument“ gekennzeichnete Stellen sind keine vollständigen Beweise. Dafür lese man die Originalarbeiten.",
  "refs": "Literatur",
@@ -39,6 +39,12 @@
    "name": "Quantenrechnen",
    "q": "Und wenn man die Formel überspringt und $E_{xc}$ einfach direkt ausrechnet?",
    "tools": "Werkzeuge: Fermionenkodierungen, VQE, Phasenschätzung, Komplexitätstheorie."
+  },
+  {
+   "tab": "Maschinelles Lernen",
+   "name": "Maschinell gelernte Funktionale",
+   "q": "Wenn sich keine Formel hinschreiben lässt: Können Daten sie innerhalb der Grenzen auswählen, die die Bedingungen setzen?",
+   "tools": "Werkzeuge: Regression, automatisches Differenzieren, differenzierbare Kohn–Sham-Rechnungen, hochgenaue Referenzdaten."
   },
   {
    "tab": "Gesamtbild",
@@ -80,6 +86,16 @@
   "qma": "QMA-Schwere",
   "qc-papers": "Vier Arbeiten",
   "qc-ai": "Arbeitsteilung",
+  "ml-why": "Regression",
+  "ml-fit": "Vorgeschichte",
+  "ml-krr": "Kernel-Ridge-Regression",
+  "ml-hk": "HK-Abbildung lernen",
+  "ml-nn": "Neuronale Funktionale",
+  "ml-diff": "Differenzier­bares KS",
+  "ml-dm21": "DM21",
+  "ml-cons": "Eingebaute Bedingungen",
+  "ml-skala": "Skala",
+  "ml-limits": "Keine Garantien",
   "routes": "Vier Wege",
   "status": "Stand",
   "open": "Offene Probleme",
