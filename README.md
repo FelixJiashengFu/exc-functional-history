@@ -6,12 +6,12 @@
 Seven routes, seven timelines, one rotating dial. Every exact result comes with its derivation, step by step.</p>
 
 <p>
-  <a href="https://felixjiashengfu.github.io/exc-functional-history/"><img alt="live%20site" src="https://img.shields.io/badge/live%20site-open-2a47a8?style=flat-square"></a>
+  <a href="https://felixjiashengfu.github.io/exc-functional-history/"><img alt="live site" src="https://img.shields.io/badge/live%20site-open-2a47a8?style=flat-square"></a>
   <img alt="languages" src="https://img.shields.io/badge/languages-6-6d3aa0?style=flat-square">
   <img alt="routes" src="https://img.shields.io/badge/routes-7-a3264c?style=flat-square">
   <img alt="sections" src="https://img.shields.io/badge/sections-46-95580a?style=flat-square">
   <img alt="formulas" src="https://img.shields.io/badge/formulas-6217%20checked%20with%20KaTeX-0f7466?style=flat-square">
-  <img alt="runtime%20dependencies" src="https://img.shields.io/badge/runtime%20dependencies-none-3c7a1e?style=flat-square">
+  <img alt="runtime dependencies" src="https://img.shields.io/badge/runtime%20dependencies-none-3c7a1e?style=flat-square">
 </p>
 
 <p><b>English</b> · <a href="README.zh-CN.md">简体中文</a></p>
