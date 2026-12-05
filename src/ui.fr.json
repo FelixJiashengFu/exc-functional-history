@@ -1,0 +1,104 @@
+{
+ "htmlLang": "fr",
+ "kicker": "1927 — 2026 · la pièce manquante de la DFT",
+ "title": "Une histoire mathématique de la fonctionnelle d'échange-corrélation $E_{xc}[\\rho]$",
+ "lede": "Sept routes, sept frises chronologiques, montées sur un même cadran. Choisissez une route et le cadran tourne jusqu'à elle. Cliquez sur un nœud et seul ce nœud s'affiche en dessous. Chaque résultat exact est accompagné de sa dérivation, étape par étape.",
+ "hint": "Faites tourner le cadran, ou utilisez les touches ← →",
+ "footer": "Unités atomiques partout. Les passages marqués « squelette » ou « argument » ne sont pas des démonstrations complètes. Pour celles-ci, lisez les articles d'origine.",
+ "refs": "Références",
+ "prev": "Précédent",
+ "next": "Suivant",
+ "routeWord": "Route",
+ "routes": [
+  {
+   "tab": "Existence & définition",
+   "name": "Existence et définition rigoureuse",
+   "q": "Quel genre d'objet mathématique est $F[\\rho]$, où est-il défini et quelle est sa régularité ?",
+   "tools": "Outils : calcul des variations, analyse fonctionnelle, analyse convexe."
+  },
+  {
+   "tab": "Représen­tation exacte",
+   "name": "Représentation exacte",
+   "q": "Peut-on écrire $E_{xc}$ comme une formule exacte dont on s'approche pas à pas ?",
+   "tools": "Outils : intégration sur la constante de couplage, théorie des perturbations, théorème de fluctuation-dissipation."
+  },
+  {
+   "tab": "Contraintes & limites",
+   "name": "Inégalités, lois d'échelle et limites",
+   "q": "Sans connaître la fonctionnelle elle-même, peut-on savoir ce qu'elle doit satisfaire et ce qu'elle vaut dans les cas extrêmes ?",
+   "tools": "Outils : changements d'échelle, inégalités de théorie du potentiel, ensembles, transport optimal."
+  },
+  {
+   "tab": "Construction",
+   "name": "Construction à partir des contraintes",
+   "q": "En prenant les résultats des trois premières routes comme cahier des charges, jusqu'où peut-on pousser la qualité d'une approximation ?",
+   "tools": "Outils : gaz d'électrons uniforme, développements en gradient, interpolation, normes appropriées."
+  },
+  {
+   "tab": "Calcul quantique",
+   "name": "Calcul quantique",
+   "q": "Et si l'on se passait de formule pour calculer directement $E_{xc}$ ?",
+   "tools": "Outils : encodages de fermions, VQE, estimation de phase, théorie de la complexité."
+  },
+  {
+   "tab": "Appren­tissage auto­matique",
+   "name": "Fonctionnelles apprises par machine",
+   "q": "Si l'on ne peut pas écrire de formule, les données peuvent-elles en choisir une dans les limites fixées par les contraintes ?",
+   "tools": "Outils : régression, différentiation automatique, calculs de Kohn–Sham différentiables, données de référence de haute précision."
+  },
+  {
+   "tab": "Vue d'ensemble",
+   "name": "Vue d'ensemble et problèmes ouverts",
+   "q": "",
+   "tools": ""
+  }
+ ],
+ "short": {
+  "setup": "Notations",
+  "hk": "Théorème HK",
+  "ks": "Équations de Kohn–Sham",
+  "levy": "Recherche sous contrainte",
+  "lieb": "Fonctionnelle de Lieb",
+  "ac": "Connexion adiabatique",
+  "gl": "Görling–Levy",
+  "pbe0": "Le 1/4 des hybrides",
+  "lo": "Lieb–Oxford",
+  "pplb": "Discontinuité de la dérivée",
+  "scaling": "Lois d'échelle",
+  "constraints": "Liste des contraintes",
+  "sce": "Électrons strictement corrélés",
+  "frac": "Charge et spin fractionnaires",
+  "ot": "Transport optimal",
+  "tf": "Thomas–Fermi",
+  "dirac": "Échange de Dirac",
+  "ldac": "Corrélation LDA",
+  "sic": "Auto-interaction",
+  "pbe": "PBE",
+  "ladder": "Échelle de Jacob",
+  "scan": "SCAN",
+  "r2scan": "r²SCAN",
+  "rsx": "RSX-r²SCAN",
+  "qc-why": "Deux objectifs",
+  "jw": "Jordan–Wigner et BK",
+  "vqe": "VQE",
+  "qpe": "Estimation de phase",
+  "ksinv": "Inversion de KS",
+  "qma": "QMA-difficulté",
+  "qc-papers": "Quatre articles",
+  "qc-ai": "Partage des tâches",
+  "ml-why": "Un problème de régression",
+  "ml-fit": "Préhistoire",
+  "ml-krr": "Régression à noyau",
+  "ml-hk": "Apprendre l'application HK",
+  "ml-nn": "Réseaux de neurones",
+  "ml-diff": "Kohn–Sham différentiable",
+  "ml-dm21": "DM21",
+  "ml-cons": "Contraintes intégrées",
+  "ml-skala": "Skala",
+  "ml-limits": "Aucune garantie",
+  "routes": "Quatre routes",
+  "status": "Avancement",
+  "open": "Problèmes ouverts",
+  "audit": "Vérification des références"
+ }
+}

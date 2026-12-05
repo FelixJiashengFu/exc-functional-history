@@ -56,7 +56,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;color:var(--muted)}
 h1{font-family:var(--display);font-weight:900;font-size:clamp(24px,3.6vw,38px);line-height:1.25;margin:6px 0 8px;text-wrap:balance}
 .lede{max-width:46em;color:var(--muted);margin:0;font-size:15px;line-height:1.7}
-.langs{display:flex;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:3px;gap:2px;flex:none}
+.langs{display:flex;flex-wrap:wrap;max-width:100%;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:3px;gap:2px;flex:none}
 .langs button{border:0;background:none;border-radius:999px;padding:3px 12px;font-size:13.5px;cursor:pointer;color:var(--muted);transition:background .25s,color .25s}
 .langs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 
@@ -68,7 +68,7 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(24px,3.6vw,38px);l
 .tab::before{content:"";position:absolute;inset:0;background:var(--rc);opacity:0;transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .3s}
 .tab>*{position:relative}
 .tab .n{font-family:var(--mono);font-size:11.5px;color:var(--rc);letter-spacing:.06em;transition:color .3s}
-.tab .nm{display:block;font-family:var(--display);font-weight:700;font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}
+.tab .nm{display:block;font-family:var(--display);font-weight:700;font-size:15.5px;line-height:1.3;overflow-wrap:anywhere;hyphens:manual}
 .tab:hover{border-color:var(--rc)}
 .tab[aria-selected="true"]{border-color:var(--rc);color:var(--surface)}
 .tab[aria-selected="true"]::before{opacity:1;transform:none}
@@ -168,7 +168,7 @@ footer{color:var(--muted);font-size:13px;padding:26px 0 50px;text-align:center}
       <p class="lede" id="lede"></p>
     </div>
     <div class="langs" id="langs" role="group" aria-label="Language">
-      <button data-l="zh" aria-pressed="true">中文</button><button data-l="en" aria-pressed="false">English</button><button data-l="de" aria-pressed="false">Deutsch</button><button data-l="ja" aria-pressed="false">日本語</button><button data-l="ru" aria-pressed="false">Русский</button>
+      <button data-l="zh" aria-pressed="true">中文</button><button data-l="en" aria-pressed="false">English</button><button data-l="de" aria-pressed="false">Deutsch</button><button data-l="ja" aria-pressed="false">日本語</button><button data-l="ru" aria-pressed="false">Русский</button><button data-l="fr" aria-pressed="false">Français</button>
     </div>
   </header>
   <nav class="tabs" id="tabs" role="tablist"></nav>
@@ -395,7 +395,7 @@ $('langs').addEventListener('click',function(e){var b=e.target.closest('button')
 build(); layout(); labels(); font('zh');
 var start=location.hash.slice(1); if(!NODES[start]) start=ORDER[0];
 go(start,{instant:true});
-var want=null, LANGS=/^(zh|en|de|ja|ru)$/;
+var want=null, LANGS=/^(zh|en|de|ja|ru|fr)$/;
 try{ var q=/[?&]lang=([a-z]{2})/.exec(location.search); if(q) want=q[1]; }catch(e){}
 if(!LANGS.test(want||'')){ try{ want=localStorage.getItem('exc-lang'); }catch(e){} }
 if(!LANGS.test(want||'')){ var nl=(navigator.languages&&navigator.languages[0]||navigator.language||'zh').slice(0,2).toLowerCase(); want=LANGS.test(nl)?nl:'en'; }
