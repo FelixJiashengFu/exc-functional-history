@@ -35,7 +35,7 @@
    "tools": "Werkzeuge: homogenes Elektronengas, Gradientenentwicklung, Interpolation, angemessene Normen."
   },
   {
-   "tab": "Quantenrechnen",
+   "tab": "Quanten\u00adrechnen",
    "name": "Quantenrechnen",
    "q": "Und wenn man die Formel überspringt und $E_{xc}$ einfach direkt ausrechnet?",
    "tools": "Werkzeuge: Fermionenkodierungen, VQE, Phasenschätzung, Komplexitätstheorie."
