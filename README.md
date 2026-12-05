@@ -1,34 +1,116 @@
-# A mathematical history of the exchange–correlation functional E<sub>xc</sub>[ρ]
+<div align="center">
 
-**English** · [中文](#中文)
+<h1>A mathematical history of the<br>exchange–correlation functional E<sub>xc</sub>[ρ]</h1>
 
-**Live site / 在线访问:** https://felixjiashengfu.github.io/exc-functional-history/
+<p><b>1927 – 2026 · the missing piece of density functional theory</b><br>
+Seven routes, seven timelines, one rotating dial. Every exact result comes with its derivation, step by step.</p>
 
-A single-page site that walks through the mathematics of the exchange–correlation functional of density functional theory, 1927 – 2026. Every exact result comes with its derivation written out step by step. Available in Chinese, English, German, Japanese, Russian and French.
+<p>
+  <a href="https://felixjiashengfu.github.io/exc-functional-history/"><img alt="live%20site" src="https://img.shields.io/badge/live%20site-open-2a47a8?style=flat-square"></a>
+  <img alt="languages" src="https://img.shields.io/badge/languages-6-6d3aa0?style=flat-square">
+  <img alt="routes" src="https://img.shields.io/badge/routes-7-a3264c?style=flat-square">
+  <img alt="sections" src="https://img.shields.io/badge/sections-46-95580a?style=flat-square">
+  <img alt="formulas" src="https://img.shields.io/badge/formulas-6217%20checked%20with%20KaTeX-0f7466?style=flat-square">
+  <img alt="runtime%20dependencies" src="https://img.shields.io/badge/runtime%20dependencies-none-3c7a1e?style=flat-square">
+</p>
 
-The page is one rotating dial. Seven routes sit on it as seven sectors, each with its own timeline. Choosing a route turns the dial to that sector, and clicking a node shows that node's content in place, with no scrolling.
+<p><b>English</b> · <a href="README.zh-CN.md">简体中文</a></p>
 
-| Route | Topic | Nodes |
-|---|---|---|
-| I | Existence and rigorous definition | notation, Hohenberg–Kohn, Kohn–Sham, Levy constrained search, Lieb functional |
-| II | Exact representation | adiabatic connection, Görling–Levy, the 1/4 in hybrids |
-| III | Inequalities, scaling and limits | Lieb–Oxford, derivative discontinuity, coordinate scaling, list of constraints, SCE, fractional charge and spin, optimal transport |
-| IV | Construction from constraints | Thomas–Fermi, Dirac exchange, LDA correlation, self-interaction correction, PBE, Jacob's ladder, SCAN, r²SCAN, RSX-r²SCAN |
-| V | Quantum computing | Jordan–Wigner and Bravyi–Kitaev, VQE, phase estimation, Kohn–Sham inversion, QMA-hardness, recent papers |
-| VI | Machine-learned functionals | regression framing, least-squares pre-history, kernel ridge regression, learning the HK map, neural functionals, differentiable Kohn–Sham, DM21, constraints built into networks, Skala, what cannot be guaranteed |
-| VII | Big picture | the four routes, status table, open problems, citation check |
+<a href="https://felixjiashengfu.github.io/exc-functional-history/"><img src="docs/hero.png" alt="The site opened at the PBE node of route IV" width="880"></a>
 
-Scope: routes I–IV follow the mathematical and exact-constraint line. Route V covers quantum computing, and route VI covers machine-learned functionals from the 1996 neural-network potential to Skala 1.1, again with derivations.
+<p><a href="https://felixjiashengfu.github.io/exc-functional-history/"><b>Open the live site →</b></a></p>
 
-## View it
+</div>
 
-Open `index.html` in a browser. Nothing needs to be installed or served: content is loaded with plain `<script>` tags, so it also works from `file://`. KaTeX and the fonts come from public CDNs, so the first load needs a network connection.
+## What this is
 
-The live site is served by GitHub Pages from the `gh-pages` branch, which is kept identical to `main`. After a change, push both: `git push origin main main:gh-pages`.
+Density functional theory is exact in principle. Everything that makes it approximate in practice is packed into one term, the exchange–correlation functional $E_{xc}[\rho]$, whose existence was proved in 1964 and whose explicit form nobody has. This site follows a century of mathematics aimed at that one object: what kind of thing it is, what exact formulas represent it, which inequalities and limits it must obey, how approximations are built from those constraints, and what quantum computers and machine learning change.
 
-Links: `index.html#pbe` opens a node directly, `?lang=de` forces a language (`zh`, `en`, `de`, `ja`, `ru`, `fr`). Without it the page follows the browser language.
+It is a single page with no framework and nothing to install. The text is available in Chinese, English, German, Japanese, Russian and French, and all six show the same mathematics.
 
-## Layout
+## The dial
+
+<div align="center">
+<img src="docs/dial.gif" alt="The dial turning from route I to route IV, then to route VI and back" width="820">
+</div>
+
+The whole page is one dial. The seven routes are seven sectors on it, each with its own timeline. Choosing a route turns the dial to that sector. Clicking a node shows that node in place, so the page never scrolls away from where you are. The dial can also be dragged, or stepped with the <kbd>←</kbd> and <kbd>→</kbd> keys.
+
+## Seven routes, 46 nodes
+
+| | Route | The question it asks | Nodes |
+|:-:|---|---|---|
+| **I** | Existence and rigorous definition | What kind of mathematical object is $F[\rho]$, where is it defined, and how regular is it? | Notation · Hohenberg–Kohn theorem · Kohn–Sham equations · Levy constrained search · Lieb functional |
+| **II** | Exact representation | Can $E_{xc}$ be written as an exact formula that can be approached step by step? | Adiabatic connection · Görling–Levy perturbation theory · The 1/4 in hybrids |
+| **III** | Inequalities, scaling and limits | Without knowing the functional itself, what must it satisfy, and what does it equal in extreme cases? | Lieb–Oxford bound · Derivative discontinuity · Coordinate scaling · List of constraints · Strictly correlated electrons · Fractional charge and spin · Optimal transport |
+| **IV** | Construction from constraints | Taking the first three routes as a design specification, how good an approximation can be built? | Thomas–Fermi · Dirac exchange · LDA correlation · Self-interaction correction · PBE · Jacob's ladder · SCAN · r²SCAN · RSX-r²SCAN |
+| **V** | Quantum computing | What if we skip the formula and just compute $E_{xc}$ directly? | Two goals · Jordan–Wigner and Bravyi–Kitaev mappings · VQE · Phase estimation · Kohn–Sham inversion · QMA-hardness · Four papers · Division of labour |
+| **VI** | Machine-learned functionals | If no formula can be written down, can data pick one out within the bounds the constraints set? | A regression problem · Before deep learning · Kernel ridge regression · Learning the HK map · Neural functionals · Differentiable Kohn–Sham · DM21 · Constraints built in · Skala · No guarantees |
+| **VII** | The big picture and open problems | Where does each route stand, and what is still open? | Four routes · Status table · Open problems · Citation check |
+
+<div align="center">
+<img src="docs/routes.png" alt="The overview node, with one card per route" width="720">
+</div>
+
+## What you get on each node
+
+### Derivations written out in full
+
+Each exact result has a collapsible derivation that goes from the starting definition to the final formula in numbered steps, with nothing left as an exercise. There are 33 of these. Below is the first part of the five-step route from the Hartree–Fock exchange integral to Dirac's $\rho^{4/3}$.
+
+<div align="center">
+<img src="docs/derivation.png" alt="Step-by-step derivation of the Dirac exchange energy" width="760">
+</div>
+
+### Six languages, identical mathematics
+
+Chinese is the canonical text. A translation never repeats a display formula. It points to the n-th display formula of the same section, so the six languages cannot drift apart in their mathematics. The page follows the browser language, and the switch at the top right changes it without leaving the current node.
+
+<div align="center">
+<img src="docs/languages.png" alt="The same site in Chinese, English, German, Japanese, Russian and French" width="100%">
+</div>
+
+### Dark mode and small screens
+
+The page follows the system colour scheme and reflows for phones.
+
+<table>
+<tr>
+<td width="62%"><img src="docs/dark.png" alt="Dark mode at the DM21 node of the machine-learning route"></td>
+<td width="38%"><img src="docs/mobile.png" alt="The site on a phone, in light and dark mode"></td>
+</tr>
+</table>
+
+### Deep links
+
+| Link | Effect |
+|---|---|
+| [`…/#pbe`](https://felixjiashengfu.github.io/exc-functional-history/#pbe) | opens a node directly |
+| [`…/?lang=de`](https://felixjiashengfu.github.io/exc-functional-history/?lang=de) | forces a language: `zh`, `en`, `de`, `ja`, `ru`, `fr` |
+| [`…/?lang=fr#ml-skala`](https://felixjiashengfu.github.io/exc-functional-history/?lang=fr#ml-skala) | both at once |
+
+## Run it locally
+
+```bash
+git clone https://github.com/FelixJiashengFu/exc-functional-history.git
+cd exc-functional-history
+open index.html        # or double-click it; on Linux: xdg-open index.html
+```
+
+Nothing needs to be installed or served. Content is loaded with plain `<script>` tags, so the page also works from `file://`. KaTeX and the fonts come from public CDNs, so the first load needs a network connection.
+
+## How it is built
+
+```mermaid
+flowchart LR
+  zh["src/zh.html<br/>canonical text, all display formulas"] --> build
+  tr["src/&lt;lang&gt;.html<br/>translations, formulas as [[n]]"] --> build
+  ui["src/ui.&lt;lang&gt;.json<br/>src/refs.json"] --> build
+  shell["src/index.html<br/>CSS and the dial"] --> build
+  build(["python3 build.py"]) --> out["index.html<br/>content/shared.js<br/>content/&lt;lang&gt;.js"]
+  build --> maths[".build/maths.json"]
+  maths --> check(["node check.js<br/>KaTeX parses every formula"])
+```
 
 ```
 index.html            built page (copied from src/index.html)
@@ -40,58 +122,35 @@ src/ui.<lang>.json    UI strings and short node labels
 src/refs.json         references per section
 src/index.html        the page shell: CSS and the dial
 build.py, check.js    build and formula validation
+docs/                 screenshots used in this README
 ```
 
-## Edit and rebuild
+### Edit and rebuild
 
-```
-python3 build.py                  # src/ -> index.html + content/
-npm install katex && node check.js   # every formula must parse
+```bash
+python3 build.py                       # src/ -> index.html + content/   (standard library only)
+npm install katex && node check.js     # every formula must parse
 ```
 
-Chinese is the canonical text. A translation does not repeat display formulas. It refers to the n-th display formula of the same section as `[[n]]`, so all six languages always show identical mathematics. `build.py` checks that the tokens, list items, table rows and internal links of every translation line up with the Chinese source, and stops with a non-zero exit code if they do not.
+`build.py` checks that the formula tokens, list items, table rows and internal links of every translation line up with the Chinese source, and that no untranslated Chinese is left in the English, German, Russian and French text. It stops with a non-zero exit code if anything is off. A section that is missing from a translation falls back to the Chinese text and is reported, so new material can ship in Chinese first.
+
+### Add a language
+
+1. Add `src/<lang>.html` and `src/ui.<lang>.json`, following an existing pair.
+2. In `build.py`, add the code to the language list and give each entry of `FT` (the words that appear inside formulas) a translation.
+3. In `src/index.html`, add the button to the language bar and the code to the `LANGS` pattern.
+4. Rebuild and run the check.
+
+### Deploy
+
+GitHub Pages serves the `gh-pages` branch, which is kept identical to `main`:
+
+```bash
+git push origin main main:gh-pages
+```
 
 ## Accuracy
 
-Passages labelled "sketch" or "argument" are not complete proofs. The last node of route VII ("Citation check") states which references were verified online and which were taken from standard bibliographic records without being checked one by one. Corrections are welcome through issues.
+Atomic units are used throughout. Passages labelled "sketch" or "argument" are not complete proofs; for those, read the original papers, which the nodes cite. The last node of route VII, [Citation check](https://felixjiashengfu.github.io/exc-functional-history/?lang=en#audit), states which references were verified online and which were taken from standard bibliographic records without being checked one by one. The translations were not reviewed by native speakers.
 
----
-
-## 中文
-
-一个单页网站，讲密度泛函理论里交换－相关泛函 E<sub>xc</sub>[ρ] 的数学研究史（1927 – 2026）。每个精确结果都把推导一步步写出来。支持中文、英语、德语、日语、俄语、法语六种语言切换。
-
-整个页面是一只转盘。七条路线是转盘上的七个扇区，各有自己的时间轴。选一条路线，转盘就转到那个扇区；点一个节点，下面就只显示这个节点的内容，页面不会滚动。
-
-| 路线 | 主题 | 节点 |
-|---|---|---|
-| I | 存在性与严格定义 | 记号、Hohenberg–Kohn、Kohn–Sham、Levy 约束搜索、Lieb 泛函 |
-| II | 精确表示 | 绝热连接、Görling–Levy、杂化泛函的 1/4 |
-| III | 不等式、标度与极限 | Lieb–Oxford、导数不连续性、坐标标度、约束清单、SCE、分数电荷与自旋、最优传输 |
-| IV | 约束满足的构造 | Thomas–Fermi、Dirac 交换、LDA 关联、自相互作用修正、PBE、Jacob 天梯、SCAN、r²SCAN、RSX-r²SCAN |
-| V | 量子计算 | Jordan–Wigner 与 Bravyi–Kitaev、VQE、相位估计、Kohn–Sham 反演、QMA 困难性、近年论文 |
-| VI | 机器学习泛函 | 回归问题、最小二乘前史、核岭回归、学 HK 映射、神经网络泛函、可微 Kohn–Sham、DM21、把约束写进网络、Skala、保证不了什么 |
-| VII | 全景 | 四条路线、进度表、未解问题、引用核对 |
-
-范围：路线 I 至 IV 走数学与精确约束这条主线。路线 V 讲量子计算，路线 VI 讲机器学习泛函，从 1996 年的神经网络势一直到 Skala 1.1，同样带推导。
-
-### 怎么看
-
-用浏览器直接打开 `index.html` 即可，不需要安装或起服务。内容用普通的 `<script>` 标签加载，所以 `file://` 下也能用。KaTeX 和字体来自公共 CDN，首次打开需要联网。
-
-在线站点由 GitHub Pages 从 `gh-pages` 分支发布，该分支与 `main` 保持一致。改动后两个分支一起推：`git push origin main main:gh-pages`。
-
-链接：`index.html#pbe` 直接打开某个节点，`?lang=de` 指定语言（`zh`、`en`、`de`、`ja`、`ru`、`fr`）。不指定时跟随浏览器语言。
-
-### 怎么改
-
-```
-python3 build.py                  # src/ -> index.html + content/
-npm install katex && node check.js   # 所有公式都要能解析
-```
-
-中文是基准文本。译文不重复行间公式，而是用 `[[n]]` 引用同一节的第 n 个行间公式，所以六种语言的数学内容永远一致。`build.py` 会检查每种译文的公式标记、列表项、表格行和内部链接是否与中文对齐，对不上就以非零状态退出。
-
-### 准确性
-
-标明「骨架」或「论证」的地方不是完整证明。路线 VII 的最后一个节点「引用核对」写明了哪些文献经过在线核实，哪些来自标准文献记录而未逐条验证。发现错误欢迎提 issue。
+Corrections are welcome: please [open an issue](https://github.com/FelixJiashengFu/exc-functional-history/issues).
