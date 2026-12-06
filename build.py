@@ -9,9 +9,9 @@ the Chinese source, and dumps every formula to .build/maths.json for check.js.
 import re,json,os,sys,shutil
 H=os.path.dirname(os.path.abspath(__file__)); S=H+'/src'; D=H
 os.makedirs(D+'/content',exist_ok=True)
-ROUTES=[['setup','hk','ks','levy','lieb'],['ac','gl','pbe0'],['lo','pplb','scaling','constraints','sce','frac','ot'],
- ['tf','dirac','ldac','sic','pbe','ladder','scan','r2scan','rsx'],['qc-why','jw','vqe','qpe','ksinv','qma','qc-papers','qc-ai'],
- ['ml-why','ml-fit','ml-krr','ml-hk','ml-nn','ml-diff','ml-dm21','ml-cons','ml-skala','ml-limits'],['routes','status','open','audit']]
+ROUTES=[['setup','hk','ks','levy','lieb'],['ac','gl','pbe0','sigma'],['lo','pplb','scaling','constraints','sce','frac','ot'],
+ ['tf','dirac','ldac','sic','pbe','ladder','scan','r2scan','lak','rsx'],['qc-why','jw','vqe','qpe','ksinv','qma','qc-papers','qc-ai'],
+ ['ml-why','ml-fit','ml-krr','ml-hk','ml-nn','ml-diff','ml-dm21','ml-cons','ml-skala','ml-2026','ml-limits'],['routes','status','open','audit']]
 ALL=[i for r in ROUTES for i in r]
 def escmath(s):
     f=lambda m:m.group(0).replace('&','&amp;').replace('<','&lt;').replace('>','&gt;')

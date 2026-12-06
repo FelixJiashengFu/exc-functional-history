@@ -9,8 +9,8 @@ Seven routes, seven timelines, one rotating dial. Every exact result comes with 
   <a href="https://felixjiashengfu.github.io/exc-functional-history/"><img alt="live site" src="https://img.shields.io/badge/live%20site-open-2a47a8?style=flat-square"></a>
   <img alt="languages" src="https://img.shields.io/badge/languages-6-6d3aa0?style=flat-square">
   <img alt="routes" src="https://img.shields.io/badge/routes-7-a3264c?style=flat-square">
-  <img alt="sections" src="https://img.shields.io/badge/sections-46-95580a?style=flat-square">
-  <img alt="formulas" src="https://img.shields.io/badge/formulas-6217%20checked%20with%20KaTeX-0f7466?style=flat-square">
+  <img alt="sections" src="https://img.shields.io/badge/sections-49-95580a?style=flat-square">
+  <img alt="formulas" src="https://img.shields.io/badge/formulas-6586%20checked%20with%20KaTeX-0f7466?style=flat-square">
   <img alt="runtime dependencies" src="https://img.shields.io/badge/runtime%20dependencies-none-3c7a1e?style=flat-square">
 </p>
 
@@ -36,16 +36,16 @@ It is a single page with no framework and nothing to install. The text is availa
 
 The whole page is one dial. The seven routes are seven sectors on it, each with its own timeline. Choosing a route turns the dial to that sector. Clicking a node shows that node in place, so the page never scrolls away from where you are. The dial can also be dragged, or stepped with the <kbd>←</kbd> and <kbd>→</kbd> keys.
 
-## Seven routes, 46 nodes
+## Seven routes, 49 nodes
 
 | | Route | The question it asks | Nodes |
 |:-:|---|---|---|
 | **I** | Existence and rigorous definition | What kind of mathematical object is $F[\rho]$, where is it defined, and how regular is it? | Notation · Hohenberg–Kohn theorem · Kohn–Sham equations · Levy constrained search · Lieb functional |
-| **II** | Exact representation | Can $E_{xc}$ be written as an exact formula that can be approached step by step? | Adiabatic connection · Görling–Levy perturbation theory · The 1/4 in hybrids |
+| **II** | Exact representation | Can $E_{xc}$ be written as an exact formula that can be approached step by step? | Adiabatic connection · Görling–Levy perturbation theory · The 1/4 in hybrids · Rung 5 & σ-functionals |
 | **III** | Inequalities, scaling and limits | Without knowing the functional itself, what must it satisfy, and what does it equal in extreme cases? | Lieb–Oxford bound · Derivative discontinuity · Coordinate scaling · List of constraints · Strictly correlated electrons · Fractional charge and spin · Optimal transport |
-| **IV** | Construction from constraints | Taking the first three routes as a design specification, how good an approximation can be built? | Thomas–Fermi · Dirac exchange · LDA correlation · Self-interaction correction · PBE · Jacob's ladder · SCAN · r²SCAN · RSX-r²SCAN |
-| **V** | Quantum computing | What if we skip the formula and just compute $E_{xc}$ directly? | Two goals · Jordan–Wigner and Bravyi–Kitaev mappings · VQE · Phase estimation · Kohn–Sham inversion · QMA-hardness · Four papers · Division of labour |
-| **VI** | Machine-learned functionals | If no formula can be written down, can data pick one out within the bounds the constraints set? | A regression problem · Before deep learning · Kernel ridge regression · Learning the HK map · Neural functionals · Differentiable Kohn–Sham · DM21 · Constraints built in · Skala · No guarantees |
+| **IV** | Construction from constraints | Taking the first three routes as a design specification, how good an approximation can be built? | Thomas–Fermi · Dirac exchange · LDA correlation · Self-interaction correction · PBE · Jacob's ladder · SCAN · r²SCAN · LAK · RSX-r²SCAN |
+| **V** | Quantum computing | What if we skip the formula and just compute $E_{xc}$ directly? | Two goals · Jordan–Wigner and Bravyi–Kitaev mappings · VQE · Phase estimation · Kohn–Sham inversion · QMA-hardness · Recent papers · Division of labour |
+| **VI** | Machine-learned functionals | If no formula can be written down, can data pick one out within the bounds the constraints set? | A regression problem · Before deep learning · Kernel ridge regression · Learning the HK map · Neural functionals · Differentiable Kohn–Sham · DM21 · Constraints built in · Skala · Late 2026 frontiers · No guarantees |
 | **VII** | The big picture and open problems | Where does each route stand, and what is still open? | Four routes · Status table · Open problems · Citation check |
 
 <br>
@@ -58,7 +58,7 @@ The whole page is one dial. The seven routes are seven sectors on it, each with 
 
 ### Derivations written out in full
 
-Each exact result has a collapsible derivation that goes from the starting definition to the final formula in numbered steps, with nothing left as an exercise. There are 33 of these. Below are the first three of the five steps from the Hartree–Fock exchange integral to Dirac's $\rho^{4/3}$.
+Each exact result has a collapsible derivation that goes from the starting definition to the final formula in numbered steps, with nothing left as an exercise. There are 35 of these. Below are the first three of the five steps from the Hartree–Fock exchange integral to Dirac's $\rho^{4/3}$.
 
 <div align="center">
 <img src="docs/derivation.png" alt="Step-by-step derivation of the Dirac exchange energy" width="760">
@@ -90,6 +90,7 @@ The page follows the system colour scheme and reflows for phones.
 | [`…/#pbe`](https://felixjiashengfu.github.io/exc-functional-history/#pbe) | opens a node directly |
 | [`…/?lang=de`](https://felixjiashengfu.github.io/exc-functional-history/?lang=de) | forces a language: `zh`, `en`, `de`, `ja`, `ru`, `fr` |
 | [`…/?lang=fr#ml-skala`](https://felixjiashengfu.github.io/exc-functional-history/?lang=fr#ml-skala) | both at once |
+| [`…/?theme=dark&embed=1#ml-2026`](https://felixjiashengfu.github.io/exc-functional-history/?theme=dark&embed=1#ml-2026) | force dark/light theme and compact iframe embed mode |
 
 ## Run it locally
 
@@ -117,7 +118,7 @@ flowchart LR
 ```
 index.html            built page (copied from src/index.html)
 content/shared.js     route layout and references (language-neutral)
-content/<lang>.js     text of the 46 sections plus UI strings, built
+content/<lang>.js     text of the 49 sections plus UI strings, built
 src/zh.html           canonical source; holds every display formula
 src/<lang>.html       translations
 src/ui.<lang>.json    UI strings and short node labels
