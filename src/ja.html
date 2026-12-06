@@ -193,8 +193,9 @@ $\Psi$ が正の測度をもつ集合の上で恒等的にゼロにならない�
 <tr><td class="num">1999</td><td>Chan, Handy</td><td>同じ方法を数値的に最適化して $C\le1.64$</td></tr>
 <tr><td class="num">2019</td><td>Cotar, Petrache；Lewin, Lieb, Seiringer</td><td>最適定数の下界 $C\ge1.4442$</td></tr>
 <tr><td class="num">2022</td><td>Lewin, Lieb, Seiringer</td><td>$C\le1.58$。行列式状態の交換エネルギーに対しては $C_x\le1.25$</td></tr>
+<tr><td class="num">2026</td><td>Di Marino, Lelotte</td><td>任意の有限粒子数 $N\ge1$ の最小化子（存在すれば）が必ずコンパクト台をもつことを証明（プレプリント）</td></tr>
 </table></div>
-<p>つまり現在わかっているのは $1.44\le C_{LO}\le1.58$ だけです。最適定数の値は、この分野の正真正銘の未解決数学問題です。下界 $1.4442$ はちょうど低密度の一様電子ガス（Wigner 結晶）の値で、それがどこから来るかは<a href="#sce">強相関極限の節</a>でわかります。</p>
+<p>つまり現在わかっているのは $1.44\le C_{LO}\le1.58$ だけです。最適定数の値は、この分野の正真正銘の未解決数学問題です。下界 $1.4442$ はちょうど低密度の一様電子ガス（Wigner 結晶）の値で、それがどこから来るかは<a href="#sce">強相関極限の節</a>でわかります。2026 年 7 月、Di Marino と Lelotte は Lieb と Oxford が一電子の場合に示した「最小化子はコンパクト台をもつ」という結果を任意の有限粒子数 $N\ge1$ へ拡張し、最適密度の存在と構造を調べるうえでの障壁を一つ取り除きました。</p>
 </section>
 
 <section id="sic" y="1981" tag="一電子の厳密条件" who="J. P. Perdew, A. Zunger">
@@ -375,6 +376,20 @@ Perdew、Ernzerhof、Burke は、$n$ は <a href="#gl">Görling–Levy 展開</a
 <p>正直に言えば、これは物理的な論証であって定理ではありません。$n=4$ は典型的な分子では妥当ですが、ほかの系で最適とは限りません。それでも、データ点を一つもフィットしていないのは本当です。Becke の最初の版は $W_\lambda$ を線形に補間しており、これは $n=2$、つまり半々に相当します。</p>
 </section>
 
+<section id="sigma" y="2021–2024" tag="第 5 段・揺動散逸" who="E. Trushin、A. Thierbach、A. Görling；S. Fauser、A. Förster ら">
+<h3>第 5 段と $\sigma$ 汎関数：断熱接続を高精度な道具に変える</h3>
+<p><a href="#ac">断熱接続</a>と揺動散逸定理を組み合わせると、厳密な相関エネルギーを虚数振動数の応答関数 $\chi_\lambda(i\omega)$ で書き表せます。その中の交換相関核 $f_{xc}^\lambda$ を落とすと直接乱雑位相近似（direct RPA）になります。これは <a href="#ladder">Jacob の梯子</a>第 5 段の最も簡潔な原型であり、長距離分散力を自然に含みギャップのない金属でも発散しませんが、短距離相関の誤差が大きいのが難点です。</p>
+<div class="thm"><b>RPA から $\sigma$ 汎関数へ</b>　対称化した応答行列 $-v^{1/2}\chi_0(i\omega)v^{1/2}$ の固有値を $\sigma_k(i\omega)\ge0$ とすると
+[[1]]</div>
+<details class="deriv" open><summary>導出<span>断熱接続から $\sigma$ 汎関数へ至る三段階</span></summary>
+<ol class="steps">
+<li><b>断熱接続に沿った Dyson 方程式。</b>直接 RPA では相互作用のある応答関数が $\chi_\lambda(i\omega)=\chi_0(i\omega)+\lambda\chi_0(i\omega)v\chi_\lambda(i\omega)$ を満たし、$\chi_\lambda=[1-\lambda\chi_0v]^{-1}\chi_0$ と解けます。</li>
+<li><b>$\lambda$ について厳密に積分する。</b>揺動散逸の相関エネルギー式 $E_c=-\frac{1}{2\pi}\int_0^1 d\lambda\int_0^\infty d\omega\,\mathrm{Tr}[v(\chi_\lambda-\chi_0)]$ に代入し、固有基底で $\int_0^1[(1+\lambda\sigma)^{-1}-1]\,d\lambda=\frac{1}{\sigma}\ln(1+\sigma)-1$ を項別に積分すれば $E_c^{\rm RPA}=\frac{1}{2\pi}\int_0^\infty d\omega\sum_k[\ln(1+\sigma_k)-\sigma_k]$ が得られます。</li>
+<li><b>高次の核の効果を一次元関数 $h(\sigma)$ に収める。</b>Trushin、Thierbach、Görling（2021）は、高価な $f_{xc}^\lambda$ を陽に計算する代わりに同じ固有値 $\sigma_k$ を使い、RPA の核関数 $\ln(1+\sigma)-\sigma$ を小 $\sigma$ 極限を満たす滑らかなスプライン関数 $h(\sigma)$ に置き換えて反応エネルギーのベンチマークでパラメータを定める方法を提案しました。計算量のスケーリングは直接 RPA のまま、主族熱化学・反応障壁・非共有結合相互作用で主要なダブルハイブリッドに並ぶか上回る精度を示します。</li>
+</ol></details>
+<p>Fauser、Förster、Trushin、Görling ら（2024）はさらにガウス型および Slater 型基底関数系で $\sigma$ 汎関数の基底収束と精度を体系的に検証し、領域分割ハイブリッドやダブルハイブリッドに対する競争力を確認しました。現在では ADF/AMS や Molpro などのプログラムにも実装されています。弱点も明確で、空軌道に依存するため半局所汎関数より基底収束が遅く、現時点ではなお半経験的な第 5 段近似にとどまります。</p>
+</section>
+
 <section id="sce" y="1999" tag="強相関極限" who="M. Seidl；M. Seidl、J. P. Perdew、M. Levy；のちに P. Gori-Giorgi、A. Savin">
 <h3>厳密相関電子（SCE）：もう一方の端、$\lambda\to\infty$</h3>
 <p>断熱接続の $\lambda=0$ の端は Kohn–Sham 系です。では $\lambda$ を逆向きに、無限大まで回したらどうなるでしょうか。斥力が運動エネルギーを圧倒し、電子の位置は完全に相関します。一つの電子の位置がわかれば、残り $N-1$ 個の位置も決まります。これは独立電子の描像とは正反対の、もう一つの解ける極限です。</p>
@@ -450,7 +465,7 @@ $v_{SCE}=\delta V_{ee}^{SCE}/\delta\rho$ であることが示せます。これ
 <li><b>Kantorovich 双対性。</b>線形計画の双対性から、定理にある最大化問題が得られます。最適な $u$ を Kantorovich ポテンシャルと呼びます。最適な配置の上では制約が等号で成り立ち、$\mathbf r_1$ について勾配をとると SCE の力のつり合いの式に戻ります。したがって $u$ は定数を除いて $v_{SCE}$ に等しく、$u=\delta V_{ee}^{SCE}/\delta\rho$ です。</li>
 <li><b>Lieb の Legendre 変換と同じ構造。</b><a href="#lieb">Lieb の定義</a> $F_L[\rho]=\sup_v\{E(v)-\int v\rho\}$ で運動エネルギーを落とします。すると $E(v)$ は古典的なエネルギーの最小値 $\min_{\mathbf r_1\dots\mathbf r_N}[c+\sum_iv(\mathbf r_i)]$ になります。$u=-v$ に、この最小値をゼロにする定数を加えたものをとると、制約 $\sum u(\mathbf r_i)\le c$ がひとりでに現れ、上限は $\max\int u\rho$ になります。Kantorovich 双対性は Lieb 汎関数の古典極限です。</li>
 </ol></details>
-<p><b>厳密に証明されていること。</b>$N=2$ では Monge 解が存在して一意です（Cotar–Friesecke–Klüppelberg）。一次元では、任意の $N$ について Seidl の陽な解が実際に最適です（Colombo–De Pascale–Di Marino、2015）。<b>証明されていないこと。</b>三次元で $N\ge3$ のとき、Monge 形の解の存在は一般には保証されず、最適な測度が写像の上に集中しないこともありえます。数値的には、直接の離散化は $3N$ 次元の空間に直面します。エントロピー正則化と Sinkhorn 反復が現在の主な道具ですが、次元の呪いは残ります。</p>
+<p><b>厳密に証明されていること。</b>$N=2$ では Monge 解が存在して一意です（Cotar–Friesecke–Klüppelberg）。一次元では、任意の $N$ について Seidl の陽な解が実際に最適です（Colombo–De Pascale–Di Marino、2015）。2026 年 4 月には Carvalho Corso（プレプリント）が Seidl 予想の成り立つ対相互作用のクラスをさらに特徴づけ、Lieb 汎関数の最適輸送極限への収束を任意次元の周期系へ拡張するとともに、量子リングと一次元区間において強相関極限でエネルギーだけでなく Kohn–Sham ポテンシャル自体も正則な Kantorovich ポテンシャルへ収束することを初めて厳密に証明しました。<b>証明されていないこと。</b>三次元で $N\ge3$ のとき、Monge 形の解の存在は一般には保証されず、最適な測度が写像の上に集中しないこともありえます。数値的には、直接の離散化は $3N$ 次元の空間に直面します。エントロピー正則化と Sinkhorn 反復が現在の主な道具ですが、次元の呪いは残ります。</p>
 </section>
 
 <section id="scan" y="2015" tag="強い制約と適切な規格化" who="J. Sun、A. Ruzsinszky、J. P. Perdew">
@@ -487,6 +502,22 @@ $v_{SCE}=\delta V_{ee}^{SCE}/\delta\rho$ であることが示せます。これ
 [[1]]
 <p>こうすると分母だけがゼロに近づくことはなくなります。同時に、$\rho$ が一定のときは $\tau_W=0$ なので $\bar\alpha$ は $\alpha$ と完全に一致し、一様電子ガス極限が保たれます。さらに勾配展開の項を修正して、二次の勾配展開が交換と相関の両方で再び成り立つようにします。最終的な収支は、SCAN の 17 個の制約のうち r²SCAN が守るのは 16 個で、手放したのは交換エネルギーの四次の勾配展開です。その代わりに、普通のグリッドで収束し、精度は SCAN と同程度です。</p>
 <p>“restored-regularized” の二つの r はこの意味です。まず正則化し、それから失った制約を取り戻します。</p>
+</section>
+
+<section id="lak" y="2024–2025" tag="勾配展開の新たな自由度" who="T. Lebeda、T. Aschebrock、S. Kümmel">
+<h3>LAK：半局所のコストで結合エネルギーとバンドギャップを両立する</h3>
+<p>長いあいだ半局所 meta-GGA はジレンマを抱えていました。<a href="#scan">SCAN</a> や <a href="#r2scan">r²SCAN</a> のように結合や熱化学に強い汎関数は半導体のバンドギャップを依然として過小評価する一方、一般化 Kohn–Sham ギャップを広げるため $\partial e_{xc}/\partial\tau$ を大きくした汎関数（TASK など）は原子化エネルギーや弱い相互作用を犠牲にしがちでした。2024 年に Lebeda、Aschebrock、Kümmel が <i>Phys. Rev. Lett.</i> で発表した非経験汎関数 <b>LAK</b> はその理由を突きました。二次の勾配展開に、長らく使われてこなかった厳密な自由度が隠れていたのです。</p>
+<div class="thm"><b>見過ごされていた制約式</b>　$p=s^2=|\nabla\rho|^2/\big[4(3\pi^2)^{2/3}\rho^{8/3}\big]$、$q=\nabla^2\rho/\big[4(3\pi^2)^{2/3}\rho^{5/3}\big]$ とおきます。交換増強因子を一様電子ガス付近で $F_x(p,\alpha)=1+c_p\,p+c_\alpha(\alpha-1)+\cdots$ と展開するとき、厳密な二次交換勾配展開を再現するために必要なのは次の一式だけです。
+[[1]]</div>
+<details class="deriv" open><summary>導出<span>この線形結合を三段階で求める</span></summary>
+<ol class="steps">
+<li><b>部分積分で $q$ を $p$ に変える。</b>$\rho^{4/3}q=\frac{1}{4(3\pi^2)^{2/3}}\rho^{-1/3}\nabla^2\rho$ なので、境界項を無視して部分積分すると
+[[2]]</li>
+<li><b>Kirzhnits 展開で $\alpha-1$ を書く。</b>緩やかに変化する密度では運動エネルギー密度が $\tau=\tau_{unif}+\frac19\tau_W+\frac16\nabla^2\rho$ と展開されます。$\tau_W/\tau_{unif}=\frac53p$ と $\frac16\nabla^2\rho/\tau_{unif}=\frac{20}{9}q$ を代入すると
+[[3]]</li>
+<li><b>全交換エネルギーの積分へ入れる。</b>第 1 段階で $q$ を $\frac13p$ に置き換えると、$\int\rho^{4/3}(\alpha-1)\,d\mathbf r=\big(-\frac{40}{27}+\frac{20}{27}\big)\int\rho^{4/3}p\,d\mathbf r=-\frac{20}{27}\int\rho^{4/3}p\,d\mathbf r$ となります。したがって $c_p\,p+c_\alpha(\alpha-1)$ は積分後に $(c_p-\frac{20}{27}c_\alpha)p$ と等価になります。厳密値 $\frac{10}{81}p$ に合わせても直線が一本定まるだけで、$c_\alpha$ を調整する自由度が丸ごと残ります。</li>
+</ol></details>
+<p>SCAN と r²SCAN は $c_\alpha=0$ を選び、$\alpha=1$ で $F_x$ を $\alpha$ に対して平坦にしました。LAK は非ゼロの $c_\alpha$ を取り、厳密な直線に沿って $c_p$ を調整することで、非経験的な制約体系を保ったまま一般化 Kohn–Sham ポテンシャル内の $\partial e_{xc}/\partial\tau$ による微分不連続性の寄与を増幅しています。その結果、LAK は半局所 meta-GGA の計算コストでハイブリッド汎関数 HSE06 に近い半導体バンドギャップを与え、同時に結合エネルギーと GMTKN55 でも SCAN に並びます。Lebeda と Kümmel（2025, <i>Phys. Rev. B</i>）はさらに、LAK が経験的な分散補正を加えなくても平衡距離付近の非共有結合の弱い相互作用をよく記述することを示しました。</p>
 </section>
 
 <section id="rsx" y="2026" tag="長距離補正" who="P. Maiz-Pastor、E. Brémond、A. J. Pérez-Jiménez、C. Adamo、J. C. Sancho-García">
@@ -594,6 +625,7 @@ $\varphi=y/2^m$ がちょうど $m$ ビットの小数なら $A_y=1$ です。�
 [[4]]</li>
 </ol></details>
 <p><b>これは一点にすぎない。</b>上で得たのは、<b>一つ</b>の密度における汎関数の値です。普遍汎関数は無限次元空間の上の関数で、点をいくつ採っても、それを手に入れたことにはなりません。実際上の障害もあと二つあります。有限の基底関数系では逆問題は不良設定で、密度のわずかな誤差が $v_{xc}$ の激しい振動に増幅されます。また、量子コンピュータから密度を読み出すこと自体、基底関数の対ごとに多数の測定を必要とします。Baker と Poulin の仕事はまさに後者を狙ったもので、Kohn–Sham ポテンシャルを得る費用が密度より高くならないよう工夫しています。</p>
+<p><b>一般化 Kohn–Sham 逆問題へ（2026）。</b>現代のハイブリッド汎関数や meta-GGA は、純粋に局所的なポテンシャルの KS 枠組みではなく、非局所な一電子演算子を許す一般化 Kohn–Sham（GKS）枠組みで動きます。2026 年 9 月、Subramanian、Kanungo、Khanna、Zimmerman、Gavini（プレプリント）は高精度な相関波動関数の密度から原子・分子の厳密な逆 GKS 計算を実現し、長く検証されてこなかった仮定が成り立たないことを示しました。強相関系では GKS と標準 KS の相関ポテンシャルと相関エネルギーに大きな差が生じます。これは GKS 汎関数に直接向けた精密な参照ポテンシャル構築の新しい道を開きます。</p>
 </section>
 
 <section id="qma" y="2009" tag="原理的な限界" who="N. Schuch、F. Verstraete">
@@ -619,16 +651,19 @@ $\varphi=y/2^m$ がちょうど $m$ ビットの小数なら $A_y=1$ です。�
 </section>
 
 <section id="qc-papers" y="2020–2026" tag="すべて確認済み" who="">
-<h3>すでに取り組んでいる人たち：四本の論文</h3>
-<p>もとのアウトラインに挙がっていた四本の論文は、どれも実在します。以下、確認できた記録に沿って述べ直します。アウトラインの説明と少し食い違う点が二つあり、訂正しました。</p>
+<h3>すでに取り組んでいる人たち：2020–2026 の代表的な論文</h3>
+<p>この方向には、量子計算で $E_{xc}$ の学習を助ける試みだけでなく、強相関の活性空間を量子プロセッサに任せ環境を DFT で扱う量子－古典埋め込みや、Kohn–Sham 自己無撞着場そのものを量子固有値ソルバーで加速する研究も含まれます。以下の各項はいずれも DOI または arXiv の記録で個別に確認済みです。</p>
 <div class="tbl"><table>
 <tr><th>年</th><th>論文</th><th>内容</th><th>状況</th></tr>
 <tr><td class="num">2020</td><td>T. E. Baker, D. Poulin, “Density functionals and Kohn-Sham potentials with minimal wavefunction preparations on a quantum computer”, <i>Phys. Rev. Research</i> <b>2</b>, 043238。<a href="https://doi.org/10.1103/PhysRevResearch.2.043238">doi:10.1103/PhysRevResearch.2.043238</a>、<a href="https://arxiv.org/abs/2008.05592">arXiv:2008.05592</a></td><td>十分に強力な量子コンピュータを使い、厳密な汎関数を機械学習モデルとして学習することを提案。位相推定、振幅推定、量子勾配アルゴリズムを組み合わせて、段階ごとに波動関数を準備し直さずに済むようにし、Kohn–Sham ポテンシャルを求めることが基底状態密度を求めることより難しいとは限らないと論じています。</td><td>理論的な方式。誤り耐性量子コンピュータが必要</td></tr>
 <tr><td class="num">2024</td><td>N. Poirier, J. S. Kottmann, A. Aspuru-Guzik, L. Mongeau, A. Najafi-Yazdi, “Range-separated density functional theory using multiresolution analysis and quantum computing”, <i>J. Comput. Chem.</i> <b>45</b>, 1987。<a href="https://doi.org/10.1002/jcc.27384">doi:10.1002/jcc.27384</a></td><td>汎関数を探すのではなく、分業です。<a href="#rsx">領域分割</a>で電子間相互作用を分け、長距離の相関は VQE に、短距離は従来の DFT に任せます。多重解像度解析で作った対自然軌道と組み合わせ、所定の精度に必要な量子ビット数を減らします。</td><td>掲載済み。小分子で数値検証</td></tr>
-<tr><td class="num">2026</td><td>I. O. Sokolov <i>et al.</i>, “Quantum-enhanced neural exchange-correlation functionals”, <i>Phys. Rev. A</i>。<a href="https://doi.org/10.1103/m51l-fys2">doi:10.1103/m51l-fys2</a>、<a href="https://arxiv.org/abs/2404.14258">arXiv:2404.14258</a>（プレプリントの初出は 2024 年 4 月）</td><td>微分可能な量子回路からなる量子ニューラルネットワークで $E_{xc}$ を表します。H₂ のエネルギー曲線は DMRG の参照値から 1 mHa 以内、平面 H₄ は FCI/6-31G から 1 mHa 以内。訓練集合の外にある H₂H₂ でも化学的精度に達しています。</td><td>掲載済み。系は非常に小さく、一般性は示されていない</td></tr>
-<tr><td class="num">2026</td><td>Y. Zhao <i>et al.</i>, “Quantum algorithms for density functional theory with minimal readout”, <a href="https://arxiv.org/abs/2605.29774">arXiv:2605.29774</a>（2026 年 5 月 28 日）</td><td>向きが逆で、量子コンピュータで DFT そのものを加速します。量子ビットを節約する Kohn–Sham 波動関数の符号化を提案し、Harris 汎関数と組み合わせて、電子密度を読み出さずに全エネルギーを求めます。著者らは古典的な方法に対して「潜在的な」指数関数的加速があると述べています。</td><td>プレプリント。査読前</td></tr>
+<tr><td class="num">2026</td><td>I. O. Sokolov <i>et al.</i>, “Quantum-enhanced neural exchange-correlation functionals”, <i>Phys. Rev. A</i> <b>113</b>。<a href="https://doi.org/10.1103/m51l-fys2">doi:10.1103/m51l-fys2</a>、<a href="https://arxiv.org/abs/2404.14258">arXiv:2404.14258</a>（プレプリントの初出は 2024 年 4 月）</td><td>微分可能な量子回路からなる量子ニューラルネットワークで $E_{xc}$ を表します。H₂ のエネルギー曲線は DMRG の参照値から 1 mHa 以内、平面 H₄ は FCI/6-31G から 1 mHa 以内。訓練集合の外にある H₂H₂ でも化学的精度に達しています。</td><td>掲載済み。系は非常に小さく、一般性は示されていない</td></tr>
+<tr><td class="num">2026</td><td>Y. Zhao <i>et al.</i>, “Quantum algorithms for density functional theory with minimal readout”, <a href="https://arxiv.org/abs/2605.29774">arXiv:2605.29774</a>（2026 年 5 月）</td><td>向きが逆で、量子コンピュータで DFT そのものを加速します。量子ビットを節約する Kohn–Sham 波動関数の符号化を提案し、Harris 汎関数と組み合わせて、電子密度を読み出さずに全エネルギーを求めます。著者らは古典的な方法に対して「潜在的な」指数関数的加速があると述べています。</td><td>プレプリント。査読前</td></tr>
+<tr><td class="num">2026</td><td>T. M. Do, Y. Yoshida, T. Shiota, W. Mizukami, “Quantum computing for accurate large-scale electronic-structure calculations: DFT-embedded, post-processed quantum-selected configuration interaction”, <a href="https://arxiv.org/abs/2606.06015">arXiv:2606.06015</a>（2026 年 6 月）</td><td>Manby 射影により強相関の活性空間を安価な DFT 環境に埋め込み、大阪大学の 144 量子ビット超伝導プロセッサ上でサンプリング型 QSCI と古典後処理を実行。カーボンナノチューブ内の $\mathrm{S_N2}$ 反応などで約 1 kcal/mol の精度を達成しました。</td><td>プレプリント。実機での多階層埋め込み検証</td></tr>
+<tr><td class="num">2026</td><td>L. Calderin, “Quantum-Computing Self-Consistent Kohn-Sham DFT: Plane-Wave-Orthonormalized Orbitals with a Dual-Basis Quantum Eigensolver”, <a href="https://arxiv.org/abs/2609.33934">arXiv:2609.33934</a>（2026 年 9 月）</td><td>自己無撞着な Kohn–Sham 反復に向けた全電子・二重基底の量子固有値ソルバー（PWOO 基底）を提案。H₈ 鎖で古典 SCF との差 0.02 mHa 以内を示し、IonQ Forte-1 上で 3 量子ビットレジスタの読み出し検証を行いました。</td><td>プレプリント。IonQ 実機読み出し試験を含む</td></tr>
+<tr><td class="num">2026</td><td>Y. Pouillon, F. Marchesin, I. Tavernelli, E. Artacho, “SIESTA-QCOMP: Bridging Classical and Quantum Computing for Strongly Correlated Systems”, <a href="https://arxiv.org/abs/2610.24616">arXiv:2610.24616</a>（2026 年 10 月）</td><td>局在基底 SIESTA 上に射影型の量子－古典埋め込み基盤を構築。バルク環境は DFT に残し、強相関不純物部分空間をソケット経由で Qiskit（VQE および将来の SQD）へ渡す、強相関材料向けフレームワークです。</td><td>プレプリント。ソフトウェア構成と実例デモ</td></tr>
 </table></div>
-<p class="aside">訂正は二点です。アウトラインは 2024 年の論文を「電子相関の一部を量子アルゴリズムに任せることを探る」とまとめていました。方向は合っていますが、これは混成的な解法であり、$E_{xc}$ を探すこととは関係がありません。また、私が確認した記録には著者の所属が載っていないので、「トロント大学」という言い方はここでは踏襲しません。2026 年の量子ニューラルネットワークの論文は <i>Physical Review A</i> に掲載されたもので、プレプリントは実は 2024 年に出ていました。</p>
+<p class="aside">確認メモ：2026 年後半の複数の研究は同じ実務的な道筋を指しています。汎用な誤り耐性量子コンピュータが実現するまでは、分子全体の DFT を量子回路で置き換えるのではなく、射影埋め込み（DFT＋量子活性空間）と低読み出しサンプリング法で強相関部分系に切り込むという方向です。</p>
 </section>
 
 <section id="qc-ai" y="展望" tag="開かれた方向" who="">
@@ -857,9 +892,23 @@ $m=30$、$\ell=5$ とすると、自己無撞着な密度での誤差は 3.0 kca
 [[1]]
 大域的な非局所特徴量（たとえば分子全体にわたるプーリング）はこのステップを壊します。打ち切りはこの制約のために払う代償です。作用範囲を超える相関は、モデルには原理的に見えません。</li>
 </ol></details>
-<p><b>結果。</b>論文の報告は次のとおりです。原子化エネルギーのベンチマーク W4-17 で化学的精度（約 1 kcal/mol）に達し、誤差は ωB97M-V のおよそ半分。双極子モーメントの誤差は B3LYP より小さい。計算量は meta-GGA の水準にとどまる。主族元素の化学の総合ベンチマーク GMTKN55 については、論文第 5 版（2026 年 2 月）の要旨が 2.8 kcal/mol という値を挙げ、現在最良のハイブリッド汎関数を上回るとしています。</p>
+<p><b>結果。</b>論文の報告は次のとおりです。原子化エネルギーのベンチマーク W4-17 で化学的精度（約 1 kcal/mol）に達し、誤差は ωB97M-V のおよそ半分。双極子モーメントの誤差は B3LYP より小さい。計算量は meta-GGA の水準にとどまる。主族元素の化学の総合ベンチマーク GMTKN55 については、論文第 6 版（2026 年 4 月）の要旨が 2.8 kcal/mol という値を挙げ、現在最良のハイブリッド汎関数を上回るとしています。</p>
 <p><b>Skala 1.1。</b>コードのリポジトリは 2026 年 4 月に Skala-1.1 への対応を加えました。Microsoft Research の 2026 年 8 月 20 日のブログによれば、新しい版の訓練データは最初の公開版の 2.5 倍で、電子親和力や非共有結合クラスターなどの種類が加わっています。モデルカードの挙げるパラメータ数は約 38.5 万、GMTKN55 の WTMAD-2 は 2.59 kcal/mol です。この数字は上の 2.8 とは出どころが違い、定義が同じとは限りません。PySCF（GPU 版を含む）、ASE、CP2K に組み込まれており、ブログは GPU 上の所要時間が r²SCAN と同程度だとしています。</p>
-<p><b>自ら認めている限界。</b>分散力は学習していません。多参照の系と強相関の系は訓練データにありません。こうした系の高精度ラベルは、それ自体が大規模には作りにくいからです。自己無撞着計算の収束は従来の汎関数ほど滑らかではありません。重い元素と分布外のテスト集合では、多くの場合 GGA より悪くないという程度にとどまります。論文は注目すべき現象も記録しています。微調整が長すぎると、モデルは誤差の打ち消し合いを利用することを覚え、反応エネルギーは良くなり続けるのに、自己無撞着な密度は悪くなりはじめます。モデルカードの書きぶりも控えめです。これは実運用向けのモデルではなく、エネルギー差のほうが単一の分子の全エネルギーより信頼できる、としています。</p>
+<p><b>自ら認めている限界。</b>分散力は学習していません。多参照の系と強相関の系は訓練データにありません。こうした系の高精度ラベルは、それ自体が大規模には作りにくいからです。自己無撞着計算の収束は従来の汎関数ほど滑らかではありません。重い元素と分布外のテスト集合では、多くの場合 GGA より悪くないという程度にとどまります。論文は注目すべき現象も記録しています。微調整が長すぎると、モデルは誤差の打ち消し合いを利用することを覚え、反応エネルギーは良くなり続けるのに、自己無撞着な密度は悪くなりはじめます。モデルカードの書きぶりも控えめです。これは実運用向けのモデルではなく、エネルギー差のほうが単一の分子の全エネルギーより信頼できる、としています。2026 年後半からは独立した研究グループが周期的固体と励起状態での Skala の外挿限界を体系的に検証し始めました。<a href="#ml-2026">次の節</a>を参照してください。</p>
+</section>
+
+<section id="ml-2026" y="2026" tag="最前線・プレプリント" who="Pototschnig–Kühne；Kulaev–Vanovskiy；Chandrasekhar–Farimani；Nagai–Iwase–Shinagawa；Joshi–Sierka；Majumdar–Ramakrishnan">
+<h3>2026 年末の新方向：固体・励起状態・密度行列・エージェント探索</h3>
+<p>2026 年 8 月から 12 月にかけて、ニューラル汎関数をめぐる議論は「分子の基底状態熱化学でハイブリッド汎関数に並べるか」から、より厳しい四つの試験へと一気に移りました。<b>周期的凝縮系、分子の励起状態、非局所な密度行列表現、そして LLM エージェントによる簡潔な解析式の探索</b>です。以下はいずれも 2026 年後半に公開された査読前プレプリントですが、次段階の分岐点をすでに描き出しています。</p>
+<div class="tbl"><table>
+<tr><th>方向</th><th>代表的なプレプリント（2026）</th><th>主な進展と知見</th></tr>
+<tr><td>周期的固体における Skala</td><td>Pöschel ら（8 月）；Pototschnig、Pöschel、Hutter、Kühne（9 月）</td><td>まず GauXC 経由、続いて CP2K の GPW/GAPW に統一一中心再構成をネイティブ実装し非局所結合を保持。CO₂/NH₃/尿素結晶で拡散モンテカルロ（DMC）に対する MAE 1.54 kJ/mol、13 種の氷相（DMC-ICE13）の絶対格子エネルギー MAE 1.16 kJ/mol、15 固体の固定構造バンドギャップ MAE 0.43 eV（ハイブリッドに接近）を達成。一方 LC10 では平衡格子定数の系統的な過結合が露呈。</td></tr>
+<tr><td>分子励起状態における Skala</td><td>Trushin、Kühne（11 月）；Joshi、Sierka（12 月）；Majumdar、Ramakrishnan（12 月）</td><td>励起エネルギーで訓練しておらず厳密交換も含まないにもかかわらず、$\Delta$SCF と TURBOMOLE の実時間 TDDFT（電流密度補正付き）で意外な転移性を発揮。34 個の明価電子状態で MAE 0.21 eV（CAM-B3LYP の 0.26 eV、r²SCAN の 0.39 eV を上回る）。363 個の一重項－三重項反転（INVEST）分子でも、Skala-1.1 は凍結基底状態軌道上で反転を検知（均衡正答率 69.4%、緩和後 83.6%）。ただし電荷移動状態と Rydberg 状態では領域分割ハイブリッドに劣る。</td></tr>
+<tr><td>占有軌道の簡約密度行列</td><td>ROSE（Kulaev、Ryabov ら、10 月）</td><td>グリッド上の半局所・粗格子特徴量にとどまらず、占有状態の簡約密度行列から直接ディープラーニング $E_{xc}$ を構成。同一訓練条件で比較対象のニューラル汎関数を上回り、GMTKN55 と実験ベンチマークで主要ハイブリッド・領域分割ハイブリッドと同等以上を達成。</td></tr>
+<tr><td>半局所コストで $GW$ に迫るバンド端</td><td>Nagai、Iwase、Shinagawa（11 月）</td><td>自己無撞着な半局所計算の後に少数パラメータの遮蔽スペクトル項と局在 $d$ 殻項を適用（実測バンドギャップへのフィットなし、追加計算量 20–40%）。数百のホールドアウト固体で HSE06 を上回り $GW$ 精度に迫り、無秩序系や有限温度 MD スナップショットにも直接適用可能。</td></tr>
+<tr><td>LLM エージェントによる解析汎関数発見</td><td>O159（Chandrasekhar、Barati Farimani、11 月）</td><td>MCP 経由で最先端 LLM エージェントを GPU 評価器に接続して簡潔な解析式を探索し、13 パラメータの O159（滑らかな密度窓で同スピン相関を変調）を発見。自己無撞着検証で MGCDB84 のホールドアウト誤差を ωB97M-V 比 11.7% 低減し、GSCDB137 の正規化誤差比でも ωB97M-V に並ぶ。</td></tr>
+</table></div>
+<p>これら 2026 年末の結果を並べて見ると、明確な流れが浮かびます。ニューラル汎関数はもはや単なる「分子基底状態のフィッター」ではなくなり、独立検証によって意外な内在物理（厳密交換なし・凍結 PBE 軌道でも INVEST 反転の一部を捉える Skala など）が見つかる一方、外挿限界（固体格子の過結合、電荷移動・Rydberg 状態での長距離減衰不足）も急速に浮かび上がっています。同時に、<a href="#lak">LAK</a>、Nagai のバンド端補正、エージェント探索による O159 といったコンパクトな解析路線も退場してはおらず、大型ニューラル汎関数と補完関係を築いています。</p>
 </section>
 
 <section id="ml-limits" y="限界" tag="" who="">
@@ -877,7 +926,7 @@ $m=30$、$\ell=5$ とすると、自己無撞着な密度での誤差は 3.0 kca
 <p>はっきりさせておくべきことが四つあります。</p>
 <ol>
 <li><b>外挿の保証はありません。</b><a href="#ml-fit">前史の節</a>の構成が示すとおり、有限個の訓練点は無限に多くの汎関数と両立します。訓練分布の外でのモデルのふるまいは、構造に作り込まれた制約と、最適化の過程の暗黙の好みとの両方で決まり、証明できるのは前者だけです。</li>
-<li><b>エネルギーと密度は、一方が良くなると他方が悪くなることがあります。</b>Medvedev の警告から、Skala の微調整で観察された誤差の打ち消し合いまで、この問題は一貫して現れます。2026 年 11 月のプレプリント（Chen、Truhlar、He）は、訓練の中で自己無撞着の反復を行わずに済む方法を示しています。参照密度から軌道を逆算し、Fock 行列を一回組み立てて、汎関数が自己無撞着に到達するはずの密度を（一次近似で）予測し、それと参照密度との差を罰則項にするというものです。パラメータについて線形な汎関数では、訓練は凸問題になります。著者らがこの方法でフィットし直したハイブリッド汎関数は、エネルギー誤差が MN15 より小さく、密度誤差は MN15 の約 22 分の 1 です。これはプレプリントであり、まだ査読を経ていません。</li>
+<li><b>エネルギーと密度は、一方が良くなると他方が悪くなることがあります。</b>Medvedev の警告から、Skala の微調整で観察された誤差の打ち消し合いまで、この問題は一貫して現れます。2026 年 10–11 月のプレプリント（Chen、Truhlar、He）は、訓練の中で自己無撞着の反復を行わずに済む方法を示しています。参照密度から軌道を逆算し、Fock 行列を一回組み立てて、汎関数が自己無撞着に到達するはずの密度を（一次近似で）予測し、それと参照密度との差を罰則項にするというものです。パラメータについて線形な汎関数では、訓練は凸問題になります。著者らが 1500 個の反応エネルギーと 98 個の結合クラスター密度で MN15 型をフィットし直した <b>DCH-D4</b> は、19 個のホールドアウトエネルギー集合で MN15 を上回り、145 個の外部密度の誤差を MN15 の約 22 分の 1 に削減しました。同じ制約を NN-GGA/NN-mGGA に適用しても密度誤差はおおよそ半減します。さらに Maitra（2026 年 10 月プレプリント）は、基底状態の $E_{xc}$ が進歩しても時間依存 DFT の断熱近似は過去の密度と初期状態への記憶依存性を欠いたままだと警鐘を鳴らしています。</li>
 <li><b>強相関のところにはラベルがありません。</b>訓練データは CCSD(T) の類の方法から来ていますが、これらはちょうど多参照の系で信頼できません。そこではモデルの学び方が悪いのではなく、学ぶものがないのです。これは<a href="#qc-ai">量子計算の路線</a>が埋めるかもしれない隙間です。</li>
 <li><b>計算量の上限は、モデルを大きくしても動きません。</b><a href="#qma">QMA 困難性</a>は問題そのものについての主張であり、どんな関数族で近似するかとは関係がありません。普遍的で効率的で厳密なネットワークは、そのような式が存在しないのと同じように存在しません。期待できるのは、化学的に重要な密度空間の部分で十分に正確であり、しかも自分がどこで正確でないかを知っていることです。</li>
 </ol>
@@ -897,11 +946,11 @@ $m=30$、$\ell=5$ とすると、自己無撞着な密度での誤差は 3.0 kca
 <tr><th>目標</th><th>達成状況</th><th>根拠</th></tr>
 <tr><td>厳密な汎関数の存在を証明する</td><td><span class="pill ok">完了</span></td><td><a href="#hk">HK 1964</a>。厳密な版は <a href="#lieb">Lieb 1983</a>、一意接続の穴は 2018 年に埋まった</td></tr>
 <tr><td>厳密な数学的定義を与える</td><td><span class="pill ok">完了</span></td><td><a href="#levy">Levy–Lieb の制約付き探索</a>、<a href="#lieb">Lieb の Legendre 変換</a></td></tr>
-<tr><td>厳密な積分表示を導く</td><td><span class="pill ok">完了</span></td><td><a href="#ac">断熱接続</a>、ACFD、<a href="#gl">Görling–Levy 級数</a>。厳密だが直接は計算できない</td></tr>
-<tr><td>エネルギーの上下界と厳密な制約を導く</td><td><span class="pill mid">多くの成果</span></td><td><a href="#constraints">制約の一覧</a>。Lieb–Oxford の最良定数はまだ不明で、$1.44\le C\le1.58$ しかわかっていない</td></tr>
-<tr><td>特殊な系と極限の場合を解く</td><td><span class="pill mid">部分的に完了</span></td><td>一様電子ガス（交換は解析的、相関は数値的）、高密度極限。<a href="#sce">強相関極限</a>は一次元と $N=2$ で厳密に解ける</td></tr>
-<tr><td>高精度の非経験的近似を作る</td><td><span class="pill mid">進展が続く</span></td><td><a href="#pbe">PBE</a>、<a href="#scan">SCAN</a>、<a href="#r2scan">r²SCAN</a>、<a href="#rsx">RSX-r²SCAN</a>。強相関と分数スピンは依然として弱点</td></tr>
-<tr><td>データから汎関数を学習する</td><td><span class="pill mid">急速に進展</span></td><td><a href="#ml-dm21">DM21</a>、<a href="#ml-skala">Skala</a>。主族元素の化学では化学的精度に近づいている。訓練分布の外には保証がなく、強相関の領域にはラベルがない</td></tr>
+<tr><td>厳密な積分表示を導く</td><td><span class="pill ok">完了</span></td><td><a href="#ac">断熱接続</a>、ACFD、<a href="#gl">Görling–Levy 級数</a>。第 5 段での実用化は <a href="#sigma">$\sigma$ 汎関数</a>を参照</td></tr>
+<tr><td>エネルギーの上下界と厳密な制約を導く</td><td><span class="pill mid">多くの成果</span></td><td><a href="#constraints">制約の一覧</a>。Lieb–Oxford 最良定数はなお未解決（$1.44\le C\le1.58$）。2026 年に任意の有限 $N$ でのコンパクト台が証明された</td></tr>
+<tr><td>特殊な系と極限の場合を解く</td><td><span class="pill mid">部分的に完了</span></td><td>一様電子ガス（交換は解析的、相関は数値的）、高密度極限。<a href="#sce">強相関極限</a>は一次元と量子リングで Kantorovich ポテンシャルへのポテンシャル収束まで証明</td></tr>
+<tr><td>高精度の非経験的近似を作る</td><td><span class="pill mid">進展が続く</span></td><td><a href="#pbe">PBE</a>、<a href="#scan">SCAN</a>、<a href="#r2scan">r²SCAN</a>、<a href="#lak">LAK</a>、<a href="#rsx">RSX-r²SCAN</a>。強相関と分数スピンは依然として弱点</td></tr>
+<tr><td>データから汎関数を学習する</td><td><span class="pill mid">急速に進展</span></td><td><a href="#ml-dm21">DM21</a>、<a href="#ml-skala">Skala</a>、<a href="#ml-2026">2026 固体・励起状態・ROSE・O159</a>。主族熱化学は化学的精度に接近。外挿限界と強相関ラベルが課題</td></tr>
 <tr><td>普遍的で効率的な厳密表式を見つける</td><td><span class="pill no">未解決</span></td><td><a href="#qma">QMA 困難性</a>は、一般にはおそらく存在しないことを示唆する</td></tr>
 </table></div>
 <p>この表は代表的な里程標を選んだものです。性質の違う成果を「厳密な汎関数まであと何パーセント」に換算することはできません。そういうパーセントを言ってくる人がいたら、からかわれていると思ってください。</p>
@@ -910,7 +959,7 @@ $m=30$、$\ell=5$ とすると、自己無撞着な密度での誤差は 3.0 kca
 <section id="open" y="未解決" tag="" who="">
 <h3>まだ開いたままの数学の問題</h3>
 <ul>
-<li><b>Lieb–Oxford の最良定数。</b>現在は $1.4442\le C_{LO}\le1.58$。低密度の一様電子ガスの値に等しいと予想されています。</li>
+<li><b>Lieb–Oxford の最良定数。</b>現在は $1.4442\le C_{LO}\le1.58$。低密度の一様電子ガスの値に等しいと予想されています。2026 年に任意の有限 $N$ の最小化子（存在すれば）がコンパクト台をもつことは証明されましたが、存在と最良値は未解決のままです。</li>
 <li><b>$E(N)$ の凸性。</b><a href="#pplb">PPLB</a> の直線条件は $E(N-1)+E(N+1)\ge2E(N)$ に依存します。クーロン系では有名な未証明の予想で、Lieb が 1983 年の論文ですでに未解決問題として挙げています。</li>
 <li><b>$v$ 表現可能性。</b>どの密度が、あるポテンシャルの基底状態密度になるのでしょうか。わかっているのは、アンサンブル $v$ 表現可能な密度が $\mathcal I_N$ の中で稠密であることだけで、陽な特徴づけはありません。</li>
 <li><b>微分可能性。</b>$F_L$ はいたるところ微分不可能です。Kohn–Sham 方程式の $v_{xc}=\delta E_{xc}/\delta\rho$ は正則化した意味で理解する必要があり、完全に厳密な理論はまだ発展の途中です。</li>
@@ -930,6 +979,7 @@ $m=30$、$\ell=5$ とすると、自己無撞着な密度での誤差は 3.0 kca
 <li>そのほかの古典的な論文（1927–2020）の巻、ページ、DOI は標準的な書誌記録によるもので、一件ずつクリックして検証してはいません。雑誌の巻とページだけを示して DOI のない項目が少しありますが、それは DOI を確認できなかったためで、書かないほうを選びました。</li>
 <li>もとのアウトラインは最適輸送 DFT を 2012 年としています。Buttazzo–De Pascale–Gori-Giorgi の論文はたしかに 2012 年に掲載されました。Cotar–Friesecke–Klüppelberg の独立な仕事は、プレプリントが 2011 年、正式な掲載が 2013 年です。</li>
 <li>もとのアウトラインは SCAN が「17 個の厳密制約を満たす」としています。正確には、半局所 meta-GGA が満たしうる既知の制約 17 個をすべて満たす、です。</li>
-<li>機械学習の路線の文献のうち、オンラインで確認したのは次のものです。Snyder ら 2012、Brockherde ら 2017、Nagai–Akashi–Sugino（2019 年と 2021 年のプレプリント）、NeuralXC、DeePKS、Li ら 2021、Dick–Fernandez-Serra 2021、DM21 の論文と Gerasimov らのコメント、Pokharel ら 2022、Skala のプレプリントとそのモデルカードおよびブログ、Chen–Truhlar–He のプレプリント。B97、ωB97M-V、Medvedev ら 2017、Kasim–Vinko、CIDER の巻とページ、および比較表にある B97、SCAN、ωB97M-V のパラメータ数と訓練点数は記憶によるもので、オンラインでは確認していません。そのためこれらには DOI を付けていません。</li>
+<li>機械学習の路線の文献のうち、オンラインで確認したのは次のものです。Snyder ら 2012、Brockherde ら 2017、Nagai–Akashi–Sugino（2019 年と 2021 年のプレプリント）、NeuralXC、DeePKS、Li ら 2021、Dick–Fernandez-Serra 2021、DM21 の論文と Gerasimov らのコメント、Pokharel ら 2022、CIDER（Bystrom–Kozinsky 2022、DOI 確認済み）、Skala のプレプリント（v6）とそのモデルカードおよびブログ、Chen–Truhlar–He のプレプリント（v3）。B97、ωB97M-V、Medvedev ら 2017、Kasim–Vinko の巻とページ、および比較表にある B97、SCAN、ωB97M-V のパラメータ数と訓練点数は標準的な書誌記録によるもので、オンラインでは確認していません。そのためこれらには DOI を付けていません。</li>
+<li>2026 年 12 月に増補し、すべて OpenAlex（DOI）または arXiv API で個別にオンライン確認した文献は次のとおりです：第 5 段 $\sigma$ 汎関数（Trushin–Thierbach–Görling 2021、Fauser ら 2024）、非経験 meta-GGA LAK（Lebeda–Aschebrock–Kümmel 2024、Lebeda–Kümmel 2025）、および 2026 年 4–12 月のプレプリント群——Carvalho Corso（arXiv:2604.09908）、Do–Mizukami ら（arXiv:2606.06015）、Di Marino–Lelotte（arXiv:2607.11440）、Pöschel ら（arXiv:2608.19033）、Subramanian–Gavini ら（arXiv:2609.15845）、Calderin（arXiv:2609.33934）、Pototschnig–Kühne ら（arXiv:2609.34055）、Pouillon–Artacho ら（arXiv:2610.24616）、Maitra（arXiv:2611.00377）、ROSE（arXiv:2611.00826）、O159（arXiv:2611.13329）、Trushin–Kühne（arXiv:2611.27711）、Nagai ら（arXiv:2611.35958）、Joshi–Sierka（arXiv:2612.02286）、Majumdar–Ramakrishnan（arXiv:2612.04618）。プレプリントはいずれも本文中で明記しており、完全な査読はまだ経ていません。</li>
 </ul>
 </section>

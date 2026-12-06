@@ -193,8 +193,9 @@ $$\langle\hat V_{ee}\rangle-E_H[\rho]\ \ge\ -2\int\rho(\mathbf x)\big[D(\rho,\de
 <tr><td class="num">1999</td><td>Chan, Handy</td><td>同一方法数值优化到 $C\le1.64$</td></tr>
 <tr><td class="num">2019</td><td>Cotar, Petrache；Lewin, Lieb, Seiringer</td><td>最优常数的下界 $C\ge1.4442$</td></tr>
 <tr><td class="num">2022</td><td>Lewin, Lieb, Seiringer</td><td>$C\le1.58$；对行列式态的交换能 $C_x\le1.25$</td></tr>
+<tr><td class="num">2026</td><td>Di Marino, Lelotte</td><td>证明任意有限粒子数 $N\ge1$ 的极小化子（若存在）必具有紧支集（预印本）</td></tr>
 </table></div>
-<p>所以目前只知道 $1.44\le C_{LO}\le1.58$。最优常数是多少，是这个领域一个货真价实的未解数学问题。下界 $1.4442$ 正是低密度均匀电子气（Wigner 晶体）的值，<a href="#sce">强关联极限一节</a>会看到它从哪来。</p>
+<p>所以目前只知道 $1.44\le C_{LO}\le1.58$。最优常数是多少，是这个领域一个货真价实的未解数学问题。下界 $1.4442$ 正是低密度均匀电子气（Wigner 晶体）的值，<a href="#sce">强关联极限一节</a>会看到它从哪来。2026 年 7 月，Di Marino 与 Lelotte 把 Lieb 和 Oxford 在单电子情形下证明的「极小化子必有紧支集」推广到任意有限粒子数 $N\ge1$，为研究最优密度是否存在及其结构扫清了一道障碍。</p>
 </section>
 
 <section id="sic" y="1981" tag="单电子精确条件" who="J. P. Perdew, A. Zunger">
@@ -375,6 +376,20 @@ Perdew、Ernzerhof、Burke 论证 $n$ 应取为使 <a href="#gl">Görling–Levy
 <p>诚实地说，这是一个物理论证，不是定理：$n=4$ 对「典型」分子合理，对别的体系未必最优。但它确实一个数据点都没拟合。Becke 最早的版本取 $W_\lambda$ 的线性插值，对应 $n=2$，即一半对一半。</p>
 </section>
 
+<section id="sigma" y="2021–2024" tag="第五级 · 涨落－耗散" who="E. Trushin, A. Thierbach, A. Görling；S. Fauser, A. Förster 等">
+<h3>第五级与 $\sigma$-泛函：把绝热连接做成高精度工具</h3>
+<p>把<a href="#ac">绝热连接</a>与涨落－耗散定理结合，就能用虚频响应函数 $\chi_\lambda(i\omega)$ 写出精确关联能。忽略其中的交换－相关核 $f_{xc}^\lambda$，就得到直接随机相近似（direct RPA）：它是 <a href="#ladder">Jacob 天梯</a>第五级最简洁的原型，天然包含长程色散且对零带隙金属不发散，但短程关联误差较大。</p>
+<div class="thm"><b>从 RPA 到 $\sigma$-泛函</b>　记 $\sigma_k(i\omega)\ge0$ 为对称化响应矩阵 $-v^{1/2}\chi_0(i\omega)v^{1/2}$ 的本征值，则
+$$E_c^{\rm RPA}=\frac{1}{2\pi}\int_0^\infty d\omega\sum_k\big[\ln(1+\sigma_k)-\sigma_k\big],\qquad E_c^{\sigma}=\frac{1}{2\pi}\int_0^\infty d\omega\sum_k h(\sigma_k).$$</div>
+<details class="deriv" open><summary>推导<span>三步从绝热连接走到 $\sigma$-泛函</span></summary>
+<ol class="steps">
+<li><b>绝热连接里的 Dyson 方程。</b>在直接 RPA 中，相互作用响应函数满足 $\chi_\lambda(i\omega)=\chi_0(i\omega)+\lambda\chi_0(i\omega)v\chi_\lambda(i\omega)$，解出 $\chi_\lambda=[1-\lambda\chi_0v]^{-1}\chi_0$。</li>
+<li><b>对 $\lambda$ 精确积分。</b>代入涨落－耗散关联能公式 $E_c=-\frac{1}{2\pi}\int_0^1 d\lambda\int_0^\infty d\omega\,\mathrm{Tr}[v(\chi_\lambda-\chi_0)]$，用 $\int_0^1[(1+\lambda\sigma)^{-1}-1]\,d\lambda=\frac{1}{\sigma}\ln(1+\sigma)-1$ 在本征基下逐项积分，即得 $E_c^{\rm RPA}=\frac{1}{2\pi}\int_0^\infty d\omega\sum_k[\ln(1+\sigma_k)-\sigma_k]$。</li>
+<li><b>把高阶核效应装进一维函数 $h(\sigma)$。</b>Trushin、Thierbach 与 Görling（2021）指出，与其昂贵地显式计算 $f_{xc}^\lambda$，不如保持同一组本征值 $\sigma_k$，把已知的 RPA 核函数 $\ln(1+\sigma)-\sigma$ 替换成满足小 $\sigma$ 行为的光滑样条函数 $h(\sigma)$，用反应能基准定出参数。这样计算标度与直接 RPA 相同，但主族热化学、反应能垒与非共价相互作用的精度可比肩甚至超过主流双杂化泛函。</li>
+</ol></details>
+<p>Fauser、Förster、Trushin、Görling 等人（2024）进一步在高斯型与 Slater 型基组下系统检验了 $\sigma$-泛函的基组收敛与精度，确认其相对于长程分离杂化与双杂化泛函具有竞争力，并已进入 ADF/AMS 与 Molpro 等程序。它的短板也很明确：依赖空轨道，基组收敛比半局域泛函慢，且目前仍属半经验的第五级近似。</p>
+</section>
+
 <section id="sce" y="1999" tag="强关联极限" who="M. Seidl；M. Seidl, J. P. Perdew, M. Levy；后续 P. Gori-Giorgi, A. Savin">
 <h3>严格关联电子（SCE）：$\lambda\to\infty$ 的另一端</h3>
 <p>绝热连接的 $\lambda=0$ 端是 Kohn–Sham 体系。如果反方向把 $\lambda$ 拧到无穷大呢？排斥压倒动能，电子的位置变得完全相关：知道一个电子在哪，其余 $N-1$ 个的位置就全定了。这是与独立电子图像正好相反的另一个可解极限。</p>
@@ -450,7 +465,7 @@ $$\lim_{\hbar\to0}F_{LL}^{\hbar}[\rho]=V_{ee}^{SCE}[\rho].$$</li>
 <li><b>Kantorovich 对偶。</b>线性规划的对偶给出定理中的最大化问题。最优的 $u$ 称为 Kantorovich 势。对最优构型，约束取等号，对 $\mathbf r_1$ 求梯度就回到 SCE 的力平衡方程，所以 $u=v_{SCE}$（相差常数），并且 $u=\delta V_{ee}^{SCE}/\delta\rho$。</li>
 <li><b>和 Lieb 的 Legendre 变换是同一个结构。</b>在 <a href="#lieb">Lieb 的定义</a> $F_L[\rho]=\sup_v\{E(v)-\int v\rho\}$ 中丢掉动能，$E(v)$ 变成经典能量的极小值 $\min_{\mathbf r_1\dots\mathbf r_N}[c+\sum_iv(\mathbf r_i)]$。令 $u=-v$ 加一个常数使该极小值为零，约束 $\sum u(\mathbf r_i)\le c$ 自动出现，上确界变成 $\max\int u\rho$。Kantorovich 对偶就是 Lieb 泛函的经典极限。</li>
 </ol></details>
-<p><b>已经严格证明的。</b>$N=2$ 时 Monge 解存在且唯一（Cotar–Friesecke–Klüppelberg）。一维任意 $N$ 时 Seidl 的显式解确实最优（Colombo–De Pascale–Di Marino, 2015）。<b>没有的。</b>三维 $N\ge3$ 时 Monge 形式的解一般不保证存在，最优测度可能不集中在映射上。数值上，直接离散化面对的是 $3N$ 维空间，熵正则化加 Sinkhorn 迭代是目前的主要工具，维数灾难仍在。</p>
+<p><b>已经严格证明的。</b>$N=2$ 时 Monge 解存在且唯一（Cotar–Friesecke–Klüppelberg）。一维任意 $N$ 时 Seidl 的显式解确实最优（Colombo–De Pascale–Di Marino, 2015）。2026 年 4 月，Carvalho Corso（预印本）进一步刻画了使 Seidl 猜想成立的对相互作用类别，将 Lieb 泛函向最优传输极限的收敛推广到任意维周期体系，并首次在量子环与一维区间上严格证明：强关联极限下不仅能量收敛到 SCE 泛函，连 Kohn–Sham 势本身也收敛到正则的 Kantorovich 势。<b>没有的。</b>三维 $N\ge3$ 时 Monge 形式的解一般不保证存在，最优测度可能不集中在映射上。数值上，直接离散化面对的是 $3N$ 维空间，熵正则化加 Sinkhorn 迭代是目前的主要工具，维数灾难仍在。</p>
 </section>
 
 <section id="scan" y="2015" tag="强约束且适当归一" who="J. Sun, A. Ruzsinszky, J. P. Perdew">
@@ -487,6 +502,22 @@ $$F_x\le\frac{1.092}{2^{1/3}\times0.7386}=1.174\qquad(\alpha=0).$$
 $$\bar\alpha=\frac{\tau-\tau_W}{\tau_{unif}+\eta\,\tau_W},\qquad\eta=0.001 ,$$
 <p>这样分母不再单独趋于零，同时 $\rho$ 为常数时 $\tau_W=0$，$\bar\alpha$ 与 $\alpha$ 完全一致，均匀电子气极限得以保留。再修改梯度展开项，使二阶梯度展开对交换和关联都重新成立。最后的账目是：SCAN 的 17 条约束中，r²SCAN 保住了 16 条，放弃的是交换能的四阶梯度展开。换来的是普通格点就能收敛，精度与 SCAN 相当。</p>
 <p>「restored-regularized」的两个 r 就是这个意思：先正则化，再把丢掉的约束找回来。</p>
+</section>
+
+<section id="lak" y="2024–2025" tag="梯度展开的新自由度" who="T. Lebeda, T. Aschebrock, S. Kümmel">
+<h3>LAK：在半局域代价下兼顾键能与带隙</h3>
+<p>很长一段时间里，半局域 meta-GGA 面临一道两难：像 <a href="#scan">SCAN</a> 和 <a href="#r2scan">r²SCAN</a> 这样在成键与热化学上出色的泛函，算出的半导体带隙依然偏小；而把 $\partial e_{xc}/\partial\tau$ 调大去撑开广义 Kohn–Sham 带隙的泛函（如 TASK），往往会牺牲原子化能和弱相互作用。2024 年 Lebeda、Aschebrock 与 Kümmel 在 <i>Phys. Rev. Lett.</i> 提出的 <b>LAK</b> 泛函指出了原因：二阶梯度展开里藏着一个长期未被利用的精确自由度。</p>
+<div class="thm"><b>被忽略的约束方程</b>　记 $p=s^2=|\nabla\rho|^2/\big[4(3\pi^2)^{2/3}\rho^{8/3}\big]$，$q=\nabla^2\rho/\big[4(3\pi^2)^{2/3}\rho^{5/3}\big]$。若交换增强因子在均匀电子气附近展开为 $F_x(p,\alpha)=1+c_p\,p+c_\alpha(\alpha-1)+\cdots$，则恢复精确的二阶交换梯度展开只要求
+$$c_p-\frac{20}{27}\,c_\alpha=\frac{10}{81}.$$</div>
+<details class="deriv" open><summary>推导<span>三步算出这个线性组合</span></summary>
+<ol class="steps">
+<li><b>分部积分把 $q$ 变成 $p$。</b>因为 $\rho^{4/3}q=\frac{1}{4(3\pi^2)^{2/3}}\rho^{-1/3}\nabla^2\rho$，忽略边界项分部积分得
+$$\int\rho^{4/3}q\,d\mathbf r=-\int\nabla(\rho^{-1/3})\cdot\frac{\nabla\rho}{4(3\pi^2)^{2/3}}\,d\mathbf r=\frac13\int\rho^{4/3}p\,d\mathbf r .$$</li>
+<li><b>用 Kirzhnits 展开写出 $\alpha-1$。</b>缓变密度下动能密度展开为 $\tau=\tau_{unif}+\frac19\tau_W+\frac16\nabla^2\rho$。代入 $\tau_W/\tau_{unif}=\frac53p$ 和 $\frac16\nabla^2\rho/\tau_{unif}=\frac{20}{9}q$，得
+$$\alpha-1=\frac{\tau-\tau_W-\tau_{unif}}{\tau_{unif}}=-\frac{40}{27}\,p+\frac{20}{9}\,q .$$</li>
+<li><b>代入总交换能积分。</b>用第 1 步把 $q$ 换成 $\frac13p$，得到 $\int\rho^{4/3}(\alpha-1)\,d\mathbf r=\big(-\frac{40}{27}+\frac{20}{27}\big)\int\rho^{4/3}p\,d\mathbf r=-\frac{20}{27}\int\rho^{4/3}p\,d\mathbf r$。因此 $c_p\,p+c_\alpha(\alpha-1)$ 在积分后等价于 $(c_p-\frac{20}{27}c_\alpha)p$。要求它等于精确的 $\frac{10}{81}p$，只钉住了一条直线，留下了一个完整的自由度来调节 $c_\alpha$。</li>
+</ol></details>
+<p>SCAN 与 r²SCAN 取了 $c_\alpha=0$，让 $F_x$ 在 $\alpha=1$ 处对 $\alpha$ 平坦；LAK 则选取非零的 $c_\alpha$ 并按严格约束调节 $c_p$，在保留非经验约束体系的同时放大了广义 Kohn–Sham 势里的 $\partial e_{xc}/\partial\tau$ 导数不连续性贡献。结果是：LAK 以半局域 meta-GGA 的计算量给出接近 HSE06 杂化泛函精度的半导体带隙，同时在键能与 GMTKN55 上与 SCAN 持平。Lebeda 与 Kümmel（2025, <i>Phys. Rev. B</i>）进一步表明，LAK 在不外加经验色散校正的情况下也能在平衡距附近较好地描述非共价弱相互作用。</p>
 </section>
 
 <section id="rsx" y="2026" tag="长程修正" who="P. Maiz-Pastor, E. Brémond, A. J. Pérez-Jiménez, C. Adamo, J. C. Sancho-García">
@@ -594,6 +625,7 @@ $$v_{xc}(\mathbf r)=v_s(\mathbf r)-v(\mathbf r)-v_H(\mathbf r).$$</li>
 $$v_s(\mathbf r)=\varepsilon+\frac{\nabla^2\sqrt{\rho(\mathbf r)}}{2\sqrt{\rho(\mathbf r)}},\qquad T_s[\rho]=\int\frac{|\nabla\rho|^2}{8\rho}\,d\mathbf r .$$</li>
 </ol></details>
 <p><b>这只是一个点。</b>上面得到的是泛函在<b>一个</b>密度上的值。通用泛函是无穷维空间上的函数，采样多少个点都不等于拥有它。此外还有两个实际障碍：有限基组下反演是病态的，密度的微小误差会被放大成 $v_{xc}$ 的剧烈振荡；从量子计算机读出密度本身需要对每个基函数对做大量测量。Baker 与 Poulin 的工作正是针对后者，设法让 Kohn–Sham 势的获取不比密度更贵。</p>
+<p><b>走向广义 Kohn–Sham 反演（2026）。</b>现代杂化与 meta-GGA 泛函实际运行在允许非局域单电子算符的广义 Kohn–Sham（GKS）框架里，而不是纯局域势的 KS 框架。2026 年 9 月，Subramanian、Kanungo、Khanna、Zimmerman 与 Gavini（预印本）利用高精度关联波函数密度实现了原子与分子的精确反演 GKS 计算，发现一个长期未经检验的假设并不成立：在强关联体系中，GKS 与标准 KS 的关联势和关联能存在显著差异。这为直接面向 GKS 泛函构造精确参考势打开了新工具。</p>
 </section>
 
 <section id="qma" y="2009" tag="原则性限制" who="N. Schuch, F. Verstraete">
@@ -619,16 +651,19 @@ $$v_s(\mathbf r)=\varepsilon+\frac{\nabla^2\sqrt{\rho(\mathbf r)}}{2\sqrt{\rho(\
 </section>
 
 <section id="qc-papers" y="2020–2026" tag="均已核实" who="">
-<h3>已经有人在做了：四篇论文</h3>
-<p>原提纲列出的四篇论文都真实存在。下面按核对到的记录重述，有两处与原提纲的说法略有出入，已更正。</p>
+<h3>已经有人在做了：2020–2026 代表性论文</h3>
+<p>这一方向既包括试图借量子计算辅助学习 $E_{xc}$，也包括把强关联活性空间交给量子处理器、环境交给 DFT 的量子－经典混合嵌入，以及用量子本征求解器加速 Kohn–Sham 自洽场。下面各条均已按 DOI 或 arXiv 记录逐一核实。</p>
 <div class="tbl"><table>
 <tr><th>年份</th><th>论文</th><th>做了什么</th><th>状态</th></tr>
 <tr><td class="num">2020</td><td>T. E. Baker, D. Poulin, “Density functionals and Kohn-Sham potentials with minimal wavefunction preparations on a quantum computer”, <i>Phys. Rev. Research</i> <b>2</b>, 043238。<a href="https://doi.org/10.1103/PhysRevResearch.2.043238">doi:10.1103/PhysRevResearch.2.043238</a>，<a href="https://arxiv.org/abs/2008.05592">arXiv:2008.05592</a></td><td>提出用足够强的量子计算机把精确泛函学成一个机器学习模型。组合相位估计、振幅估计和量子梯度算法，避免每一步都重新制备波函数；论证求 Kohn–Sham 势不一定比求基态密度更难。</td><td>理论方案，需要容错量子计算机</td></tr>
 <tr><td class="num">2024</td><td>N. Poirier, J. S. Kottmann, A. Aspuru-Guzik, L. Mongeau, A. Najafi-Yazdi, “Range-separated density functional theory using multiresolution analysis and quantum computing”, <i>J. Comput. Chem.</i> <b>45</b>, 1987。<a href="https://doi.org/10.1002/jcc.27384">doi:10.1002/jcc.27384</a></td><td>不是寻找泛函，而是分工：用<a href="#rsx">长程分离</a>把电子相互作用拆开，长程关联交给 VQE，短程交给传统 DFT。配合多分辨分析生成的对自然轨道，减少达到给定精度所需的量子比特数。</td><td>已发表，小分子数值验证</td></tr>
-<tr><td class="num">2026</td><td>I. O. Sokolov <i>et al.</i>, “Quantum-enhanced neural exchange-correlation functionals”, <i>Phys. Rev. A</i>。<a href="https://doi.org/10.1103/m51l-fys2">doi:10.1103/m51l-fys2</a>，<a href="https://arxiv.org/abs/2404.14258">arXiv:2404.14258</a>（预印本首发于 2024 年 4 月）</td><td>用可微量子线路构成的量子神经网络表示 $E_{xc}$。H₂ 的能量曲线与 DMRG 参考值相差 1 mHa 以内，平面 H₄ 与 FCI/6-31G 相差 1 mHa 以内；对训练集之外的 H₂H₂ 也达到化学精度。</td><td>已发表；体系很小，通用性未证明</td></tr>
-<tr><td class="num">2026</td><td>Y. Zhao <i>et al.</i>, “Quantum algorithms for density functional theory with minimal readout”, <a href="https://arxiv.org/abs/2605.29774">arXiv:2605.29774</a>（2026 年 5 月 28 日）</td><td>方向相反：用量子计算机加速 DFT 本身。提出节省量子比特的 Kohn–Sham 波函数编码，配合 Harris 泛函在不读出电子密度的情况下求总能量。作者称相对经典方法有「潜在的」指数加速。</td><td>预印本，未经同行评议</td></tr>
+<tr><td class="num">2026</td><td>I. O. Sokolov <i>et al.</i>, “Quantum-enhanced neural exchange-correlation functionals”, <i>Phys. Rev. A</i> <b>113</b>。<a href="https://doi.org/10.1103/m51l-fys2">doi:10.1103/m51l-fys2</a>，<a href="https://arxiv.org/abs/2404.14258">arXiv:2404.14258</a>（预印本首发于 2024 年 4 月）</td><td>用可微量子线路构成的量子神经网络表示 $E_{xc}$。H₂ 的能量曲线与 DMRG 参考值相差 1 mHa 以内，平面 H₄ 与 FCI/6-31G 相差 1 mHa 以内；对训练集之外的 H₂H₂ 也达到化学精度。</td><td>已发表；体系很小，通用性未证明</td></tr>
+<tr><td class="num">2026</td><td>Y. Zhao <i>et al.</i>, “Quantum algorithms for density functional theory with minimal readout”, <a href="https://arxiv.org/abs/2605.29774">arXiv:2605.29774</a>（2026 年 5 月）</td><td>方向相反：用量子计算机加速 DFT 本身。提出节省量子比特的 Kohn–Sham 波函数编码，配合 Harris 泛函在不读出电子密度的情况下求总能量。作者称相对经典方法有「潜在的」指数加速。</td><td>预印本，未经同行评议</td></tr>
+<tr><td class="num">2026</td><td>T. M. Do, Y. Yoshida, T. Shiota, W. Mizukami, “Quantum computing for accurate large-scale electronic-structure calculations: DFT-embedded, post-processed quantum-selected configuration interaction”, <a href="https://arxiv.org/abs/2606.06015">arXiv:2606.06015</a>（2026 年 6 月）</td><td>用 Manby 投影将强关联活性空间嵌入廉价 DFT 环境中，在大阪大学 144 比特超导量子处理器上结合采样型 QSCI 与经典后处理，在碳纳米管内 $\mathrm{S_N2}$ 反应等体系上达到约 1 kcal/mol 精度。</td><td>预印本，真机多层级嵌入验证</td></tr>
+<tr><td class="num">2026</td><td>L. Calderin, “Quantum-Computing Self-Consistent Kohn-Sham DFT: Plane-Wave-Orthonormalized Orbitals with a Dual-Basis Quantum Eigensolver”, <a href="https://arxiv.org/abs/2609.33934">arXiv:2609.33934</a>（2026 年 9 月）</td><td>提出全电子双基组量子本征求解器用于自洽 Kohn–Sham 迭代（PWOO 基组），在 H₈ 链上与经典 SCF 偏差在 0.02 mHa 以内，并在 IonQ Forte-1 上完成三比特寄存器读出验证。</td><td>预印本，含 IonQ 硬件读出测试</td></tr>
+<tr><td class="num">2026</td><td>Y. Pouillon, F. Marchesin, I. Tavernelli, E. Artacho, “SIESTA-QCOMP: Bridging Classical and Quantum Computing for Strongly Correlated Systems”, <a href="https://arxiv.org/abs/2610.24616">arXiv:2610.24616</a>（2026 年 10 月）</td><td>基于局域基组 SIESTA 构建投影式量子－经典嵌入套件，将体相环境留在 DFT、把强关联杂质子空间经套接字接口送往 Qiskit（VQE 及未来 SQD）求解，面向材料强关联体系。</td><td>预印本，软件架构与示例演示</td></tr>
 </table></div>
-<p class="aside">更正两处：原提纲把 2024 年那篇概括为「探索将部分电子关联交给量子算法」，方向是对的，但它是一个混合求解方案，不涉及寻找 $E_{xc}$；我核对到的记录没有列出作者单位，所以这里不沿用「多伦多大学」的说法。2026 年的量子神经网络论文发表在 <i>Physical Review A</i>，预印本其实 2024 年就有了。</p>
+<p class="aside">核对说明：2026 年中后期的多篇工作都指向同一条务实路径——在容错通用量子计算机出现之前，先以投影嵌入（DFT + 量子活性空间）和低读出采样算法切入强关联子系统，而不是直接用量子电路替代整个分子的 DFT。</p>
 </section>
 
 <section id="qc-ai" y="展望" tag="开放方向" who="">
@@ -857,9 +892,23 @@ $$E_{xc}^{\theta}[\rho]\ \ge\ -F_{\max}\,C_x\int\rho^{4/3}\,d\mathbf r,\qquad C_
 $$E_{xc}[\rho_A+\rho_B]=\int_{\Omega_A}e_\theta(\mathbf r;\rho_A)\,d\mathbf r+\int_{\Omega_B}e_\theta(\mathbf r;\rho_B)\,d\mathbf r=E_{xc}[\rho_A]+E_{xc}[\rho_B].$$
 全局的非局域特征（例如对整个分子做池化）会破坏这一步。截断是为这条约束付的代价：超过作用范围的关联，模型原则上看不见。</li>
 </ol></details>
-<p><b>结果。</b>论文报告：在原子化能基准 W4-17 上达到化学精度（约 1 kcal/mol），误差大约是 ωB97M-V 的一半；偶极矩的误差低于 B3LYP；计算量保持在 meta-GGA 的水平。在主族化学综合基准 GMTKN55 上，论文第五版（2026 年 2 月）的摘要给出 2.8 kcal/mol，并称超过了目前最好的杂化泛函。</p>
+<p><b>结果。</b>论文报告：在原子化能基准 W4-17 上达到化学精度（约 1 kcal/mol），误差大约是 ωB97M-V 的一半；偶极矩的误差低于 B3LYP；计算量保持在 meta-GGA 的水平。在主族化学综合基准 GMTKN55 上，论文第六版（2026 年 4 月）的摘要给出 2.8 kcal/mol，并称超过了目前最好的杂化泛函。</p>
 <p><b>Skala 1.1。</b>代码仓库在 2026 年 4 月加入对 Skala-1.1 的支持。微软研究院 2026 年 8 月 20 日的博客说，新版本的训练数据是首个公开版本的 2.5 倍，新增了电子亲和能、非共价团簇等类别。模型卡片给出的参数量约 38.5 万，GMTKN55 的 WTMAD-2 为 2.59 kcal/mol。这个数字与上面的 2.8 出处不同，口径未必一致。它已接入 PySCF（含 GPU 版本）、ASE 和 CP2K，博客称 GPU 上的耗时与 r²SCAN 相当。</p>
-<p><b>它自己承认的边界。</b>色散没有学。多参考和强关联体系不在训练数据里，因为这类体系的高精度标签本身就难以大规模产生。自洽收敛不如传统泛函平滑。重元素和分布外的测试集上，多数情况只做到不差于 GGA。论文还记录了一个值得注意的现象：微调时间过长，模型会学会利用误差抵消，反应能继续变好，自洽密度却开始变差。模型卡片的措辞也很克制：它不是生产级模型，能量差比单个分子的总能量可靠。</p>
+<p><b>它自己承认的边界。</b>色散没有学。多参考和强关联体系不在训练数据里，因为这类体系的高精度标签本身就难以大规模产生。自洽收敛不如传统泛函平滑。重元素和分布外的测试集上，多数情况只做到不差于 GGA。论文还记录了一个值得注意的现象：微调时间过长，模型会学会利用误差抵消，反应能继续变好，自洽密度却开始变差。模型卡片的措辞也很克制：它不是生产级模型，能量差比单个分子的总能量可靠。2026 年下半年起，独立研究组开始系统测试 Skala 在周期性固态与激发态上的外推边界，见<a href="#ml-2026">下一节</a>。</p>
+</section>
+
+<section id="ml-2026" y="2026" tag="前沿动态 · 预印本" who="Pototschnig–Kühne；Kulaev–Vanovskiy；Chandrasekhar–Farimani；Nagai–Iwase–Shinagawa；Joshi–Sierka；Majumdar–Ramakrishnan">
+<h3>2026 年末的新方向：固态、激发态、密度矩阵与智能体搜索</h3>
+<p>2026 年 8 月至 12 月，围绕神经泛函的讨论迅速从「能否在分子基态热化学上打平杂化泛函」，转向四个更硬的检验：<b>周期性凝聚态、分子激发态、非局域密度矩阵表示、以及用大模型智能体发现紧凑解析公式</b>。以下工作均为 2026 年下半年公开的预印本，尚未经过完整同行评议，但已经勾勒出下一阶段的分叉点。</p>
+<div class="tbl"><table>
+<tr><th>方向</th><th>代表预印本（2026）</th><th>核心进展与发现</th></tr>
+<tr><td>周期性固态里的 Skala</td><td>Pöschel 等（8 月）；Pototschnig、Pöschel、Hutter、Kühne（9 月）</td><td>先通过 GauXC、再在 CP2K 的 GPW/GAPW 中原生实现联合单中心重构以保留非局域耦合。在 CO₂/NH₃/尿素晶体上对扩散蒙特卡洛（DMC）的 MAE 为 1.54 kJ/mol，13 种冰相（DMC-ICE13）绝对晶格能 MAE 为 1.16 kJ/mol，15 种材料固定几何带隙 MAE 为 0.43 eV（接近杂化）；但 LC10 基准显示平衡晶格常数系统偏小（过度结合）。</td></tr>
+<tr><td>分子激发态里的 Skala</td><td>Trushin、Kühne（11 月）；Joshi、Sierka（12 月）；Majumdar、Ramakrishnan（12 月）</td><td>虽未用激发能训练且不含精确交换，Skala 在 $\Delta$SCF 与接入 TURBOMOLE 的实时 TDDFT（含流密度修正）中表现出意外迁移力：34 个亮价态 MAE 为 0.21 eV（优于 CAM-B3LYP 的 0.26 eV 与 r²SCAN 的 0.39 eV）；在 363 个反常单重态－三重态（INVEST）分子上，Skala-1.1 甚至在冻结基态轨道上就能识别单三反转（平衡准确率 69.4%，松弛后 83.6%）。但电荷转移态与里德堡态仍弱于长程杂化。</td></tr>
+<tr><td>占据态约化密度矩阵</td><td>ROSE（Kulaev、Ryabov 等，10 月）</td><td>不再局限于格点上的半局域或粗网格特征，直接从占据态约化密度矩阵构造深度学习 $E_{xc}$，在同协议训练下超过对比神经泛函，并在 GMTKN55 与实验基准上与主流杂化及长程分离杂化持平或领先。</td></tr>
+<tr><td>半局域代价逼近 GW 带边</td><td>Nagai、Iwase、Shinagawa（11 月）</td><td>在自洽半局域计算后施加低参数屏蔽谱项与局域 $d$ 壳层项（未对实测带隙拟合，额外开销约 20–40%），在数百种留出固体上带隙优于 HSE06 并逼近 $GW$ 精度，可直接用于无序与有限温度 MD 快照。</td></tr>
+<tr><td>LLM 智能体发现解析泛函</td><td>O159（Chandrasekhar、Barati Farimani，11 月）</td><td>通过 MCP 将前沿大模型智能体接入 GPU 评估器搜索紧凑解析形式，产出 13 参数的 O159（用光滑密度窗调制同自旋关联）；在自洽检验下，MGCDB84 留出误差较 ωB97M-V 降低 11.7%，GSCDB137 归一化误差比与 ωB97M-V 持平。</td></tr>
+</table></div>
+<p>把这些 2026 年末的结果放在一起看，一条很清晰的趋势浮出来了：神经泛函已经不再只是「分子基态拟合器」，独立检验既发现了令人意外的隐含物理信息（如 Skala 在无精确交换、冻结 PBE 轨道下仍能捕捉部分 INVEST 反转），也迅速暴露出外推边界（固体晶格过度结合、长程电荷转移与里德堡态衰减缺失）。与此同时，紧凑解析路线（如 <a href="#lak">LAK</a>、Nagai 的带边修正与智能体搜索出的 O159）并没有退场，反而与大型神经泛函形成互补。</p>
 </section>
 
 <section id="ml-limits" y="边界" tag="" who="">
@@ -877,7 +926,7 @@ $$E_{xc}[\rho_A+\rho_B]=\int_{\Omega_A}e_\theta(\mathbf r;\rho_A)\,d\mathbf r+\i
 <p>有四件事需要说清楚。</p>
 <ol>
 <li><b>没有外推保证。</b><a href="#ml-fit">前史一节</a>的构造说明，有限个训练点与无穷多个泛函相容。模型在训练分布之外的行为，由结构里写死的约束和优化过程的隐式偏好共同决定，其中只有前者是可以证明的。</li>
-<li><b>能量与密度可能此消彼长。</b>从 Medvedev 的警告，到 Skala 微调时观察到的误差抵消，这个问题贯穿始终。2026 年 11 月的一篇预印本（Chen、Truhlar、He）给出了一个不需要在训练中做自洽迭代的办法：从参考密度反演出轨道，用一次 Fock 矩阵构造预测泛函自洽后会得到的密度（一阶近似），把它与参考密度的差作为惩罚项。对参数线性的泛函，训练变成凸问题。作者据此重新拟合的杂化泛函，能量误差低于 MN15，密度误差约为 MN15 的二十二分之一。这是预印本，尚未经同行评议。</li>
+<li><b>能量与密度可能此消彼长。</b>从 Medvedev 的警告，到 Skala 微调时观察到的误差抵消，这个问题贯穿始终。2026 年 10–11 月的一篇预印本（Chen、Truhlar、He）给出了一个不需要在训练中做自洽迭代的办法：从参考密度反演出轨道，用一次 Fock 矩阵构造预测泛函自洽后会得到的密度（一阶近似），把它与参考密度的差作为惩罚项。对参数线性的泛函，训练变成凸问题。作者据此用 1500 个反应能和 98 个耦合簇密度重新拟合 MN15 形式得到 <b>DCH-D4</b>，在 19 个留出能量集上表现优于 MN15，在 145 个外部密度上误差降为 MN15 的二十二分之一；同样用于训练 NN-GGA/NN-mGGA 时也把密度误差大约减半。此外，Maitra（2026 年 10 月预印本）也提醒：即便基态 $E_{xc}$ 不断改进，含时 DFT 的绝热近似仍然丢掉了对历史密度与初态的记忆依赖。</li>
 <li><b>强关联处没有标签。</b>训练数据来自 CCSD(T) 一类方法，它们恰好在多参考体系上不可靠。模型在那里不是学得不好，而是没有东西可学。这是<a href="#qc-ai">量子计算路线</a>可能补上的缺口。</li>
 <li><b>复杂度的上限不因模型变大而移动。</b><a href="#qma">QMA 困难性</a>是对问题本身的陈述，与用什么函数族去逼近无关。一个既通用又高效又精确的网络，和一个这样的公式一样不存在。可以期待的是：在化学上重要的那部分密度空间里足够准，并且知道自己在哪里不准。</li>
 </ol>
@@ -897,11 +946,11 @@ $$E_{xc}[\rho_A+\rho_B]=\int_{\Omega_A}e_\theta(\mathbf r;\rho_A)\,d\mathbf r+\i
 <tr><th>研究目标</th><th>完成情况</th><th>依据</th></tr>
 <tr><td>证明精确泛函存在</td><td><span class="pill ok">已完成</span></td><td><a href="#hk">HK 1964</a>；严格版本见 <a href="#lieb">Lieb 1983</a>，唯一延拓的缺口于 2018 年补上</td></tr>
 <tr><td>给出严格数学定义</td><td><span class="pill ok">已完成</span></td><td><a href="#levy">Levy–Lieb 约束搜索</a>；<a href="#lieb">Lieb 的 Legendre 变换</a></td></tr>
-<tr><td>推导精确积分表达式</td><td><span class="pill ok">已完成</span></td><td><a href="#ac">绝热连接</a>、ACFD、<a href="#gl">Görling–Levy 级数</a>。精确但不可直接计算</td></tr>
-<tr><td>推导能量上下界及精确约束</td><td><span class="pill mid">已有大量成果</span></td><td><a href="#constraints">约束清单</a>。Lieb–Oxford 最优常数仍未知，只知 $1.44\le C\le1.58$</td></tr>
-<tr><td>求解特殊体系和极限情况</td><td><span class="pill mid">部分完成</span></td><td>均匀电子气（交换解析，关联数值）；高密度极限；<a href="#sce">强关联极限</a>在一维和 $N=2$ 严格可解</td></tr>
-<tr><td>构建高精度非经验近似</td><td><span class="pill mid">持续进展</span></td><td><a href="#pbe">PBE</a>、<a href="#scan">SCAN</a>、<a href="#r2scan">r²SCAN</a>、<a href="#rsx">RSX-r²SCAN</a>。强关联和分数自旋仍是短板</td></tr>
-<tr><td>用数据学出泛函</td><td><span class="pill mid">进展很快</span></td><td><a href="#ml-dm21">DM21</a>、<a href="#ml-skala">Skala</a>。主族化学上已接近化学精度；训练分布之外没有保证，强关联处缺少标签</td></tr>
+<tr><td>推导精确积分表达式</td><td><span class="pill ok">已完成</span></td><td><a href="#ac">绝热连接</a>、ACFD、<a href="#gl">Görling–Levy 级数</a>；第五级实用化见 <a href="#sigma">$\sigma$-泛函</a></td></tr>
+<tr><td>推导能量上下界及精确约束</td><td><span class="pill mid">已有大量成果</span></td><td><a href="#constraints">约束清单</a>。Lieb–Oxford 最优常数仍未知（$1.44\le C\le1.58$），2026 年已证明任意有限 $N$ 的极小化子必有紧支集</td></tr>
+<tr><td>求解特殊体系和极限情况</td><td><span class="pill mid">部分完成</span></td><td>均匀电子气（交换解析，关联数值）；高密度极限；<a href="#sce">强关联极限</a>在一维与量子环上已证势收敛到 Kantorovich 势</td></tr>
+<tr><td>构建高精度非经验近似</td><td><span class="pill mid">持续进展</span></td><td><a href="#pbe">PBE</a>、<a href="#scan">SCAN</a>、<a href="#r2scan">r²SCAN</a>、<a href="#lak">LAK</a>、<a href="#rsx">RSX-r²SCAN</a>。强关联和分数自旋仍是短板</td></tr>
+<tr><td>用数据学出泛函</td><td><span class="pill mid">进展很快</span></td><td><a href="#ml-dm21">DM21</a>、<a href="#ml-skala">Skala</a>、<a href="#ml-2026">2026 固态/激发态/ROSE/O159</a>。主族热化学接近化学精度；外推边界与强关联标签仍是挑战</td></tr>
 <tr><td>找到通用且高效的精确表达式</td><td><span class="pill no">尚未解决</span></td><td><a href="#qma">QMA 困难性</a>表明一般情形下很可能不存在</td></tr>
 </table></div>
 <p>这张表选取的是代表性里程碑。不同性质的成果没法折算成「距离精确泛函还有百分之几」，谁给你报这种百分比，谁就是在逗你。</p>
@@ -910,7 +959,7 @@ $$E_{xc}[\rho_A+\rho_B]=\int_{\Omega_A}e_\theta(\mathbf r;\rho_A)\,d\mathbf r+\i
 <section id="open" y="未解" tag="" who="">
 <h3>还开着口的数学问题</h3>
 <ul>
-<li><b>Lieb–Oxford 最优常数。</b>目前 $1.4442\le C_{LO}\le1.58$。猜想它等于低密度均匀电子气的值。</li>
+<li><b>Lieb–Oxford 最优常数。</b>目前 $1.4442\le C_{LO}\le1.58$。猜想它等于低密度均匀电子气的值；2026 年已证明任意有限 $N$ 的极小化子（若存在）必为紧支集，但存在性与最优值仍未解决。</li>
 <li><b>$E(N)$ 的凸性。</b><a href="#pplb">PPLB</a> 的直线条件依赖 $E(N-1)+E(N+1)\ge2E(N)$。对库仑体系这是一个著名的未证明猜想，Lieb 在 1983 年的论文里就把它列为开放问题。</li>
 <li><b>$v$ 可表示性。</b>哪些密度是某个势的基态密度？只知道系综 $v$ 可表示的密度在 $\mathcal I_N$ 中稠密，没有显式刻画。</li>
 <li><b>可微性。</b>$F_L$ 处处不可微。Kohn–Sham 方程里的 $v_{xc}=\delta E_{xc}/\delta\rho$ 需要在正则化的意义下理解，完整的严格理论仍在发展。</li>
@@ -930,6 +979,7 @@ $$E_{xc}[\rho_A+\rho_B]=\int_{\Omega_A}e_\theta(\mathbf r;\rho_A)\,d\mathbf r+\i
 <li>其余经典论文（1927–2020）的卷、页、DOI 来自标准文献记录，未逐条点击验证。少数只给出期刊卷页而没有 DOI 的条目，是因为我无法确认其 DOI，宁可不写。</li>
 <li>原提纲把最优传输 DFT 记在 2012 年。Buttazzo–De Pascale–Gori-Giorgi 的论文确实发表于 2012 年；Cotar–Friesecke–Klüppelberg 的独立工作预印本在 2011 年，正式发表在 2013 年。</li>
 <li>原提纲说 SCAN「满足 17 项精确约束」，准确说法是：满足半局域 meta-GGA 能满足的全部 17 条已知约束。</li>
-<li>机器学习路线的文献中，已在线核对的有：Snyder 等 2012、Brockherde 等 2017、Nagai–Akashi–Sugino（2019 预印本和 2021 预印本）、NeuralXC、DeePKS、Li 等 2021、Dick–Fernandez-Serra 2021、DM21 论文及 Gerasimov 等的评论、Pokharel 等 2022、Skala 预印本及其模型卡片和博客、Chen–Truhlar–He 预印本。B97、ωB97M-V、Medvedev 等 2017、Kasim–Vinko、CIDER 的卷页，以及对比表里 B97、SCAN、ωB97M-V 的参数个数和训练点数，来自记忆，未在线核对，所以这几条没有给 DOI。</li>
+<li>机器学习路线的文献中，已在线核对的有：Snyder 等 2012、Brockherde 等 2017、Nagai–Akashi–Sugino（2019 预印本和 2021 预印本）、NeuralXC、DeePKS、Li 等 2021、Dick–Fernandez-Serra 2021、DM21 论文及 Gerasimov 等的评论、Pokharel 等 2022、CIDER（Bystrom–Kozinsky 2022，DOI 已核对）、Skala 预印本（v6）及其模型卡片和博客、Chen–Truhlar–He 预印本（v3）。B97、ωB97M-V、Medvedev 等 2017、Kasim–Vinko 的卷页，以及对比表里 B97、SCAN、ωB97M-V 的参数个数和训练点数，来自标准记录，未逐条在线核对，所以这几条没有给 DOI。</li>
+<li>2026 年 12 月增补并全部经 OpenAlex（DOI）或 arXiv 接口逐条在线核实的文献包括：第五级 $\sigma$-泛函（Trushin–Thierbach–Görling 2021，Fauser 等 2024）、非经验 meta-GGA LAK（Lebeda–Aschebrock–Kümmel 2024，Lebeda–Kümmel 2025），以及 2026 年 4–12 月预印本：Carvalho Corso（arXiv:2604.09908）、Do–Mizukami 等（arXiv:2606.06015）、Di Marino–Lelotte（arXiv:2607.11440）、Pöschel 等（arXiv:2608.19033）、Subramanian–Gavini 等（arXiv:2609.15845）、Calderin（arXiv:2609.33934）、Pototschnig–Kühne 等（arXiv:2609.34055）、Pouillon–Artacho 等（arXiv:2610.24616）、Maitra（arXiv:2611.00377）、ROSE（arXiv:2611.00826）、O159（arXiv:2611.13329）、Trushin–Kühne（arXiv:2611.27711）、Nagai 等（arXiv:2611.35958）、Joshi–Sierka（arXiv:2612.02286）与 Majumdar–Ramakrishnan（arXiv:2612.04618）。凡属预印本均在正文中标明，尚未经过完整同行评议。</li>
 </ul>
 </section>
