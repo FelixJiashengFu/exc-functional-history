@@ -1,159 +1,122 @@
 <div align="center">
+<h1>E<sub>xc</sub> Atlas</h1>
+<p><strong>交换－相关泛函的数学研究史</strong><br>
+从 Thomas–Fermi 到机器学习泛函，1927–2026</p>
 
-<h1>交换－相关泛函 E<sub>xc</sub>[ρ] 的数学研究史</h1>
+<p><a href="https://felixjiashengfu.github.io/exc-functional-history/?lang=zh"><strong>打开中文版 ↗</strong></a> &nbsp; · &nbsp; <a href="README.md">English</a> &nbsp; · &nbsp; <a href="https://github.com/FelixJiashengFu/exc-functional-history/archive/refs/heads/main.zip">下载离线版</a></p>
 
-<p><b>1927 – 2026 · 密度泛函理论里缺的那块拼图</b><br>
-七条路线，七段时间轴，装在同一只转盘上。每个精确结果都把推导一步步写出来。</p>
+<a href="https://github.com/FelixJiashengFu/exc-functional-history/actions/workflows/check.yml"><img alt="构建与浏览器测试" src="https://github.com/FelixJiashengFu/exc-functional-history/actions/workflows/check.yml/badge.svg?branch=main"></a>
+<img alt="六种语言" src="https://img.shields.io/badge/语言-6-066b67?style=flat-square">
+<img alt="56 个节点" src="https://img.shields.io/badge/节点-56-35569d?style=flat-square">
+<img alt="42 段推导" src="https://img.shields.io/badge/推导-42-905517?style=flat-square">
+<img alt="八个交互实验" src="https://img.shields.io/badge/交互实验-8-5e4a94?style=flat-square">
 
-<p>
-  <a href="https://felixjiashengfu.github.io/exc-functional-history/"><img alt="在线访问" src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E8%AE%BF%E9%97%AE-%E6%89%93%E5%BC%80-2a47a8?style=flat-square"></a>
-  <img alt="语言" src="https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-6-6d3aa0?style=flat-square">
-  <img alt="路线" src="https://img.shields.io/badge/%E8%B7%AF%E7%BA%BF-7-a3264c?style=flat-square">
-  <img alt="节点" src="https://img.shields.io/badge/%E8%8A%82%E7%82%B9-49-95580a?style=flat-square">
-  <img alt="公式" src="https://img.shields.io/badge/%E5%85%AC%E5%BC%8F-6586%20%E6%9D%A1%E7%BB%8F%20KaTeX%20%E6%A0%A1%E9%AA%8C-0f7466?style=flat-square">
-  <img alt="运行依赖" src="https://img.shields.io/badge/%E8%BF%90%E8%A1%8C%E4%BE%9D%E8%B5%96-%E6%97%A0-3c7a1e?style=flat-square">
-</p>
+<a href="https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#pbe"><img src="docs/hero.zh.png" alt="转盘停在 1996 年的 PBE 节点，正文讲解如何用精确约束确定参数" width="100%"></a>
 
-<p><a href="README.md">English</a> · <b>简体中文</b></p>
-
-<a href="https://felixjiashengfu.github.io/exc-functional-history/?lang=zh"><img src="docs/hero.zh.png" alt="网站停在路线 IV 的 PBE 节点" width="880"></a>
-
-<p><a href="https://felixjiashengfu.github.io/exc-functional-history/?lang=zh"><b>打开在线网站 →</b></a></p>
-
+[阅读](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#setup) · [全文索引](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh&view=index) · [交互实验](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh&view=lab) · [泛函对照](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh&view=compare) · [文献库](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh&view=library)
 </div>
 
-## 这是什么
+## 从一个电子开始
 
-密度泛函理论在原则上是精确的。它在实际计算中的全部近似都压在一项上，也就是交换－相关泛函 $E_{xc}[\rho]$：1964 年就证明了它存在，可是至今没人写得出它的显式表达式。这个网站讲的是近一百年里围绕这一个对象的数学：它到底是什么数学对象，有哪些精确公式能表示它，它必须满足哪些不等式和极限，人们怎样从这些约束出发构造近似，以及量子计算和机器学习带来了什么。
+氢原子只有一个电子，为什么还能算出正的 Hartree 能？先[手算一次积分](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#hydrogen)，再[把核电荷从 1 调到 2](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh&view=lab&lab=atom&p=1#hydrogen)。精确交换恰好抵消整个 Hartree 能。把同一份密度代入局域自旋密度近似的交换项，还会剩下一小段能量。
 
-整个网站只有一个页面，不依赖任何前端框架，也不用安装什么，打开就能看。正文有中文、英语、德语、日语、俄语、法语六种语言，六种语言显示的数学公式完全相同。
+这个例子引出全站的主线。在 Kohn–Sham 密度泛函理论里，把无相互作用动能和经典静电能从普适泛函里扣掉，剩下的部分有哪些已知的数学性质？
 
-## 转盘
+$$E_{xc}[\rho] = F[\rho] - T_s[\rho] - E_H[\rho]$$
 
-<div align="center">
-<img src="docs/dial.zh.gif" alt="转盘从路线 I 转到路线 IV，再转到路线 VI，然后转回来" width="820">
-</div>
+| 想弄清的问题 | 推荐阅读顺序 | 动手验证 |
+|---|---|---|
+| 为什么知道密度就够了？ | [Hohenberg–Kohn](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#hk) → [Levy 约束搜索](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#levy) → [Lieb 泛函](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#lieb) | [看怎样从密度反演出势](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#ksinv) |
+| 两种泛函里的 25% 含义相同吗？ | [绝热连接](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#ac) → [PBE0](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#pbe0) | [并排看 PBE0 和 HSE06](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh&view=compare&pair=pbe0,hse#hse) |
+| 分数电子数一定连接相邻整数点吗？ | [PPLB](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#pplb) → [2024 年库仑体系反例](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#convexity) | [把整数点移到下凸包上方](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh&view=lab&lab=charge#convexity) |
+| 机器学习改变了什么？ | [核岭回归](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#ml-krr) → [DM21](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#ml-dm21) → [Skala](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#ml-skala) | [改变高斯核宽度](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh&view=lab&lab=krr#ml-krr) |
 
-整个页面是一只转盘。七条路线是转盘上的七个扇区，各有自己的时间轴。选一条路线，转盘就转到那个扇区。点一个节点，内容就地显示，页面不会滚走。转盘也可以用鼠标拖，或者用 <kbd>←</kbd> <kbd>→</kbd> 键一格一格走。
+## 让公式动起来
 
-## 七条路线，49 个节点
+打开[交换增强因子实验](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh&view=lab&lab=enhance&p=1.5#pbe)，先把标记拖到零，看 PBE 和 PBEsol 回到同一个均匀极限。再逐渐增大约化梯度，观察两种二阶系数怎样改变曲率。每个实验都有自测题、解答、推导入口和 CSV 数据导出。
 
-| | 路线 | 它问的问题 | 节点 |
-|:-:|---|---|---|
-| **I** | 存在性与严格定义 | $F[\rho]$ 到底是什么数学对象，定义在哪，有什么正则性？ | 记号与定义 · Hohenberg–Kohn 定理 · Kohn–Sham 方程 · Levy 约束搜索 · Lieb 泛函 |
-| **II** | 精确表示 | 能否把 $E_{xc}$ 写成某个可以逐步逼近的精确公式？ | 绝热连接 · Görling–Levy 微扰论 · 杂化泛函的 1/4 · 第五级与 σ-泛函 |
-| **III** | 不等式、标度与极限 | 不知道泛函本身，能否知道它必须满足什么，以及它在极端情形下等于什么？ | Lieb–Oxford 界 · 导数不连续性 · 坐标标度 · 约束清单 · 严格关联电子 · 分数电荷与自旋 · 最优传输 |
-| **IV** | 约束满足的构造 | 把前三条路线的结论当作设计规范，能造出多好的近似？ | Thomas–Fermi · Dirac 交换 · LDA 关联能 · 自相互作用修正 · PBE · Jacob 天梯 · SCAN · r²SCAN · LAK · RSX-r²SCAN |
-| **V** | 量子计算 | 不写公式，直接把 $E_{xc}$ 算出来行不行？ | 两个目标 · Jordan–Wigner 与 Bravyi–Kitaev 映射 · VQE · 相位估计 · Kohn–Sham 反演 · QMA 困难性 · 近期代表论文 · 三方分工 |
-| **VI** | 机器学习泛函 | 写不出公式，能不能让数据在约束划定的范围内把它挑出来？ | 回归问题 · 拟合前史 · 核岭回归 · 学 HK 映射 · 神经网络泛函 · 可微 Kohn–Sham · DM21 · 约束写进网络 · Skala · 2026 年末前沿 · 保证不了什么 |
-| **VII** | 全景与未解问题 | 每条路线走到了哪一步，还剩什么没解决？ | 四条路线 · 进度表 · 未解问题 · 引用核对 |
+<a href="https://felixjiashengfu.github.io/exc-functional-history/?lang=zh&view=lab&lab=enhance#pbe"><img src="docs/lab.zh.png" width="100%" alt="交换增强因子的三条曲线、实时读数和自测题反馈"></a>
 
-<br>
-
-<div align="center">
-<img src="docs/routes.zh.png" alt="总览节点，每条路线一张卡片" width="720">
-</div>
-
-## 每个节点里有什么
-
-### 完整写出的推导
-
-每个精确结果都带一段可以折叠的推导，从起点的定义一步一步编号写到最后的公式，不留“读者自证”。这样的推导一共 35 段。下图是从 Hartree–Fock 交换积分推到 Dirac 的 $\rho^{4/3}$ 那五步里的前三步。
-
-<div align="center">
-<img src="docs/derivation.zh.png" alt="Dirac 交换能的逐步推导" width="760">
-</div>
-
-### 六种语言，同一套公式
-
-中文是基准文本。译文从不重抄行间公式，只写“本节第 n 个行间公式”，所以六种语言的数学内容不可能各改各的。页面默认跟随浏览器语言，右上角可以随时切换，切换后仍停在当前节点。
-
-<div align="center">
-<img src="docs/languages.png" alt="同一个网站的中文、英语、德语、日语、俄语、法语界面" width="100%">
-</div>
-
-### 深色模式与手机
-
-页面跟随系统的深浅色设置，在手机上会重新排版。
-
-<table>
-<tr>
-<td width="62%"><img src="docs/dark.png" alt="深色模式下机器学习路线的 DM21 节点"></td>
-<td width="38%"><img src="docs/mobile.png" alt="手机上的浅色和深色界面"></td>
-</tr>
-</table>
-
-### 直达链接
-
-| 链接 | 作用 |
+| 交互实验 | 可以观察什么 |
 |---|---|
-| [`…/#pbe`](https://felixjiashengfu.github.io/exc-functional-history/#pbe) | 直接打开某个节点 |
-| [`…/?lang=zh`](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh) | 指定语言：`zh`、`en`、`de`、`ja`、`ru`、`fr` |
-| [`…/?lang=zh#ml-skala`](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#ml-skala) | 两者一起用 |
-| [`…/?theme=dark&embed=1#ml-2026`](https://felixjiashengfu.github.io/exc-functional-history/?theme=dark&embed=1#ml-2026) | 指定深浅色与紧凑嵌入模式 |
+| [交换增强因子](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh&view=lab&lab=enhance#pbe) | 约化梯度相同，LDA、PBE 和 PBEsol 的增强因子相差多少？ |
+| [类氢离子 1s](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh&view=lab&lab=atom#hydrogen) | 核电荷增大时，径向概率峰和 LSDA 交换残差怎样变化？ |
+| [自旋标度](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh&view=lab&lab=spin#scaling) | 总密度固定时，改变两种自旋的比例会怎样？ |
+| [杂化比例](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh&view=lab&lab=mixing#pbe0) | 绝热连接上的一块面积为什么给出 1/4？ |
+| [短程与长程](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh&view=lab&lab=range#hse) | 屏蔽参数如何把库仑核分成两项？ |
+| [能量下凸包](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh&view=lab&lab=charge#convexity) | 什么时候系综会跳过一个整数电子数？ |
+| [单比特 VQE](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh&view=lab&lab=vqe#vqe) | 改变旋转角，能否逼近二能级哈密顿量的最低本征值？ |
+| [核岭回归](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh&view=lab&lab=krr#ml-krr) | 五个合成样本拟合得很准，点与点之间的预测就可信吗？ |
 
-## 在本地打开
+最后三项采用教学模型。网站不执行真实分子计算。页首展示氢原子轨道的密度截面，各图单独缩放，便于比较形状。
+
+## 一只转盘，七条路线
+
+横向拖动转盘，或用 <kbd>←</kbd> <kbd>→</kbd> 逐节阅读。点路线标题打开本路线目录。按 <kbd>/</kbd> 或 <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> 搜索正文、作者、公式和文献。索引可以识别 `r²SCAN` 和 `r2scan` 等不同写法。浏览器返回键可以回到之前的节点或筛选结果。
+
+<img src="docs/dial.zh.gif" alt="转盘从存在与定义转到泛函构造、机器学习，再回到第一条路线" width="100%">
+
+| 路线 | 节点 | 代表内容 |
+|---|---:|---|
+| [I · 存在与定义](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#setup) | 6 | HK 定理、Kohn–Sham、类氢离子、约束搜索、凸对偶 |
+| [II · 精确表示](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#ac) | 4 | 绝热连接、Görling–Levy 微扰论、PBE0、σ-泛函 |
+| [III · 约束与极限](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#lo) | 8 | Lieb–Oxford、导数不连续性、标度、严格关联电子、最优传输、能量凸性 |
+| [IV · 泛函构造](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#tf) | 15 | Thomas–Fermi、B3LYP、PBE、HSE06、vdW-DF 与 D3、B2PLYP、PBEsol、SCAN、r²SCAN、LAK、RSX |
+| [V · 量子计算](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#qc-why) | 8 | 费米子映射、VQE、QPE、KS 反演、QMA 困难性、量子嵌入 |
+| [VI · 机器学习](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#ml-why) | 11 | 回归、可微 KS、DM21、Skala、近期预印本和适用边界 |
+| [VII · 全景与未解](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#routes) | 4 | 路线总览、研究进度、开放问题、引用核对 |
+
+<details>
+<summary><b>查看路线总览和一段完整推导</b></summary>
+<p>展开推导可逐步检查计算。点行间公式右侧的放大按钮，可以缩放公式、检查源码和复制 LaTeX。</p>
+<img src="docs/routes.zh.png" alt="六条研究路线各自的问题和工具" width="100%">
+<img src="docs/derivation.zh.png" alt="类氢离子的 Hartree 能及 LSDA 交换残差推导" width="100%">
+</details>
+
+## 对照泛函，追溯论文
+
+从 **11 种泛函形式**中任选两种，[对照](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh&view=compare&pair=pbe0,hse#hse)输入量、不同距离上的 Fock 交换比例和二阶微扰关联。每列都能跳转到推导和原始论文。仅凭这些输入无法判断哪种泛函在特定体系上更准确。
+
+<img src="docs/compare.zh.png" alt="PBE0 与 HSE06 的作用距离、输入量和原始论文" width="100%">
+
+[文献库](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh&view=library)收录 **90 条 DOI 记录和 33 条 arXiv 记录**。可以按论文名、作者、年份和编号查找，复制单条 BibTeX 或导出全部筛选结果。预印本与期刊版可能对应同一项研究。未列出这两类编号的资料仍保留在相应正文里。
+
+## 六种语言与离线阅读
+
+网站默认跟随浏览器语言。在中文、英语、德语、日语、俄语、法语之间切换会保留当前节点。收藏、已读标记和偏好保存在本机浏览器里。分享链接可还原节点、筛选、泛函组合或实验参数，个人收藏和已读记录不会随链接传出。
+
+<img src="docs/languages.png" alt="六种语言的网页实机截图" width="100%">
+
+<details>
+<summary><b>深色模式和手机界面</b></summary>
+<table><tr>
+<td width="60%"><img src="docs/dark.zh.png" alt="深色模式下的 DM21 讲解"></td>
+<td><img src="docs/mobile.png" alt="手机上的阅读与实验页面"></td>
+</tr></table>
+</details>
+
+[下载并解压 ZIP](https://github.com/FelixJiashengFu/exc-functional-history/archive/refs/heads/main.zip)，双击 `index.html` 即可。保留同级的 `assets/` 和 `content/` 文件夹。KaTeX 和网页字体随站点提供，首次打开也能离线排版。访问外部论文仍需联网。从本地页面复制的分享链接指向公开站点。
+
+## 编辑和验证
 
 ```bash
 git clone https://github.com/FelixJiashengFu/exc-functional-history.git
 cd exc-functional-history
-open index.html        # 或者直接双击；Linux 上用 xdg-open index.html
+python3 build.py --strict
+npm ci --ignore-scripts
+npx playwright install chromium
+npm test
 ```
 
-不用安装任何东西，也不用起服务器。内容用普通的 `<script>` 标签加载，所以从 `file://` 打开也能用。KaTeX 和字体来自公共 CDN，第一次打开需要联网。
+- `src/zh.html` 存放基准正文和全部行间公式。译文用 `[[1]]`、`[[2]]` 等标记引用本节行间公式。行内数学由各语言分别编写。界面和自测文字位于 `src/ui.*.json`。
+- `src/refs.json` 存放文末参考文献，`src/bibliography.json` 保存 DOI 与 arXiv 元数据。每条书目都应能回到正文。
+- 页面模板和交互代码位于 `src/index.html` 与 `assets/`。`build.py` 仅用 Python 标准库，生成带内容版本号的 `index.html` 和 `content/*.js`。这些产物需要一并提交。默认构建可在缺译时提示并回退中文，严格模式要求六语完整。
+- `npm run check` 校验结构、链接、六语正文和界面中共 6,875 处公式、八个实验的公式及数值模型。`npm test` 还会在浏览器中验证交互，并以两种宽度遍历六种语言的 56 个节点。
+- `npm run vendor` 更新本地 KaTeX、Source Serif 4、IBM Plex Sans 及其许可文件，之后需重新构建。`npm run screenshots` 生成界面截图。把 `FFMPEG` 指向 FFmpeg 可执行文件即可同时录制转盘动图。
+- GitHub Pages 从 `main` 根目录发布。[检查工作流](.github/workflows/check.yml)验证构建产物和浏览器行为，仓库权限为只读。
 
-## 构建方式
+原有的 [`?lang=zh#ml-skala`](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#ml-skala) 和 [`?theme=dark&embed=1#ml-2026`](https://felixjiashengfu.github.io/exc-functional-history/?theme=dark&embed=1#ml-2026) 链接继续可用。同源父页面可以发送 `{type:"exc-host", node:"pbe", lang:"zh", theme:"dark"}`，从 `exc-state` 收到当前节点、从零开始的路线编号和语言。
 
-```mermaid
-flowchart LR
-  zh["src/zh.html<br/>基准文本，全部行间公式"] --> build
-  tr["src/&lt;lang&gt;.html<br/>译文，公式写作 [[n]]"] --> build
-  ui["src/ui.&lt;lang&gt;.json<br/>src/refs.json"] --> build
-  shell["src/index.html<br/>样式与转盘"] --> build
-  build(["python3 build.py"]) --> out["index.html<br/>content/shared.js<br/>content/&lt;lang&gt;.js"]
-  build --> maths[".build/maths.json"]
-  maths --> check(["node check.js<br/>KaTeX 逐条解析公式"])
-```
+### 准确性和勘误
 
-```
-index.html            构建产物（由 src/index.html 复制而来）
-content/shared.js     路线布局和参考文献（与语言无关）
-content/<lang>.js     49 节正文和界面文字，构建产物
-src/zh.html           基准源文件，包含全部行间公式
-src/<lang>.html       各语言译文
-src/ui.<lang>.json    界面文字和节点短标签
-src/refs.json         每节的参考文献
-src/index.html        页面外壳：样式和转盘
-build.py, check.js    构建脚本和公式校验
-docs/                 本说明用到的截图
-```
-
-### 修改与重新构建
-
-```bash
-python3 build.py                       # src/ -> index.html + content/（只用标准库）
-npm install katex && node check.js     # 所有公式都必须能解析
-```
-
-`build.py` 会检查每种译文的公式标记、列表项、表格行和内部链接是否与中文源文件一一对应，还会检查英、德、俄、法四种译文里有没有漏掉没翻的中文。有任何一处对不上，它就以非零退出码停下。某种语言缺某一节时，会先用中文原文顶上并打印提示，所以新内容可以先上中文、再补译文。
-
-### 新增一种语言
-
-1. 仿照现有的一对文件，添加 `src/<lang>.html` 和 `src/ui.<lang>.json`。
-2. 在 `build.py` 的语言列表里加上语言代码，并给 `FT`（公式内部出现的文字）的每一条补上译文。
-3. 在 `src/index.html` 的语言栏里加一个按钮，并把语言代码加进 `LANGS` 正则。
-4. 重新构建并运行校验。
-
-### 部署
-
-GitHub Pages 发布的是 `gh-pages` 分支，它始终与 `main` 保持一致：
-
-```bash
-git push origin main main:gh-pages
-```
-
-## 准确性
-
-全文使用原子单位。标明「骨架」或「论证」的段落不是完整证明，完整证明请读原始论文，相关节点都列出了文献。路线 VII 的最后一个节点[“引用核对”](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#audit)写明了哪些文献在线核实过，哪些取自常见书目记录而没有逐条核对。各语言译文没有经过母语者审校。
-
-欢迎纠错，请[提交 issue](https://github.com/FelixJiashengFu/exc-functional-history/issues)。
+除特别说明外均采用原子单位。部分论证只给出证明思路。[引用核对说明](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#audit)列出核对范围。书目元数据核对无法替代对论文结论的复核。各语言译文尚未经过独立母语审校。如有勘误，请在 [Issue](https://github.com/FelixJiashengFu/exc-functional-history/issues) 中注明节点、语言和依据。
