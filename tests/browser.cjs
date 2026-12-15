@@ -206,7 +206,19 @@ async function run() {
     }
     await page.goto(url + '?lang=de&theme=dark#ml-dm21');
     await page.waitForSelector('html[lang=de][data-theme=dark] #card[data-id=ml-dm21]');
+    await page.evaluate(() => document.fonts.ready);
+    const focusable = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('#card .katex-display')].every(
+          (el) => !el.clientWidth || el.scrollWidth <= el.clientWidth || el.tabIndex === 0
+        )
+      );
+    assert.ok(await focusable(), 'Every scrollable equation is in the keyboard sequence');
     await audit(page, 'German dark reader');
+    await page.setViewportSize({ width: 375, height: 780 });
+    await page.locator('#card .katex-display[tabindex="0"]').first().waitFor();
+    assert.ok(await focusable(), 'Keyboard access is preserved on resize');
+    await page.setViewportSize({ width: 1440, height: 860 });
     await page.click('#theme');
     assert.equal(await page.getAttribute('html', 'data-theme'), null);
     console.log('6 languages × 5 viewport widths × 5 views, sampled axe audits and theme OK');

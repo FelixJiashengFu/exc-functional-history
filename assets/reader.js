@@ -197,20 +197,25 @@
       '</div>'
     );
   }
-  let overflowFrame;
+  // Webfont substitution can change a formula's intrinsic width without
+  // resizing the article. Observe the rendered expression as well as the card.
   function updateOverflow() {
-    cancelAnimationFrame(overflowFrame);
-    overflowFrame = requestAnimationFrame(() => {
-      card.querySelectorAll('.katex-display,.katex').forEach((el) => {
-        if (el.classList.contains('katex') && el.closest('.katex-display')) return;
-        if (el.clientWidth && el.scrollWidth > el.clientWidth + 1) el.tabIndex = 0;
-        else el.removeAttribute('tabindex');
-      });
+    const expressions = [...card.querySelectorAll('.katex-display,.katex')].filter(
+      (el) => !el.classList.contains('katex') || !el.closest('.katex-display')
+    );
+    const scrollable = expressions.map((el) => el.clientWidth && el.scrollWidth > el.clientWidth);
+    expressions.forEach((el, i) => {
+      if (scrollable[i]) el.tabIndex = 0;
+      else el.removeAttribute('tabindex');
     });
   }
-  if (window.ResizeObserver) new ResizeObserver(updateOverflow).observe(card);
-  else window.addEventListener('resize', updateOverflow);
+  const sizing = window.ResizeObserver && new ResizeObserver(updateOverflow);
+  if (!sizing) window.addEventListener('resize', updateOverflow);
+  if (document.fonts) document.fonts.addEventListener('loadingdone', updateOverflow);
+  card.addEventListener('toggle', updateOverflow, true);
   function decorateEquations() {
+    sizing?.disconnect();
+    sizing?.observe(card);
     card.querySelectorAll('.katex-display').forEach((formula, i) => {
       const wrap = document.createElement('div');
       wrap.className = 'equation';
@@ -221,6 +226,7 @@
       A.label(button, t('formula') + ' ' + (i + 1));
       formula.before(wrap);
       wrap.append(formula, button);
+      if (formula.firstElementChild) sizing?.observe(formula.firstElementChild);
     });
     card.querySelectorAll('.tbl').forEach((el) => (el.tabIndex = 0));
     updateOverflow();
