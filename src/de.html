@@ -1,13 +1,14 @@
 <section id="setup" y="Notation" tag="" who="">
 <h3>Hamiltonoperator, Dichte und die Definition von $E_{xc}$</h3>
+<p>Lässt sich aus der Elektronenverteilung die Grundzustandsenergie bestimmen? Zerlegen wir die Energie, um den Beitrag von $E_{xc}$ zu erkennen. Das lässt sich an <a href="#hydrogen">einem Elektron</a> nachrechnen.</p>
 <p>Der Hamiltonoperator von $N$ Elektronen im äußeren Potential $v(\mathbf r)$ lautet</p>
 [[1]]
-<p>Die Elektronendichte entsteht aus der Wellenfunktion, indem man über alle übrigen Koordinaten integriert:</p>
+<p>Für die Elektronendichte integriert man das Betragsquadrat der normierten Wellenfunktion über die übrigen Ortskoordinaten und summiert über alle Spins.</p>
 [[2]]
 <p>Weiter unten wird bewiesen, dass es ein vom äußeren Potential unabhängiges <b>universelles Funktional</b> $F[\rho]$ gibt, sodass die Grundzustandsenergie $E_0=\min_\rho\{F[\rho]+\int v\rho\}$ ist. Zieht man von $F$ ab, was sich berechnen lässt, bleibt</p>
 [[3]]
-<p>Dabei ist $T_s[\rho]$ die kinetische Energie eines wechselwirkungsfreien Systems gleicher Dichte. $E_{xc}$ ist also ein Restposten. Er enthält den Austausch (Pauli-Prinzip), die Korrelation (Elektronen weichen einander aus) und die Differenz zwischen wahrer kinetischer Energie und $T_s$. Meist macht er nur wenige Prozent der Gesamtenergie aus, bestimmt aber den größten Teil der Genauigkeit chemischer Bindungsenergien. Die Physik hat alles, was sie nicht berechnen konnte, in ein einziges Symbol gekehrt und dieses Symbol dann hundert Jahre lang untersucht.</p>
-<p>Häufig benutzte abgeleitete Größen: Dichteparameter $r_s=(3/4\pi\rho)^{1/3}$, Fermi-Wellenzahl $k_F=(3\pi^2\rho)^{1/3}$, reduzierter Gradient $s=|\nabla\rho|/(2k_F\rho)$, Spinpolarisation $\zeta=(\rho_\uparrow-\rho_\downarrow)/\rho$. Überall gelten atomare Einheiten: $\hbar=m_e=e=4\pi\varepsilon_0=1$, Energien in Hartree.</p>
+<p>Dabei ist $T_s[\rho]$ die kinetische Energie eines wechselwirkungsfreien Systems gleicher Dichte. $E_{xc}$ ist also ein Restposten. Er enthält den Austausch (Pauli-Prinzip), die Korrelation (Elektronen weichen einander aus) und die Differenz zwischen wahrer kinetischer Energie und $T_s$. Schon ein kleiner Fehler in diesem Term kann die Energiedifferenz zwischen einem Molekül und seinen getrennten Atomen spürbar ändern.</p>
+<p>Häufig benutzte abgeleitete Größen: Dichteparameter $r_s=[3/(4\pi\rho)]^{1/3}$, Fermi-Wellenzahl $k_F=(3\pi^2\rho)^{1/3}$, reduzierter Gradient $s=|\nabla\rho|/(2k_F\rho)$, Spinpolarisation $\zeta=(\rho_\uparrow-\rho_\downarrow)/\rho$. Überall gelten atomare Einheiten: $\hbar=m_e=e=4\pi\varepsilon_0=1$, Energien in Hartree.</p>
 </section>
 
 <section id="tf" y="1927" tag="Homogenes Elektronengas · kinetische Energie" who="L. H. Thomas; E. Fermi (unabhängig voneinander)">
@@ -43,16 +44,16 @@ Minimierung unter der Nebenbedingung $\int\rho=N$ (Lagrange-Multiplikator $\mu$)
 wobei $\gamma_\uparrow=\gamma_\downarrow=\gamma/2$ benutzt wurde.</li>
 <li><b>Dichtematrix ebener Wellen.</b>Die Orbitale des homogenen Gases sind ebene Wellen $e^{i\mathbf k\cdot\mathbf r}/\sqrt{V}$, besetzt bis $k_F$. Mit $\mathbf s=\mathbf r-\mathbf r'$:
 [[3]]</li>
-<li><b>Durch die Dichte ausdrücken.</b>Mit $x=k_Fs$ und $\rho=k_F^3/3\pi^2$:
+<li><b>Durch die Dichte ausdrücken.</b>Mit $x=k_Fs$ und $\rho=k_F^3/(3\pi^2)$:
 [[4]]
 Für $s\to0$ strebt der Bruch gegen $1/3$, also $\gamma(0)=\rho$, wie es sein muss.</li>
 <li><b>Austauschenergie pro Volumen.</b>
 [[5]]
 Das Integral hat den Wert $\tfrac14$. Beweis: Mit $u=\sin x-x\cos x$ gilt $u'=x\sin x$. Zweimalige partielle Integration (alle Randterme verschwinden) ergibt
 [[6]]</li>
-<li><b>Abschluss.</b>Somit $e_x=-\dfrac{9\pi\rho^2}{4k_F^2}$. Nochmals $\rho=k_F^3/3\pi^2$ einsetzen:
+<li><b>Abschluss.</b>Somit $e_x=-\dfrac{9\pi\rho^2}{4k_F^2}$. Nochmals $\rho=k_F^3/(3\pi^2)$ einsetzen:
 [[7]]
-Die Austauschenergie pro Elektron ist $\varepsilon_x=-3k_F/4\pi=-0.4582/r_s$.</li>
+Die Austauschenergie pro Elektron ist $\varepsilon_x=-3k_F/(4\pi)=-0.4582/r_s$.</li>
 </ol></details>
 <p class="aside">1951 ersetzte Slater zur Vereinfachung von Hartree–Fock das Austauschpotential durch ein lokales Potential proportional zu $\rho^{1/3}$. Mit einem einstellbaren Koeffizienten $\alpha$ wurde daraus die X$\alpha$-Methode. Dieser Koeffizient ist ein empirischer Parameter, die Methode gehört deshalb zu einer anderen Route. Der Exponent in $\rho^{4/3}$ ist dagegen nicht empirisch: Er folgt zwingend aus dem Verhalten der Coulomb-Wechselwirkung unter Längenskalierung, wie die <a href="#scaling">Skalierungsrelationen von 1985</a> streng beweisen.</p>
 </section>
@@ -117,6 +118,23 @@ wählt.</li>
 Die Summe der Orbitalenergien ist nicht die Gesamtenergie. Die doppelt gezählten Anteile müssen abgezogen werden.</li>
 </ol></details>
 <p>Schon in derselben Arbeit schlugen Kohn und Sham vor, $E_{xc}$ punktweise durch das $\varepsilon_{xc}$ des homogenen Elektronengases zu nähern, also die LDA. Sie selbst sagten voraus, dass das für chemische Bindungen nicht besonders gut funktionieren werde. Es funktionierte weit besser, als irgendjemand erwartet hatte. Den Grund lieferte erst ein Jahrzehnt später die <a href="#ac">adiabatische Verbindung</a>.</p>
+</section>
+
+<section id="hydrogen" y="1s" tag="Einelektronenbeispiel" who="">
+<h3>Warum hat ein einzelnes Elektron eine Hartree-Energie?</h3>
+<p>Ein Elektron mit Spin nach oben ist an eine feste Punktladung $+Z$ gebunden. Es gibt kein Elektronenpaar, doch das klassische Coulomb-Integral der Dichte mit sich selbst ist positiv. Mit der exakten Grundzustandsdichte lässt sich der Betrag ausrechnen.</p>
+<details class="deriv" open><summary>Schritt für Schritt<span>Wasserstoffartiges Ion</span></summary>
+<ol class="steps">
+<li><b>Normierung</b>Das Kugelschalenvolumen geht in die radiale Wahrscheinlichkeitsdichte $P_Z$ ein.
+[[1]]</li>
+<li><b>Winkelmittel</b>Der gemittelte Kern ist $1/\max(r,t)$. Aus Symmetrie genügt $t<r$, der Faktor $1/2$ entfällt.
+[[2]]</li>
+<li><b>Exakte Aufhebung</b>Mit $V_{ee}=0$ liefert die <a href="#sic">Einelektronenbedingung</a>
+[[3]]</li>
+<li><b>Nur den Austausch annähern</b>Wende die <a href="#scaling">Spinskalierung</a> auf die <a href="#dirac">Dirac-Formel</a> an und nutze $\int_0^\infty r^2e^{-ar}dr=2/a^3$.
+[[4]]</li>
+</ol></details>
+<p class="aside">Bei $Z=1$ ist $E_H+E_x^{\rm LSDA}\approx0.0445$ Hartree. Der Rest misst nur den Austauschfehler bei exakter Dichte, ohne Näherung der Korrelation oder Dichteänderung.</p>
 </section>
 
 <section id="ac" y="1974–1976" tag="Exakte Integralformel" who="Harris und Jones; Langreth und Perdew; Gunnarsson und Lundqvist">
@@ -215,17 +233,30 @@ Je $N$ davon bilden eine Determinante mit Dichte $\sum_k|\phi_k|^2=\rho$. In dre
 <p>Sie ist für Einelektronensysteme exakt, hängt aber von der Wahl der Orbitale ab und ist kein explizites Funktional der Dichte mehr. Dieselbe Arbeit enthält auch die PZ81-Parametrisierung der LDA-Korrelationsenergie.</p>
 </section>
 
+<section id="b3lyp" y="1993–1994" tag="Empirisches Hybridfunktional" who="A. D. Becke · P. J. Stephens, F. J. Devlin, C. F. Chabalowski, M. J. Frisch">
+<h3>Die drei Koeffizienten von B3LYP</h3>
+<p>Becke schlug 1993 einen Hybridansatz mit drei Parametern vor. Stephens und Kollegen verwendeten 1994 diese Koeffizienten mit der LYP-Korrelation. Ausgangspunkt ist die lokale Näherung.</p>
+<details class="deriv" open><summary>Schritt für Schritt<span>B3LYP</span></summary>
+<ol class="steps">
+<li><b>Austausch</b>20 % des lokalen Austauschs durch Fock-Austausch ersetzen und 72 % der B88-Gradientkorrektur addieren.
+[[1]]</li>
+<li><b>Korrelation</b>LYP trägt 81 % bei, den Rest liefert die lokale VWN-Korrelation.
+[[2]]</li>
+</ol></details>
+<p class="aside">Die VWN-Variante dokumentieren, denn VWN3 und VWN5 liefern unterschiedliche Ergebnisse. Vergleiche die Begründung für <a href="#pbe0">25 % in PBE0</a>.</p>
+</section>
+
 <section id="pplb" y="1982" tag="Exakte Bedingung" who="J. P. Perdew, R. G. Parr, M. Levy, J. L. Balduz">
 <h3>Gebrochene Elektronenzahl und Ableitungsdiskontinuität (PPLB)</h3>
 <p>Zieht man zwei Atome unendlich weit auseinander, kann auf jedem im Mittel eine nicht ganzzahlige Elektronenzahl sitzen. Was muss das exakte Funktional in diesem Fall liefern?</p>
-<div class="thm"><b>Satz</b>　Für $N=M+\omega$ ($M$ ganzzahlig, $0\le\omega\le1$) ist die exakte Grundzustandsenergie eine Gerade zwischen benachbarten ganzen Zahlen:
+<div class="thm"><b>Voraussetzung</b> Bei konvexer Folge ganzzahliger Energiewerte gilt für die Ensembleenergie bei $N=M+\omega$ ($M$ ganzzahlig, $0\le\omega\le1$)
 [[1]]
 Daher springt $\mu=\partial E/\partial N$ an ganzen Zahlen: links ist es $-I$, rechts $-A$. Das Austausch-Korrelations-Potential springt entsprechend um eine Konstante $\Delta_{xc}$, und die wahre Lücke erfüllt
 [[2]]</div>
 <details class="deriv" open><summary>Herleitung<span>vier Schritte</span></summary>
 <ol class="steps">
 <li><b>Eine gebrochene Elektronenzahl ist nur als Ensemble möglich.</b>Der Zustand eines offenen Systems ist ein statistisches Gemisch reiner Zustände verschiedener Teilchenzahl, $\hat\Gamma=\sum_Kp_K|\Psi_K\rangle\langle\Psi_K|$, mit $\sum_Kp_KK=M+\omega$ und Energie $\sum_Kp_KE(K)$.</li>
-<li><b>Konvexität legt das optimale Gemisch fest.</b>Ist $E(K)$ auf den ganzen Zahlen konvex, also $E(K-1)+E(K+1)\ge2E(K)$, dann verwendet das energetisch günstigste Gemisch nur die beiden Nachbarn $M$ und $M+1$ mit Gewichten $1-\omega$ und $\omega$. Das ergibt die stückweise Gerade. Konvexität ist gleichbedeutend mit $I_K\ge A_K$. Für Coulomb-Systeme stützen sie alle bekannten Experimente und Rechnungen, einen allgemeinen Beweis gibt es bis heute nicht.</li>
+<li><b>Konvexität prüfen.</b>Gilt $E(K-1)+E(K+1)\ge2E(K)$ für jedes relevante $K$, erreichen die Gewichte $1-\omega$ und $\omega$ bei $M$ und $M+1$ das Minimum. Allgemein gilt die <a href="#convexity">untere konvexe Hülle</a>.</li>
 <li><b>Steigungen.</b>Auf $M-1<N<M$ ist die Steigung $E(M)-E(M-1)=-I$, auf $M<N<M+1$ ist sie $E(M+1)-E(M)=-A$. Aus der Kohn–Sham-Euler-Gleichung folgt außerdem exakt: Die Energie des höchsten besetzten Orbitals ist $\varepsilon_{HOMO}=-I$.</li>
 <li><b>$\Delta_{xc}$ herauslösen.</b>Man subtrahiert die Euler-Gleichung $\mu=\delta T_s/\delta\rho+v+v_H+v_{xc}$ auf beiden Seiten einer ganzen Zahl. $v$ und $v_H$ sind stetig. Der wechselwirkungsfreie kinetische Term springt um $\varepsilon_{LUMO}-\varepsilon_{HOMO}$. Der Gesamtsprung ist $I-A$. Den Rest kann nur $v_{xc}$ liefern:
 [[3]]</li>
@@ -328,7 +359,7 @@ Komprimiert man die Dichte unbegrenzt, strebt die Korrelationsenergie gegen eine
 <tr><td>Lieb–Oxford-Schranke</td><td>$E_{xc}\ge-C_{LO}\int\rho^{4/3}$</td><td><a href="#lo">Lieb–Oxford</a></td></tr>
 <tr><td>Einelektronenbedingungen</td><td>$E_x[\rho_1]=-E_H[\rho_1]$, $E_c[\rho_1]=0$</td><td><a href="#sic">Perdew–Zunger</a></td></tr>
 <tr><td>Asymptotik</td><td>Weit weg von einem endlichen System gilt $v_{xc}(\mathbf r)\to-1/r$</td><td>Levy–Perdew–Sahni u. a.</td></tr>
-<tr><td>Gebrochene Ladung</td><td>$E(N)$ ist zwischen ganzen Zahlen eine Gerade</td><td><a href="#pplb">PPLB</a></td></tr>
+<tr><td>Gebrochene Ladung</td><td>Stückweise lineare Ensembleenergie auf der unteren Hülle</td><td><a href="#pplb">PPLB</a></td></tr>
 <tr><td>Gebrochener Spin</td><td>Die Ensembleenergie entarteter Spinzustände ist konstant</td><td><a href="#frac">Cohen–Mori-Sánchez–Yang</a></td></tr>
 <tr><td>Limes starker Korrelation</td><td>$E_{xc}[\rho_\gamma]\to\gamma W_\infty[\rho]$ ($\gamma\to0$)</td><td><a href="#sce">SCE</a></td></tr>
 <tr><td>Größenkonsistenz</td><td>Die Energien zweier unendlich weit getrennter Teilsysteme addieren sich</td><td>Definition</td></tr>
@@ -352,7 +383,7 @@ Konstanten: $\beta=0.066725$, $\gamma=(1-\ln2)/\pi^2=0.031091$, $\mu=0.21951$, $
 Die Korrelation wird vollständig abgeschaltet. Die seltsam aussehende Form von $A$ wurde genau aus diesem Limes zurückgerechnet.</li>
 <li><b>Korrelation, Hochdichteskalierung.</b>Unter gleichmäßiger Kompression $\rho\to\rho_\lambda$ gilt $r_s\to r_s/\lambda$ und $t\to\lambda^{1/2}t$. Der LDA-Term $\varepsilon_c^{unif}\to\gamma\phi^3\ln r_s$ divergiert logarithmisch und verletzt die Bedingung eines <a href="#gl">endlichen Hochdichtelimes</a>. In diesem Bereich ist $A\propto r_s$, $At^2$ bleibt invariant, und $H\approx\gamma\phi^3\ln t^2+\cdots$ liefert $+\gamma\phi^3\ln\lambda$, was das $-\gamma\phi^3\ln\lambda$ der LDA exakt aufhebt. Dazu muss der Koeffizient des Logarithmus $\gamma=(1-\ln2)/\pi^2$ sein, der <a href="#ldac">Gell-Mann–Brueckner</a>-Koeffizient.</li>
 <li><b>Austausch, Skalierung und Spin.</b>$s\propto|\nabla\rho|/\rho^{4/3}$ ist unter gleichmäßiger Skalierung invariant, also erfüllt $\rho\,\varepsilon_x^{unif}F_x(s)$ automatisch $E_x[\rho_\gamma]=\gamma E_x[\rho]$. Der spinpolarisierte Fall folgt aus der Spinskalierung. $F_x(0)=1$ sichert den Limes des homogenen Gases.</li>
-<li><b>Austausch, Bestimmung von $\mu$.</b>Die LDA beschreibt die lineare Antwort des homogenen Gases sehr gut, und PBE verlangt, dass das so bleibt: Für $s\to0$ müssen sich die Gradientenkorrekturen von Austausch und Korrelation aufheben, $\varepsilon_x^{unif}\mu s^2+\beta t^2=0$ (bei $\zeta=0$). Mit $\varepsilon_x^{unif}=-3k_F/4\pi$ und $t^2/s^2=k_F^2/k_s^2=\pi k_F/4$:
+<li><b>Austausch, Bestimmung von $\mu$.</b>Die LDA beschreibt die lineare Antwort des homogenen Gases sehr gut, und PBE verlangt, dass das so bleibt: Für $s\to0$ müssen sich die Gradientenkorrekturen von Austausch und Korrelation aufheben, $\varepsilon_x^{unif}\mu s^2+\beta t^2=0$ (bei $\zeta=0$). Mit $\varepsilon_x^{unif}=-3k_F/(4\pi)$ und $t^2/s^2=k_F^2/k_s^2=\pi k_F/4$:
 [[5]]</li>
 <li><b>Austausch, Bestimmung von $\kappa$.</b>$F_x$ wächst monoton bis $1+\kappa$. Eine hinreichende Bedingung dafür, dass die <a href="#lo">Lieb–Oxford-Schranke</a> für jede Dichte gilt, ist ihre punktweise Gültigkeit. Am gefährlichsten ist vollständige Spinpolarisation, wo die Spinskalierung $E_x[\rho,0]=\frac12E_x[2\rho]=-2^{1/3}C_x\int\rho^{4/3}F_x$ ergibt. Die Forderung, dass dies nicht unter $-1.679\int\rho^{4/3}$ liegt, liefert:
 [[6]]</li>
@@ -361,8 +392,23 @@ Die Korrelation wird vollständig abgeschaltet. Die seltsam aussehende Form von 
 <p>Schon vor PBE hatten Langreth–Mehl (1983) und Perdew–Wang (1986, 1991) das Loch der Gradientenentwicklung im Ortsraum abgeschnitten, sodass es die Summenregeln wieder erfüllte. Das ist der Ursprung der GGA. Beckes B88-Austausch und die LYP-Korrelation von Lee, Yang und Parr aus derselben Zeit enthalten angepasste Parameter. Sie gehören zur empirischen Route und sind in der Chemie weiterhin sehr verbreitet. Aus dem Festlegen von Parametern durch Daten sind später die <a href="#ml-fit">maschinell gelernten Funktionale</a> hervorgegangen, die auf dieser Seite einen eigenen Weg haben.</p>
 </section>
 
-<section id="pbe0" y="1993–1996" tag="Eine Anwendung der adiabatischen Verbindung" who="A. D. Becke (1993); J. P. Perdew, M. Ernzerhof, K. Burke (1996)">
-<h3>Wie das $\tfrac14$ in Hybridfunktionalen begründet wird</h3>
+<section id="pbesol" y="2008" tag="Festkörper und Oberflächen" who="J. P. Perdew, A. Ruzsinszky, G. I. Csonka, O. A. Vydrov, G. E. Scuseria, L. A. Constantin, X. Zhou, K. Burke">
+<h3>Wie ändert PBEsol den Grenzfall kleiner Gradienten?</h3>
+<p>Bei <a href="#pbe">PBE</a> heben sich in linearer Antwort die Korrekturen zweiter Ordnung auf. PBEsol bevorzugt die Gradiententwicklung des Austauschs für langsam veränderliche Dichten in dicht gepackten Festkörpern.</p>
+<details class="deriv" open><summary>Schritt für Schritt<span>PBEsol</span></summary>
+<ol class="steps">
+<li><b>Entwicklung</b>Bei $\kappa=0.804$ um $s=0$ entwickeln.
+[[1]]</li>
+<li><b>Krümmung</b>Tangente bei null und Grenzwert für große Gradienten stimmen überein. Die zweiten Ableitungen unterscheiden sich.
+[[2]]</li>
+<li><b>Korrelation</b>Die PBE-Antwortbedingung würde verlangen
+[[3]]</li>
+</ol></details>
+<p class="aside">PBEsol wählt $\beta=0.046$ mit Blick auf Jellium-Oberflächenenergien. Aus $F_x$ allein folgen weder Korrelation noch Gitterkonstante.</p>
+</section>
+
+<section id="pbe0" y="1993–1999" tag="Eine Anwendung der adiabatischen Verbindung" who="A. D. Becke (1993); J. P. Perdew, M. Ernzerhof, K. Burke (1996) · C. Adamo, V. Barone (1999)">
+<h3>Warum enthält PBE0 $\tfrac14$ exakten Austausch?</h3>
 <p>Die adiabatische Verbindung sagt uns, dass $E_{xc}=\int_0^1W_\lambda d\lambda$ gilt und dass ihr Anfangspunkt $W_0=E_x$ exakt aus Orbitalen berechnet werden kann. Becke schlug deshalb vor, einen Anteil exakten Austauschs beizumischen. Wie viel, kann man anpassen (der Weg von B3LYP) oder begründen.</p>
 <details class="deriv" open><summary>Herleitung<span>der Mischkoeffizient von PBE0, drei Schritte</span></summary>
 <ol class="steps">
@@ -375,6 +421,8 @@ Es nimmt bei $\lambda=0$ den exakten Wert $E_x$ an, kehrt bei $\lambda=1$ zur se
 Perdew, Ernzerhof und Burke argumentierten, $n$ solle die niedrigste Ordnung der Störungstheorie sein, bei der die <a href="#gl">Görling–Levy-Entwicklung</a> verlässliche Ergebnisse liefert. Für typische Moleküle ist das die vierte Ordnung (MP4), daher $n=4$ und ein Mischkoeffizient von $1/4$.</li>
 </ol></details>
 <p>Ehrlich gesagt ist das ein physikalisches Argument und kein Satz: $n=4$ ist für typische Moleküle vernünftig und muss anderswo nicht optimal sein. Aber es wird wirklich kein einziger Datenpunkt angepasst. Beckes früheste Version interpolierte $W_\lambda$ linear, was $n=2$ entspricht, also halb und halb.</p>
+<p>1999 untersuchten Adamo und Barone das Modell PBE0, das diesen Anteil auf <a href="#pbe">PBE</a> anwendet. Beim Ausmultiplizieren bleibt der volle Korrelationsterm erhalten, nur der Austausch wird gemischt.</p>
+[[3]]
 </section>
 
 <section id="sigma" y="2021–2024" tag="Sprosse 5 · Fluktuation–Dissipation" who="E. Trushin, A. Thierbach, A. Görling; S. Fauser, A. Förster et al.">
@@ -436,6 +484,49 @@ Man kann zeigen, dass $v_{SCE}=\delta V_{ee}^{SCE}/\delta\rho$ gilt. Es ist ein 
 <p>TPSS (Tao–Perdew–Staroverov–Scuseria, 2003) war die erste vollständig nichtempirische meta-GGA. Sie erkennt mithilfe von $\tau$ Einorbitalbereiche, wodurch die Austauschenergie des Wasserstoffatoms exakt und die Einelektronenkorrelationsenergie null wird.</p>
 </section>
 
+<section id="hse" y="2003–2006" tag="Abgeschirmter Hybrid" who="J. Heyd, G. E. Scuseria, M. Ernzerhof · A. V. Krukau, O. A. Vydrov, A. F. Izmaylov, G. E. Scuseria">
+<h3>Wo wirken die 25 % in HSE06?</h3>
+<p><a href="#pbe0">PBE0</a> mischt Fock-Austausch auf allen Längenskalen bei. HSE schirmt langreichweitige Austauschintegrale ab. Das hilft besonders bei periodischen Systemen.</p>
+<details class="deriv" open><summary>Schritt für Schritt<span>HSE06</span></summary>
+<ol class="steps">
+<li><b>Kern aufteilen</b>Für $r=r_{12}$ ist der erste Term kurzreichweitig (SR), der zweite langreichweitig (LR).
+[[1]]</li>
+<li><b>Nur SR-Austausch ersetzen</b>HSE06 verwendet $\omega=0.11\,a_0^{-1}$ und die volle PBE-Korrelation.
+[[2]]</li>
+</ol></details>
+<p class="aside">Für $\omega\to0$ folgt PBE0, für $\omega\to\infty$ PBE. Eine <a href="#rsx">Langreichweitenkorrektur</a> erreicht in großer Entfernung vollen Fock-Austausch.</p>
+</section>
+
+<section id="vdw" y="2004–2010" tag="Dispersion" who="M. Dion, H. Rydberg, E. Schröder, D. C. Langreth, B. I. Lundqvist · S. Grimme, J. Antony, S. Ehrlich, H. Krieg">
+<h3>Wie korrelieren entfernte Fragmente?</h3>
+<p>Für zwei neutrale isotrope Atome ohne permanente Multipole ist der führende nicht retardierte Dispersionsterm bei großem Abstand $-C_6/R^6$. Bei verschwindendem Überlapp fehlt dieser Kreuzterm in einem lokalen Integral.</p>
+<details class="deriv" open><summary>Schritt für Schritt<span>vdW-DF / D3</span></summary>
+<ol class="steps">
+<li><b>vdW-DF</b>Zwei Orte durch einen symmetrischen dichteabhängigen Kern koppeln.
+[[1]]</li>
+<li><b>Kreuzterm</b>Für den Kern der Gesamtdichte $\rho_A+\rho_B$ einsetzen. Zwei gleiche Kreuzterme heben den Faktor $1/2$ auf.
+[[2]]</li>
+<li><b>DFT-D3</b>D3 nutzt Atomabstände und Koordination. Im gezeigten Zweikörperanteil regelt die Dämpfung das Verhalten bei kurzen Abständen.
+[[3]]</li>
+</ol></details>
+<p class="aside">Den nichtlokalen Kern oder die D3-Dämpfung und das verwendete Funktional angeben. Die Kombination kann Dispersion doppelt zählen.</p>
+</section>
+
+<section id="b2plyp" y="2006" tag="Doppelhybrid" who="S. Grimme">
+<h3>Warum braucht B2PLYP virtuelle Orbitale?</h3>
+<p>Grimmes B2PLYP ergänzt den Austausch um einen Fock-Anteil und die Korrelation um einen Störungsterm zweiter Ordnung.</p>
+<details class="deriv" open><summary>Schritt für Schritt<span>B2PLYP</span></summary>
+<ol class="steps">
+<li><b>Selbstkonsistenter Teil</b>Mit diesem Austausch-Korrelationsanteil erhält man Orbitale und Orbitalenergien.
+[[1]]</li>
+<li><b>Korrektur zweiter Ordnung</b>In kanonischen Spinorbitalen sind $i,j$ besetzt, $a,b$ virtuell. Doppelstriche kennzeichnen antisymmetrisierte Integrale.
+[[2]]</li>
+<li><b>Zusammenführen</b>Die Koeffizienten wurden angepasst.
+[[3]]</li>
+</ol></details>
+<p class="aside">Kleine Nenner können die Korrektur destabilisieren. Die Stufe auf <a href="#ladder">Jakobs Leiter</a> beschreibt die Eingaben und garantiert keine Genauigkeit bei starker Korrelation.</p>
+</section>
+
 <section id="frac" y="2008" tag="Exakte Bedingungen" who="A. J. Cohen, P. Mori-Sánchez, W. Yang">
 <h3>Gebrochene Ladung und gebrochener Spin: zwei systematische Fehler, exakt charakterisiert</h3>
 <p>Die Gruppe von Weitao Yang übertrug die Idee von <a href="#pplb">PPLB</a> auf den Spin und zeigte, dass die beiden chronischen Schwächen der Näherungsfunktionale je einer verletzten exakten Bedingung entsprechen.</p>
@@ -467,6 +558,20 @@ wobei $\Pi_N(\rho)$ die Menge der Wahrscheinlichkeitsmaße auf $\mathbb R^{3N}$ 
 <li><b>Dieselbe Struktur wie Liebs Legendre-Transformation.</b>In <a href="#lieb">Liebs Definition</a> $F_L[\rho]=\sup_v\{E(v)-\int v\rho\}$ lasse man die kinetische Energie weg. Dann wird $E(v)$ zum Minimum einer klassischen Energie, $\min_{\mathbf r_1\dots\mathbf r_N}[c+\sum_iv(\mathbf r_i)]$. Setzt man $u=-v$ plus eine Konstante, die dieses Minimum zu null macht, so erscheint die Nebenbedingung $\sum u(\mathbf r_i)\le c$ von selbst, und das Supremum wird zu $\max\int u\rho$. Die Kantorowitsch-Dualität ist der klassische Limes des Lieb-Funktionals.</li>
 </ol></details>
 <p><b>Was rigoros bewiesen ist.</b>Für $N=2$ existiert die Monge-Lösung und ist eindeutig (Cotar–Friesecke–Klüppelberg). In einer Dimension ist Seidls explizite Lösung für jedes $N$ tatsächlich optimal (Colombo–De Pascale–Di Marino, 2015). Im April 2026 charakterisierte Carvalho Corso (Preprint) weiter die Klasse von Paarwechselwirkungen, für die Seidls Ansatz gilt, übertrug die Konvergenz des Lieb-Funktionals gegen den Optimal-Transport-Limes auf periodische Systeme beliebiger Dimension und bewies erstmals auf dem Quantenring und dem eindimensionalen Intervall, dass im Grenzfall starker Korrelation nicht nur die Energie gegen das SCE-Funktional, sondern auch das Kohn–Sham-Potential selbst gegen ein reguläres Kantorowitsch-Potential konvergiert. <b>Was nicht.</b>In drei Dimensionen mit $N\ge3$ ist die Existenz einer Lösung in Monge-Form im Allgemeinen nicht gesichert, und das optimale Maß muss nicht auf einer Abbildung konzentriert sein. Numerisch steht die direkte Diskretisierung vor einem $3N$-dimensionalen Raum. Entropische Regularisierung mit Sinkhorn-Iterationen ist heute das Hauptwerkzeug, und der Fluch der Dimension bleibt.</p>
+</section>
+
+<section id="convexity" y="2024" tag="Gegenbeispiel zur Konvexität" who="S. Di Marino, M. Lewin, L. Nenna">
+<h3>Wann überspringt ein Ensemble eine ganze Zahl?</h3>
+<p>Bei festem Potenzial ist $E_K$ die Energie für genau $K$ Elektronen und $\mathcal E(\nu)$ die minimale Ensembleenergie bei mittlerer Zahl $\nu$. Selbst an ganzen Zahlen können sie sich unterscheiden.</p>
+<details class="deriv" open><summary>Schritt für Schritt<span>Untere konvexe Hülle</span></summary>
+<ol class="steps">
+<li><b>Mischungen zulassen</b>Gewichte bilden konvexe Kombinationen der Punkte $(K,E_K)$. Das Infimum ergibt den unteren Rand ihrer konvexen Hülle.
+[[1]]</li>
+<li><b>Mittelpunkt prüfen</b>Mit $p_2=p_4=1/2$ gilt $\nu=3$. Die strikte Ungleichung rechts schließt ein Minimum allein im Dreielektronensektor aus.
+[[2]]</li>
+<li><b>Geltungsbereich</b>Die Arbeit von 2024 beweist die strikte Ungleichung für sechs weit getrennte Zentren mit kleinen positiven gebrochenen Kernladungen. Hier folgt nur die Konsequenz für Ensembles. Potenzial und Abschätzungen stehen im Original.</li>
+</ol></details>
+<p class="aside">Vor <a href="#pplb">PPLB</a> prüft man, ob die Nachbarpunkte auf derselben unteren Kante liegen. Diese Konstruktion allein entscheidet den Fall ganzzahliger Kernladungen nicht.</p>
 </section>
 
 <section id="scan" y="2015" tag="Stark eingeschränkt, angemessen normiert" who="J. Sun, A. Ruzsinszky, J. P. Perdew">
@@ -631,7 +736,7 @@ Die Stationaritätsbedingung lautet genau „die Kohn–Sham-Dichte ist gleich d
 
 <section id="qma" y="2009" tag="Eine prinzipielle Grenze" who="N. Schuch, F. Verstraete">
 <h3>Die Komplexitätsdecke: Das universelle Funktional ist QMA-schwer</h3>
-<p>Der HK-Satz garantiert, dass das universelle Funktional existiert. Schuch und Verstraete bewiesen, dass es existiert, aber so gut wie sicher nicht berechenbar ist, und dass dies auch für Quantencomputer gilt.</p>
+<p>Existenz sagt wenig über den Rechenaufwand aus. Schuch und Verstraete betrachten den schlimmsten Fall, darunter das Hubbard-Modell in lokalen Magnetfeldern. Die Dichte umfasst hier auch die an Spinfelder gekoppelten Größen.</p>
 <div class="tbl"><table>
 <tr><th>Komplexitätsklasse</th><th>Bedeutung (vereinfacht)</th></tr>
 <tr><td class="num">P</td><td>Von einem klassischen Rechner in Polynomialzeit lösbar</td></tr>
@@ -648,7 +753,7 @@ Die Stationaritätsbedingung lautet genau „die Kohn–Sham-Dichte ist gleich d
 <li><b>Die Grundzustandsenergie wird zu konvexer Optimierung.</b>$E(v)=\min_\rho\{F[\rho]+\sum_iv_i\rho_i\}$. Nach <a href="#lieb">Lieb</a> ist das Ensemble-$F$ konvex, und ein linearer Zusatzterm ändert daran nichts. Eine effizient auswertbare konvexe Funktion über einem Raum polynomialer Dimension zu minimieren, schafft ein klassischer Rechner mit Standardverfahren der konvexen Optimierung in Polynomialzeit.</li>
 <li><b>Widerspruch.</b>Das QMA-schwere Problem aus Schritt 1 wäre dann in klassischer Polynomialzeit lösbar, $\mathrm{QMA}\subseteq\mathrm{P}$. Wenn nicht sämtliche Grundvermutungen der Komplexitätstheorie zusammenbrechen, ist die Annahme falsch: Es gibt keinen Algorithmus für $F[\rho]$, der für alle Dichten effizient ist.</li>
 </ol></details>
-<p><b>Wie dieses Ergebnis zu lesen ist.</b>Erstens gilt allgemein die Vermutung $\mathrm{BQP}\neq\mathrm{QMA}$, also können auch Quantencomputer nicht alle Grundzustandsprobleme effizient lösen und folglich auch das universelle Funktional nicht effizient liefern. Zweitens ist dies eine Aussage über den schlimmsten Fall. Die Moleküle, für die sich Chemiker interessieren, müssen keine schlimmsten Fälle sein, und auch die Natur selbst kann die schwersten Grundzustände nicht effizient präparieren. Drittens erklärt es genau, warum in der letzten Zeile der <a href="#status">Fortschrittstabelle</a> „ungelöst“ steht: universell, exakt, effizient, alle drei zugleich gibt es nicht. Näherungsfunktionale sind kein Notbehelf, sie sind eine Notwendigkeit.</p>
+<p><b>Reichweite.</b> Die Reduktion gilt im schlimmsten Fall bei vorgegebener Genauigkeit. Der Ausschluss allgemein effizienter klassischer bzw. Quantenalgorithmen setzt $\mathrm{P}\ne\mathrm{QMA}$ bzw. $\mathrm{BQP}\ne\mathrm{QMA}$ voraus. Beides ist unbewiesen. Diese <a href="#status">Grenze</a> sagt den Aufwand für ein einzelnes Molekül nicht voraus.</p>
 </section>
 
 <section id="qc-papers" y="2020–2026" tag="Alle geprüft" who="">
@@ -677,7 +782,7 @@ Die Stationaritätsbedingung lautet genau „die Kohn–Sham-Dichte ist gleich d
 <tr><td>Maschinelles Lernen</td><td>Verdichtung teurer Datenpunkte zu einer billigen Näherung $E_{xc}^{NN}[\rho;\theta]\approx E_{xc}[\rho]$</td><td>Garantien für die Extrapolation jenseits der Trainingsverteilung</td></tr>
 </table></div>
 <p>Derzeit werden Neuronalnetz-Funktionale wie <a href="#ml-skala">Skala</a> überwiegend mit Daten aus klassischen hochgenauen Methoden wie CCSD(T) trainiert, und gerade diese Methoden sind bei stark korrelierten Systemen unzuverlässig. Wenn fehlertolerante Quantencomputer diese Daten eines Tages liefern können und die <a href="#constraints">Liste der exakten Bedingungen</a> die Form des Netzes einschränkt, könnte eine neue Generation von Funktionalen entstehen. Dieses Grenzgebiet wird oft Quanten-Maschinenlernen für DFT genannt.</p>
-<p>Sein heutiger Stand sollte genau beschrieben werden: Es gibt kein universelles exaktes Funktional, kein allgemeiner Quantenvorteil ist nachgewiesen, und der <a href="#qma">QMA-Satz</a> zeigt, dass das Ziel „universell und effizient und exakt“ selbst unerreichbar ist. Erreichbar ist das Ziel „genau genug auf dem chemisch wichtigen Teil des Dichteraums“, und das ist eine empirische Frage. Man muss es bauen und nachsehen.</p>
+<p>Eine universelle exakte Lösung und ein allgemeiner Quantenvorteil sind nicht belegt. <a href="#qma">QMA-Schwere</a> betrifft den schlimmsten Fall. Für chemisch relevante Dichten sind Genauigkeit, Aufwand und Skalierbarkeit einzeln zu prüfen.</p>
 </section>
 
 <section id="ml-why" y="Ausgangspunkt" tag="" who="">
@@ -929,7 +1034,7 @@ Ein globales nichtlokales Merkmal (etwa ein Pooling über das ganze Molekül) w�
 <li><b>Es gibt keine Garantie für Extrapolation.</b>Die Konstruktion aus der <a href="#ml-fit">Vorgeschichte</a> zeigt, dass endlich viele Trainingspunkte mit unendlich vielen Funktionalen verträglich sind. Wie sich ein Modell außerhalb der Trainingsverteilung verhält, bestimmen die fest eingebauten Bedingungen der Architektur und die impliziten Vorlieben der Optimierung gemeinsam, und nur das Erste lässt sich beweisen.</li>
 <li><b>Energie und Dichte können gegeneinander laufen.</b>Von Medvedevs Warnung bis zur Fehlerkompensation, die bei der Feinabstimmung von Skala beobachtet wurde, zieht sich dieses Problem durch die ganze Geschichte. Ein Preprint vom Oktober–November 2026 (Chen, Truhlar, He) gibt ein Verfahren an, das im Training ohne selbstkonsistente Iteration auskommt: Man invertiert die Referenzdichte zu Orbitalen, sagt mit einem einzigen Aufbau der Fock-Matrix die Dichte vorher, die das Funktional selbstkonsistent erreichen würde (in erster Ordnung), und verwendet deren Abweichung von der Referenzdichte als Strafterm. Für Funktionale, die linear in ihren Parametern sind, wird das Training zu einem konvexen Problem. Das so an 1500 Reaktionsenergien und 98 Coupled-Cluster-Dichten neu angepasste Hybridfunktional <b>DCH-D4</b> schlägt MN15 auf 19 zurückgehaltenen Energie-Benchmarks und senkt den Dichtefehler auf 145 externen Dichten auf etwa ein Zweiundzwanzigstel dessen von MN15; dieselbe Bedingung halbiert auch die Dichtefehler von NN-GGA- und NN-mGGA-Modellen ungefähr. Zudem betont Maitra (Preprint Oktober 2026), dass selbst bei besserem Grundzustands-$E_{xc}$ die adiabatische Näherung in der zeitabhängigen DFT die Gedächtnisabhängigkeit von früheren Dichten und dem Anfangszustand verliert.</li>
 <li><b>Wo die Korrelation stark ist, fehlen die Labels.</b>Die Trainingsdaten stammen aus Methoden vom Typ CCSD(T), die gerade bei Multireferenzsystemen unzuverlässig sind. Dort hat das Modell nicht schlecht gelernt, es hatte nichts zu lernen. Das ist die Lücke, die der <a href="#qc-ai">Weg des Quantenrechnens</a> vielleicht schließen kann.</li>
-<li><b>Die Komplexitätsgrenze verschiebt sich nicht, wenn das Modell wächst.</b>Die <a href="#qma">QMA-Schwere</a> ist eine Aussage über das Problem selbst und hat nichts damit zu tun, mit welcher Funktionenfamilie man es nähert. Ein Netz, das zugleich universell, effizient und exakt ist, gibt es ebenso wenig wie eine solche Formel. Erwarten darf man: genau genug in dem Teil des Dichteraums, der für die Chemie zählt, und mit dem Wissen, wo es nicht genau ist.</li>
+<li><b>Schlimmster Fall.</b><a href="#qma">QMA-Schwere</a> betrifft auch lernende Verfahren. Zählt man Training, Daten und Auswertung, schließen die üblichen Annahmen eine Effizienzgarantie für alle Eingaben bei geforderter Genauigkeit aus. Einzelne Molekülfamilien sind gesondert zu prüfen.</li>
 </ol>
 <p>Das Verhältnis dieses Weges zu den mathematischen Wegen ist also Arbeitsteilung und nicht Ablösung. Bedingungen sagen dem Netz, was es dort tun soll, wo es keine Daten gibt, und Daten sagen dem Netz, welche Werte es dort annehmen soll, wo Bedingungen nichts festlegen. <a href="#pbe">PBE</a> steht am einen Ende dieses Spektrums, Skala nahe am anderen, und beide arbeiten mit derselben <a href="#constraints">Liste der Bedingungen</a>.</p>
 </section>
@@ -961,7 +1066,7 @@ Ein globales nichtlokales Merkmal (etwa ein Pooling über das ganze Molekül) w�
 <h3>Mathematische Probleme, die noch offen sind</h3>
 <ul>
 <li><b>Die optimale Lieb–Oxford-Konstante.</b>Derzeit gilt $1.4442\le C_{LO}\le1.58$. Vermutet wird, dass sie dem Wert des homogenen Elektronengases niedriger Dichte entspricht; 2026 wurde der kompakte Träger jedes Minimierers für beliebiges endliches $N$ bewiesen, doch Existenz und optimaler Wert bleiben offen.</li>
-<li><b>Konvexität von $E(N)$.</b>Die Geradenbedingung von <a href="#pplb">PPLB</a> beruht auf $E(N-1)+E(N+1)\ge2E(N)$. Für Coulomb-Systeme ist das eine berühmte unbewiesene Vermutung, die schon in Liebs Arbeit von 1983 als offenes Problem aufgeführt ist.</li>
+<li><b>Wann ist $E(N)$ konvex?</b>Das <a href="#convexity">Gegenbeispiel mit gebrochenen Kernladungen</a> trennt Energien bei fester Teilchenzahl und Ensembleenergien in <a href="#pplb">PPLB</a>. Für welche Potenziale liegt jeder ganzzahlige Punkt auf der unteren Hülle?</li>
 <li><b>$v$-Darstellbarkeit.</b>Welche Dichten sind Grundzustandsdichten irgendeines Potentials? Bekannt ist nur, dass die ensemble-$v$-darstellbaren Dichten in $\mathcal I_N$ dicht liegen. Eine explizite Charakterisierung gibt es nicht.</li>
 <li><b>Differenzierbarkeit.</b>$F_L$ ist nirgends differenzierbar. Das $v_{xc}=\delta E_{xc}/\delta\rho$ der Kohn–Sham-Gleichungen muss in einem regularisierten Sinn verstanden werden, und die vollständige rigorose Theorie wird noch entwickelt.</li>
 <li><b>Optimaler Transport für viele Elektronen in drei Dimensionen.</b>Existenz von Monge-Lösungen für $N\ge3$ und effiziente numerische Algorithmen für das SCE-Funktional.</li>
@@ -974,7 +1079,7 @@ Ein globales nichtlokales Merkmal (etwa ein Pooling über das ganze Molekül) w�
 <section id="audit" y="Anhang" tag="" who="">
 <h3>Hinweise zur Prüfung der Zitate</h3>
 <ul>
-<li>Die Tracking-Parameter <code>utm_source</code> wurden aus allen Links der ursprünglichen Gliederung entfernt. Unter „Literatur“ am Ende jedes Abschnitts stehen saubere DOI- oder arXiv-Links.</li>
+<li>DOI- und arXiv-Einträge sind lokal durchsuchbar und exportierbar. Metadaten wurden mit Crossref, DOI-Einträgen oder arXiv abgeglichen. Vorabdruck und Zeitschriftenfassung können beide erscheinen. Die Ergebnisse selbst bedürfen eigener Prüfung. Es folgen frühere Prüfvermerke.</li>
 <li>Die beiden Zeitschriftenartikel von 2026 (RSX-r²SCAN, <i>J. Chem. Theory Comput.</i>; Quanten-Neuronalnetz-Funktionale, <i>Phys. Rev. A</i>) und ein Preprint (arXiv:2605.29774) sind jünger als der Bestand gängiger Literaturdatenbanken und wurden einzeln online geprüft: der erste über den Eintrag in PubMed Central, die beiden anderen über ihre arXiv-Seiten.</li>
 <li>Die Geschichte der Lieb–Oxford-Konstante, die beiden Originalarbeiten zum optimalen Transport, Schuch–Verstraete, Baker–Poulin, der Artikel von 2024 in <i>J. Comput. Chem.</i> und die Übersicht von Kaplan–Levy–Perdew wurden online auf Titel, Autoren und DOI geprüft.</li>
 <li>Bände, Seiten und DOIs der übrigen klassischen Arbeiten (1927–2020) stammen aus bibliographischen Standardeinträgen und wurden nicht einzeln durch Anklicken geprüft. Einige Einträge nennen nur Band und Seite ohne DOI. Das liegt daran, dass ich den DOI nicht bestätigen konnte und ihn lieber weggelassen habe.</li>

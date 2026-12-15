@@ -1,0 +1,527 @@
+.lab-grid {
+  display: grid;
+  grid-template-columns: 228px minmax(0, 1fr);
+  align-items: start;
+  gap: 30px;
+  margin-top: 20px;
+}
+.lab-tabs {
+  display: grid;
+  gap: 6px;
+  position: relative;
+}
+.lab-tabs button {
+  border-radius: 7px;
+  display: flex;
+  align-items: baseline;
+  text-align: left;
+  padding: 13px;
+  gap: 13px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.lab-tabs button span {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.lab-tabs button:hover {
+  background: var(--subtle);
+}
+.lab-tabs button[aria-current='true'] {
+  background: var(--accent);
+  color: var(--on);
+}
+.lab-tabs button[aria-current='true'] span {
+  color: var(--on);
+}
+.experiment,
+.comparison {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  min-width: 0;
+}
+.experiment {
+  padding: 24px 32px;
+}
+.lab-head,
+.slider,
+#legend,
+#legend span,
+.pair-set {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lab-head {
+  justify-content: space-between;
+}
+.lab-head small {
+  font: 600 12px/1.5 var(--body);
+  letter-spacing: 0.075em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.lab-head h2 {
+  font-size: 28px;
+  margin-top: 4px;
+}
+.experiment > p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin-top: 9px;
+}
+.model-eq {
+  margin: 16px 0;
+  border-radius: 5px;
+  background: var(--paper);
+  padding: 7px 13px;
+  overflow: auto;
+}
+#legend {
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 8px 19px;
+  margin-block: 8px;
+}
+#legend span {
+  gap: 7px;
+}
+#legend i {
+  display: block;
+  width: 20px;
+  border-top: 3px solid var(--accent);
+}
+#legend .line-1 {
+  border-top: 2px dashed var(--gold);
+}
+#legend .line-2 {
+  border-top: 2px dotted var(--r6);
+}
+#legend .point-key {
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--r3);
+}
+#chart {
+  width: 100%;
+  min-width: 0;
+  margin: 4px auto;
+}
+#chart svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  font: 12px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+#chart text {
+  fill: var(--muted);
+}
+.gridline {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.trace,
+.marker {
+  stroke: var(--accent);
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 2.8;
+  stroke-linejoin: round;
+}
+.trace-1 {
+  stroke: var(--gold);
+  stroke-dasharray: 7 6;
+  stroke-width: 2.3;
+}
+.trace-2 {
+  stroke: var(--r6);
+  stroke-dasharray: 1 6;
+  stroke-width: 2;
+}
+.marker {
+  stroke: var(--muted);
+  stroke-width: 1.1;
+  stroke-dasharray: 3 4;
+}
+.probe {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+.point-1 {
+  fill: var(--gold);
+}
+.point-2 {
+  fill: var(--r6);
+}
+.sample {
+  fill: var(--surface);
+  stroke: var(--r3);
+  stroke-width: 2;
+}
+.integral {
+  fill: var(--accent);
+  fill-opacity: 0.11;
+}
+.slider {
+  gap: 14px;
+  justify-content: space-between;
+  padding-block: 6px;
+}
+.slider label {
+  font: 600 14px var(--mono);
+  white-space: nowrap;
+  min-width: 112px;
+}
+.slider output {
+  color: var(--accent);
+}
+.slider input {
+  accent-color: var(--accent);
+  flex: 1;
+  height: 32px;
+  min-width: 55px;
+}
+#numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 17px 0;
+  background: var(--paper);
+  border-radius: 7px;
+  text-align: center;
+}
+#numbers div + div {
+  border-left: 1px solid var(--line);
+}
+#numbers dt {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 600;
+}
+#numbers dd {
+  font: 600 24px/1.4 var(--mono);
+  margin-top: 3px;
+  letter-spacing: -0.04em;
+}
+#numbers div:first-child dd {
+  color: var(--accent);
+}
+.experiment .related {
+  margin-top: 19px;
+}
+.pair-set {
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 24px 0 16px;
+}
+.pair-set button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.comparison {
+  margin-bottom: 18px;
+  overflow: clip;
+}
+.comparison .row {
+  display: grid;
+  grid-template-columns: 20% minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.comparison .row + .row {
+  border-top: 1px solid var(--line);
+}
+.comparison .row > * {
+  padding: 17px 24px;
+}
+.comparison .row > div {
+  font-size: 16px;
+}
+.comparison .row > b {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.comparison .diff > div {
+  font-weight: 600;
+}
+.comparison .row:nth-child(odd) {
+  background: var(--paper);
+}
+.comparison .row.picks {
+  background: #0c353e;
+  padding: 12px 0;
+  position: sticky;
+  top: var(--header);
+  z-index: 2;
+}
+.row.picks select {
+  width: calc(100% - 44px);
+  margin: 0 auto;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+  padding: 6px 12px;
+}
+#swap {
+  padding: 0;
+  margin-left: 15px;
+  justify-self: start;
+  color: white;
+  width: 42px;
+}
+#swap:hover {
+  background: #ffffff24;
+}
+.comparison .row :is(a, button:not(.tool)) {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  text-decoration: none;
+  color: var(--accent);
+  font-size: 15px;
+  text-align: left;
+}
+.comparison .row :is(a, button):hover {
+  text-decoration: underline;
+}
+@media (max-width: 900px) {
+  .lab-grid {
+    display: block;
+  }
+  .lab-tabs {
+    display: flex;
+    overflow: auto;
+    margin: 0 0 14px;
+    scrollbar-width: thin;
+    padding: 3px;
+  }
+  .lab-tabs button {
+    white-space: nowrap;
+    flex: none;
+    font-size: 14px;
+    padding: 10px 14px;
+    gap: 8px;
+  }
+  .experiment {
+    padding: 18px 24px;
+  }
+  .comparison .row > * {
+    padding: 16px;
+  }
+}
+@media (max-width: 620px) {
+  .experiment {
+    padding: 14px;
+  }
+  .lab-head h2 {
+    font-size: 22px;
+  }
+  .lab-head .secondary {
+    padding: 5px 8px;
+  }
+  .experiment > p {
+    font-size: 14px;
+  }
+  .model-eq {
+    font-size: 14px;
+    padding: 4px 8px;
+  }
+  #chart svg {
+    font-size: 11px;
+  }
+  .slider {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .slider label {
+    font-size: 13px;
+    min-width: 70px;
+  }
+  .slider input {
+    width: 30%;
+  }
+  #numbers {
+    padding-block: 12px;
+  }
+  #numbers dt {
+    font-size: 12px;
+    min-height: 3em;
+    padding: 0 3px;
+    line-height: 1.35;
+  }
+  #numbers dd {
+    font-size: clamp(14px, 4vw, 19px);
+  }
+  .comparison .row {
+    grid-template-columns: 1fr 1fr;
+    padding: 9px 2px;
+  }
+  .comparison .row > b {
+    grid-column: 1/-1;
+    padding: 0 10px 3px;
+    font-size: 12px;
+  }
+  .comparison .row > div,
+  .comparison .row :is(a, button:not(.tool)) {
+    padding: 2px 9px;
+    font-size: 14px;
+    line-height: 1.4;
+    gap: 4px;
+  }
+  .comparison .row > div + div {
+    border-left: 1px solid var(--line);
+  }
+  .comparison .row :is(a, button:not(.tool)) {
+    padding: 2px 0;
+  }
+  .comparison .row.picks {
+    grid-template-columns: 1fr 36px 1fr;
+    padding-inline: 4px;
+  }
+  .row.picks select {
+    width: 100%;
+    padding: 5px;
+    height: 37px;
+    font-size: 14px;
+  }
+  #swap {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    min-width: 34px;
+    width: 34px;
+  }
+  .row.picks select:first-of-type {
+    grid-area: 1/1;
+  }
+  .pair-set {
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .pair-set button {
+    font-size: 12px;
+    padding: 6px 7px;
+  }
+}
+.lab-head > div {
+  min-width: 0;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+.model-eq {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 20px;
+}
+@media (max-width: 460px) {
+  .lab-head {
+    position: relative;
+  }
+  .lab-head small {
+    display: block;
+    padding-right: 74px;
+    min-height: 25px;
+    font-size: 11px;
+  }
+  .lab-head h2 {
+    font-size: 21px;
+    margin-top: 8px;
+  }
+  .lab-head #csv {
+    position: absolute;
+    right: 0;
+    top: -4px;
+    font-size: 12px;
+    min-height: 28px;
+  }
+  .model-eq .katex-display {
+    padding: 4px 0;
+  }
+}
+.practice {
+  margin: 20px 0 0;
+  border-left: 3px solid var(--accent);
+  padding: 2px 0 2px 16px;
+  font-size: 15px;
+}
+.practice h3 {
+  font: 600 13px/1.6 var(--body);
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.choices button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 76px;
+  min-height: 36px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 12px;
+}
+.choices button:hover {
+  border-color: var(--accent);
+}
+.choices button.right,
+.choices button.wrong {
+  border-color: currentColor;
+  background: var(--subtle);
+}
+.choices button.right {
+  color: var(--good);
+}
+.choices button.wrong {
+  color: var(--bad);
+}
+.practice p:not(:empty) {
+  margin-top: 10px;
+  font-size: 14px;
+}
+.comparison .row a.source-link {
+  line-height: 1.5;
+  font-weight: 500;
+  font-size: 14px;
+}
+@media (max-width: 380px) {
+  .choices {
+    gap: 5px;
+  }
+  .choices button {
+    font-size: 14px;
+    min-width: 56px;
+    padding-inline: 6px;
+  }
+}
+#chart.interactive {
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+}
+#chart .gap {
+  stroke: var(--r3);
+  stroke-width: 2;
+  stroke-dasharray: 3 2;
+}
+.model-eq > div {
+  min-width: 0;
+}

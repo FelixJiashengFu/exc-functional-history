@@ -1,13 +1,14 @@
 <section id="setup" y="Notation" tag="" who="">
 <h3>The Hamiltonian, the density, and the definition of $E_{xc}$</h3>
+<p>If we know where the electrons are distributed, can we find the ground-state energy? Split the energy into pieces to identify what $E_{xc}$ must supply. Try the test by hand with <a href="#hydrogen">one electron</a>.</p>
 <p>The Hamiltonian of $N$ electrons in an external potential $v(\mathbf r)$ is</p>
 [[1]]
-<p>The electron density is what remains of the wavefunction after integrating out all other coordinates:</p>
+<p>To find the electron density, integrate the squared modulus of the normalized wavefunction over all other positions and sum over spins.</p>
 [[2]]
 <p>We will prove below that there is a <b>universal functional</b> $F[\rho]$, independent of the external potential, such that the ground-state energy is $E_0=\min_\rho\{F[\rho]+\int v\rho\}$. Strip from $F$ the pieces we know how to compute:</p>
 [[3]]
-<p>Here $T_s[\rho]$ is the kinetic energy of a non-interacting system with the same density. So $E_{xc}$ is a remainder. It holds exchange (the Pauli principle), correlation (electrons avoiding each other), and the difference between the true kinetic energy and $T_s$. It is typically a few percent of the total energy, yet it controls most of the accuracy of chemical bond energies. Physicists swept everything they could not compute into one symbol, and then spent a century studying that symbol.</p>
-<p>Derived quantities used throughout: the density parameter $r_s=(3/4\pi\rho)^{1/3}$, the Fermi wavevector $k_F=(3\pi^2\rho)^{1/3}$, the reduced gradient $s=|\nabla\rho|/(2k_F\rho)$, and the spin polarization $\zeta=(\rho_\uparrow-\rho_\downarrow)/\rho$. Atomic units are used everywhere: $\hbar=m_e=e=4\pi\varepsilon_0=1$, energies in Hartree.</p>
+<p>Here $T_s[\rho]$ is the kinetic energy of a non-interacting system with the same density. So $E_{xc}$ is a remainder. It holds exchange (the Pauli principle), correlation (electrons avoiding each other), and the difference between the true kinetic energy and $T_s$. Even a small error in this term can change the energy difference between a molecule and its separated atoms.</p>
+<p>Derived quantities used throughout: the density parameter $r_s=[3/(4\pi\rho)]^{1/3}$, the Fermi wavevector $k_F=(3\pi^2\rho)^{1/3}$, the reduced gradient $s=|\nabla\rho|/(2k_F\rho)$, and the spin polarization $\zeta=(\rho_\uparrow-\rho_\downarrow)/\rho$. Atomic units are used everywhere: $\hbar=m_e=e=4\pi\varepsilon_0=1$, energies in Hartree.</p>
 </section>
 
 <section id="tf" y="1927" tag="Uniform electron gas · kinetic energy" who="L. H. Thomas; E. Fermi (independently)">
@@ -43,16 +44,16 @@ Minimizing under the constraint $\int\rho=N$ (Lagrange multiplier $\mu$) gives t
 where we used $\gamma_\uparrow=\gamma_\downarrow=\gamma/2$.</li>
 <li><b>Density matrix of plane waves.</b>The orbitals of the uniform gas are plane waves $e^{i\mathbf k\cdot\mathbf r}/\sqrt{V}$, filled up to $k_F$. With $\mathbf s=\mathbf r-\mathbf r'$:
 [[3]]</li>
-<li><b>Rewrite in terms of the density.</b>Let $x=k_Fs$ and use $\rho=k_F^3/3\pi^2$:
+<li><b>Rewrite in terms of the density.</b>Let $x=k_Fs$ and use $\rho=k_F^3/(3\pi^2)$:
 [[4]]
 As $s\to0$ the fraction tends to $1/3$, so $\gamma(0)=\rho$, as it must.</li>
 <li><b>Exchange energy per unit volume.</b>
 [[5]]
 The integral equals $\tfrac14$. Proof: let $u=\sin x-x\cos x$, so that $u'=x\sin x$. Two integrations by parts (all boundary terms vanish) give
 [[6]]</li>
-<li><b>Finish.</b>Hence $e_x=-\dfrac{9\pi\rho^2}{4k_F^2}$. Using $\rho=k_F^3/3\pi^2$ once more:
+<li><b>Finish.</b>Hence $e_x=-\dfrac{9\pi\rho^2}{4k_F^2}$. Using $\rho=k_F^3/(3\pi^2)$ once more:
 [[7]]
-The exchange energy per electron is $\varepsilon_x=-3k_F/4\pi=-0.4582/r_s$.</li>
+The exchange energy per electron is $\varepsilon_x=-3k_F/(4\pi)=-0.4582/r_s$.</li>
 </ol></details>
 <p class="aside">In 1951 Slater, aiming to simplify Hartree–Fock, replaced the exchange potential by a local one proportional to $\rho^{1/3}$. With an adjustable coefficient $\alpha$ this became the X$\alpha$ method. That coefficient is an empirical parameter, so the method belongs to a different route. The exponent in $\rho^{4/3}$, however, is not empirical: it is forced by how the Coulomb interaction behaves under a change of length scale, as the <a href="#scaling">1985 scaling relations</a> prove rigorously.</p>
 </section>
@@ -116,6 +117,23 @@ A non-interacting system in a potential $v_s$ has the Euler equation $\dfrac{\de
 The sum of orbital energies is not the total energy. The double-counted parts must be removed.</li>
 </ol></details>
 <p>In the same paper Kohn and Sham suggested approximating $E_{xc}$ point by point with the $\varepsilon_{xc}$ of the uniform electron gas, which is the LDA. They themselves predicted it would not do well for chemical bonds. It turned out to work far better than anyone expected, and the reason only became clear a decade later with the <a href="#ac">adiabatic connection</a>.</p>
+</section>
+
+<section id="hydrogen" y="1s" tag="One-electron example" who="">
+<h3>Why does a single electron have a Hartree energy?</h3>
+<p>Take one spin-up electron bound to a fixed point charge $+Z$. There are no electron pairs, yet the classical Coulomb integral of the density with itself is positive. The exact ground-state density gives us the amount to cancel.</p>
+<details class="deriv" open><summary>Step by step<span>Hydrogenic ion</span></summary>
+<ol class="steps">
+<li><b>Normalization</b>Include the shell volume in the radial probability density $P_Z$.
+[[1]]</li>
+<li><b>Average over angles</b>The angular average of the kernel is $1/\max(r,t)$. Symmetry lets us integrate over $t<r$ and drop the factor $1/2$.
+[[2]]</li>
+<li><b>Exact cancellation</b>With $V_{ee}=0$, the <a href="#sic">one-electron condition</a> gives
+[[3]]</li>
+<li><b>Approximate exchange alone</b>Apply <a href="#scaling">spin scaling</a> to the <a href="#dirac">Dirac formula</a> and use $\int_0^\infty r^2e^{-ar}dr=2/a^3$.
+[[4]]</li>
+</ol></details>
+<p class="aside">At $Z=1$, $E_H+E_x^{\rm LSDA}\approx0.0445$ hartree. This residual isolates exchange on the exact density. It excludes approximate correlation and density relaxation.</p>
 </section>
 
 <section id="ac" y="1974–1976" tag="Exact integral formula" who="Harris and Jones; Langreth and Perdew; Gunnarsson and Lundqvist">
@@ -214,17 +232,30 @@ Any $N$ of these form a determinant with density $\sum_k|\phi_k|^2=\rho$. Three 
 <p>It is exact for one-electron systems, but it depends on the choice of orbitals and is no longer an explicit functional of the density. The same paper also gave the PZ81 parametrization of the LDA correlation energy.</p>
 </section>
 
+<section id="b3lyp" y="1993–1994" tag="Empirical hybrid" who="A. D. Becke · P. J. Stephens, F. J. Devlin, C. F. Chabalowski, M. J. Frisch">
+<h3>Unpacking the three coefficients of B3LYP</h3>
+<p>Becke introduced a three-parameter hybrid in 1993. Stephens and co-workers used LYP correlation with these coefficients in 1994. Start from the local approximation and replace one component at a time.</p>
+<details class="deriv" open><summary>Step by step<span>B3LYP</span></summary>
+<ol class="steps">
+<li><b>Exchange</b>Replace 20% of local exchange with Fock exchange, then add 72% of the B88 gradient correction.
+[[1]]</li>
+<li><b>Correlation</b>LYP supplies 81% and local VWN correlation the rest.
+[[2]]</li>
+</ol></details>
+<p class="aside">Record the VWN variant for reproducibility. VWN3 and VWN5 give different results. Compare the rationale for <a href="#pbe0">25% in PBE0</a>.</p>
+</section>
+
 <section id="pplb" y="1982" tag="Exact condition" who="J. P. Perdew, R. G. Parr, M. Levy, J. L. Balduz">
 <h3>Fractional electron number and the derivative discontinuity (PPLB)</h3>
 <p>Pull two atoms infinitely far apart, and each may carry a non-integer number of electrons on average. What must the exact functional give in that case?</p>
-<div class="thm"><b>Theorem</b>　For $N=M+\omega$ ($M$ an integer, $0\le\omega\le1$), the exact ground-state energy is a straight line between adjacent integers:
+<div class="thm"><b>Condition</b> If the integer energies form a convex sequence, the ensemble energy at $N=M+\omega$ ($M$ integer, $0\le\omega\le1$) is
 [[1]]
 Hence $\mu=\partial E/\partial N$ jumps at integers: it equals $-I$ on the left and $-A$ on the right. The exchange-correlation potential jumps accordingly by a constant $\Delta_{xc}$, and the true gap satisfies
 [[2]]</div>
 <details class="deriv" open><summary>Derivation<span>four steps</span></summary>
 <ol class="steps">
 <li><b>A fractional electron number must be an ensemble.</b>The state of an open system is a statistical mixture of pure states with different particle numbers, $\hat\Gamma=\sum_Kp_K|\Psi_K\rangle\langle\Psi_K|$, with $\sum_Kp_KK=M+\omega$ and energy $\sum_Kp_KE(K)$.</li>
-<li><b>Convexity fixes the optimal mixture.</b>If $E(K)$ is convex on the integers, i.e. $E(K-1)+E(K+1)\ge2E(K)$, then the lowest-energy mixture uses only the two adjacent integers $M$ and $M+1$, with weights $1-\omega$ and $\omega$. This gives the piecewise straight line. Convexity is equivalent to $I_K\ge A_K$. For Coulomb systems it is supported by every known experiment and calculation, but there is still no general proof.</li>
+<li><b>Check convexity.</b>If $E(K-1)+E(K+1)\ge2E(K)$ for every relevant $K$, weights $1-\omega$ and $\omega$ at $M$ and $M+1$ attain the minimum. In general, take the <a href="#convexity">lower convex envelope</a>.</li>
 <li><b>Slopes.</b>On $M-1<N<M$ the slope is $E(M)-E(M-1)=-I$, and on $M<N<M+1$ it is $E(M+1)-E(M)=-A$. The Kohn–Sham Euler equation also yields an exact statement: the highest occupied orbital energy is $\varepsilon_{HOMO}=-I$.</li>
 <li><b>Isolate $\Delta_{xc}$.</b>Subtract the Euler equation $\mu=\delta T_s/\delta\rho+v+v_H+v_{xc}$ on the two sides of an integer. $v$ and $v_H$ are continuous. The non-interacting kinetic term jumps by $\varepsilon_{LUMO}-\varepsilon_{HOMO}$. The total jump is $I-A$. Only $v_{xc}$ can supply the rest:
 [[3]]</li>
@@ -313,7 +344,7 @@ Compress the density without limit and the correlation energy tends to a finite 
 </section>
 
 <section id="constraints" y="Summary" tag="Proven properties" who="">
-<h3>The list of exact constraints: a check-up sheet for the exact functional</h3>
+<h3>Exact conditions on the exchange–correlation functional</h3>
 <p>By the mid-1990s the following facts were firmly known about the exact functional that nobody can write down. Each one is a theorem, and most of the proofs appear in the other sections.</p>
 <div class="tbl"><table>
 <tr><th>Constraint</th><th>Statement</th><th>Source</th></tr>
@@ -327,7 +358,7 @@ Compress the density without limit and the correlation energy tends to a finite 
 <tr><td>Lieb–Oxford bound</td><td>$E_{xc}\ge-C_{LO}\int\rho^{4/3}$</td><td><a href="#lo">Lieb–Oxford</a></td></tr>
 <tr><td>One-electron conditions</td><td>$E_x[\rho_1]=-E_H[\rho_1]$, $E_c[\rho_1]=0$</td><td><a href="#sic">Perdew–Zunger</a></td></tr>
 <tr><td>Asymptotics</td><td>Far from a finite system, $v_{xc}(\mathbf r)\to-1/r$</td><td>Levy–Perdew–Sahni and others</td></tr>
-<tr><td>Fractional charge</td><td>$E(N)$ is a straight line between integers</td><td><a href="#pplb">PPLB</a></td></tr>
+<tr><td>Fractional charge</td><td>Ensemble energy is piecewise linear on the lower hull</td><td><a href="#pplb">PPLB</a></td></tr>
 <tr><td>Fractional spin</td><td>The ensemble energy of degenerate spin states is constant</td><td><a href="#frac">Cohen–Mori-Sánchez–Yang</a></td></tr>
 <tr><td>Strong-correlation limit</td><td>$E_{xc}[\rho_\gamma]\to\gamma W_\infty[\rho]$ ($\gamma\to0$)</td><td><a href="#sce">SCE</a></td></tr>
 <tr><td>Size consistency</td><td>Energies of two infinitely separated subsystems add</td><td>Definition</td></tr>
@@ -336,7 +367,7 @@ Compress the density without limit and the correlation energy tends to a finite 
 </section>
 
 <section id="pbe" y="1996" tag="Non-empirical gradient approximation" who="J. P. Perdew, K. Burke, M. Ernzerhof">
-<h3>PBE: a GGA solved out of the constraints</h3>
+<h3>How exact constraints shape the PBE functional</h3>
 <p>The paper is titled “Generalized Gradient Approximation Made Simple”. Every parameter in it is either a fundamental constant or fixed by an exact constraint. None comes from a fit to molecular data. Here is how each parameter is solved for.</p>
 <div class="thm"><b>Form</b>
 [[1]]
@@ -351,7 +382,7 @@ Constants: $\beta=0.066725$, $\gamma=(1-\ln2)/\pi^2=0.031091$, $\mu=0.21951$, $\
 Correlation is switched off completely. The odd-looking form of $A$ was obtained by solving for exactly this limit.</li>
 <li><b>Correlation, high-density scaling.</b>Under uniform compression $\rho\to\rho_\lambda$ we have $r_s\to r_s/\lambda$ and $t\to\lambda^{1/2}t$. The LDA term $\varepsilon_c^{unif}\to\gamma\phi^3\ln r_s$ diverges logarithmically, violating the constraint of a <a href="#gl">finite high-density limit</a>. In this regime $A\propto r_s$, $At^2$ is invariant, and $H\approx\gamma\phi^3\ln t^2+\cdots$ contributes $+\gamma\phi^3\ln\lambda$, cancelling the $-\gamma\phi^3\ln\lambda$ of the LDA exactly. This requires the coefficient of the logarithm to be $\gamma=(1-\ln2)/\pi^2$, the <a href="#ldac">Gell-Mann–Brueckner</a> coefficient.</li>
 <li><b>Exchange, scaling and spin.</b>$s\propto|\nabla\rho|/\rho^{4/3}$ is invariant under uniform scaling, so $\rho\,\varepsilon_x^{unif}F_x(s)$ automatically obeys $E_x[\rho_\gamma]=\gamma E_x[\rho]$. The spin-polarized case is generated by the spin-scaling relation. $F_x(0)=1$ guarantees the uniform-gas limit.</li>
-<li><b>Exchange, fixing $\mu$.</b>The LDA describes the linear response of the uniform gas very well, and PBE demands that this be kept: as $s\to0$ the gradient corrections to exchange and correlation must cancel, $\varepsilon_x^{unif}\mu s^2+\beta t^2=0$ (at $\zeta=0$). With $\varepsilon_x^{unif}=-3k_F/4\pi$ and $t^2/s^2=k_F^2/k_s^2=\pi k_F/4$:
+<li><b>Exchange, fixing $\mu$.</b>The LDA describes the linear response of the uniform gas very well, and PBE demands that this be kept: as $s\to0$ the gradient corrections to exchange and correlation must cancel, $\varepsilon_x^{unif}\mu s^2+\beta t^2=0$ (at $\zeta=0$). With $\varepsilon_x^{unif}=-3k_F/(4\pi)$ and $t^2/s^2=k_F^2/k_s^2=\pi k_F/4$:
 [[5]]</li>
 <li><b>Exchange, fixing $\kappa$.</b>$F_x$ increases monotonically to $1+\kappa$. A sufficient condition for the <a href="#lo">Lieb–Oxford bound</a> to hold for every density is that it hold pointwise. The most dangerous case is full spin polarization, where spin scaling gives $E_x[\rho,0]=\frac12E_x[2\rho]=-2^{1/3}C_x\int\rho^{4/3}F_x$. Requiring this to be no lower than $-1.679\int\rho^{4/3}$:
 [[6]]</li>
@@ -360,8 +391,23 @@ Correlation is switched off completely. The odd-looking form of $A$ was obtained
 <p>Before PBE, Langreth–Mehl (1983) and Perdew–Wang (1986, 1991) had already cut off the gradient-expansion hole in real space so that it satisfied the sum rules again. That is the origin of the GGA. Becke's B88 exchange and the Lee–Yang–Parr LYP correlation, from the same period, contain fitted parameters. They belong to the empirical route and are still widely used in chemistry. Fixing parameters with data later grew into <a href="#ml-fit">machine-learned functionals</a>, which have a route of their own on this page.</p>
 </section>
 
-<section id="pbe0" y="1993–1996" tag="An application of the adiabatic connection" who="A. D. Becke (1993); J. P. Perdew, M. Ernzerhof, K. Burke (1996)">
-<h3>How the $\tfrac14$ in hybrid functionals is argued</h3>
+<section id="pbesol" y="2008" tag="Solids and surfaces" who="J. P. Perdew, A. Ruzsinszky, G. I. Csonka, O. A. Vydrov, G. E. Scuseria, L. A. Constantin, X. Zhou, K. Burke">
+<h3>How does PBEsol change the small-gradient limit?</h3>
+<p>In <a href="#pbe">PBE</a> the second-order exchange and correlation corrections cancel in linear response. PBEsol prioritizes the exchange gradient expansion for slowly varying densities, relevant to the equilibrium geometry of densely packed solids.</p>
+<details class="deriv" open><summary>Step by step<span>PBEsol</span></summary>
+<ol class="steps">
+<li><b>Expand</b>Keep $\kappa=0.804$ and expand around $s=0$.
+[[1]]</li>
+<li><b>Read the curvature</b>Both curves have the same tangent at zero and the same large-gradient limit. Their second derivatives distinguish them.
+[[2]]</li>
+<li><b>Correlation</b>Keeping the PBE response condition would require
+[[3]]</li>
+</ol></details>
+<p class="aside">PBEsol uses $\beta=0.046$ to also account for jellium surface energies. A plot of $F_x$ alone omits correlation and cannot predict a lattice constant.</p>
+</section>
+
+<section id="pbe0" y="1993–1999" tag="An application of the adiabatic connection" who="A. D. Becke (1993); J. P. Perdew, M. Ernzerhof, K. Burke (1996) · C. Adamo, V. Barone (1999)">
+<h3>Why does PBE0 mix in $\tfrac14$ exact exchange?</h3>
 <p>The adiabatic connection tells us that $E_{xc}=\int_0^1W_\lambda d\lambda$ and that its starting point $W_0=E_x$ can be computed exactly from orbitals. Becke therefore proposed mixing in a fraction of exact exchange. How much to mix can be fitted (the B3LYP way) or argued.</p>
 <details class="deriv" open><summary>Derivation<span>the mixing coefficient of PBE0, three steps</span></summary>
 <ol class="steps">
@@ -373,7 +419,9 @@ It takes the exact value $E_x$ at $\lambda=0$, returns to the semilocal approxim
 [[2]]
 Perdew, Ernzerhof and Burke argued that $n$ should be the lowest order of perturbation theory at which the <a href="#gl">Görling–Levy expansion</a> gives reliable results. For typical molecules that is fourth order (MP4), hence $n=4$ and a mixing coefficient of $1/4$.</li>
 </ol></details>
-<p>To be honest, this is a physical argument, not a theorem: $n=4$ is reasonable for typical molecules and need not be optimal elsewhere. But it truly fits no data point. Becke's earliest version interpolated $W_\lambda$ linearly, which corresponds to $n=2$, half and half.</p>
+<p>The choice $n=4$ is a physical argument for typical molecules. It uses no fit to molecular data and need not be optimal elsewhere. Becke's earliest version interpolated $W_\lambda$ linearly, which corresponds to $n=2$, half and half.</p>
+<p>In 1999 Adamo and Barone studied the PBE0 model built by applying this fraction to <a href="#pbe">PBE</a>. Expanding the expression shows that the exchange terms mix while the entire correlation term remains.</p>
+[[3]]
 </section>
 
 <section id="sigma" y="2021–2024" tag="Rung 5 · Fluctuation–dissipation" who="E. Trushin, A. Thierbach, A. Görling; S. Fauser, A. Förster et al.">
@@ -435,6 +483,49 @@ One can show that $v_{SCE}=\delta V_{ee}^{SCE}/\delta\rho$. It is a potential de
 <p>TPSS (Tao–Perdew–Staroverov–Scuseria, 2003) was the first fully non-empirical meta-GGA. It uses $\tau$ to recognize one-orbital regions, which makes the exchange energy of the hydrogen atom exact and the one-electron correlation energy zero.</p>
 </section>
 
+<section id="hse" y="2003–2006" tag="Screened hybrid" who="J. Heyd, G. E. Scuseria, M. Ernzerhof · A. V. Krukau, O. A. Vydrov, A. F. Izmaylov, G. E. Scuseria">
+<h3>Where does the 25% in HSE06 act?</h3>
+<p><a href="#pbe0">PBE0</a> mixes in Fock exchange at every distance. HSE screens long-range exchange integrals, particularly useful in periodic systems.</p>
+<details class="deriv" open><summary>Step by step<span>HSE06</span></summary>
+<ol class="steps">
+<li><b>Split the kernel</b>Set $r=r_{12}$. The first term is short range (SR), the second long range (LR).
+[[1]]</li>
+<li><b>Replace only short-range exchange</b>HSE06 sets $\omega=0.11\,a_0^{-1}$ and retains full PBE correlation.
+[[2]]</li>
+</ol></details>
+<p class="aside">As $\omega\to0$ we recover PBE0, and as $\omega\to\infty$ we recover PBE. A <a href="#rsx">long-range correction</a> instead reaches full Fock exchange at large separation.</p>
+</section>
+
+<section id="vdw" y="2004–2010" tag="Dispersion" who="M. Dion, H. Rydberg, E. Schröder, D. C. Langreth, B. I. Lundqvist · S. Grimme, J. Antony, S. Ehrlich, H. Krieg">
+<h3>How can distant fragments correlate?</h3>
+<p>For two neutral isotropic atoms without permanent multipoles the leading long-range, nonretarded dispersion attraction is $-C_6/R^6$. A local integral misses this cross term when the densities hardly overlap.</p>
+<details class="deriv" open><summary>Step by step<span>vdW-DF / D3</span></summary>
+<ol class="steps">
+<li><b>vdW-DF</b>Couple two points through a symmetric density-dependent kernel.
+[[1]]</li>
+<li><b>Cross term</b>At the kernel for the total density, insert $\rho_A+\rho_B$. The two equal cross terms cancel the factor $1/2$.
+[[2]]</li>
+<li><b>DFT-D3</b>D3 uses interatomic distances and coordination. In its two-body part below, damping controls the short-range behaviour.
+[[3]]</li>
+</ol></details>
+<p class="aside">Report the nonlocal kernel or D3 damping variant and the accompanying functional. Stacking both can double count dispersion.</p>
+</section>
+
+<section id="b2plyp" y="2006" tag="Double hybrid" who="S. Grimme">
+<h3>Why does B2PLYP need virtual orbitals?</h3>
+<p>Separate exchange and correlation. Grimme’s B2PLYP mixes a Fock term into exchange and a second-order perturbative term into correlation.</p>
+<details class="deriv" open><summary>Step by step<span>B2PLYP</span></summary>
+<ol class="steps">
+<li><b>Self-consistent part</b>Use this exchange–correlation expression to obtain orbitals and orbital energies.
+[[1]]</li>
+<li><b>Second-order correction</b>In canonical spin orbitals, $i,j$ are occupied and $a,b$ virtual. Double bars denote antisymmetrized integrals.
+[[2]]</li>
+<li><b>Combine</b>The coefficients were fitted.
+[[3]]</li>
+</ol></details>
+<p class="aside">Small denominators can destabilize the correction. A rung on <a href="#ladder">Jacob’s ladder</a> describes the inputs and gives no accuracy guarantee in strong correlation.</p>
+</section>
+
 <section id="frac" y="2008" tag="Exact conditions" who="A. J. Cohen, P. Mori-Sánchez, W. Yang">
 <h3>Fractional charge and fractional spin: two systematic errors, characterized exactly</h3>
 <p>Weitao Yang's group extended the idea of <a href="#pplb">PPLB</a> to spin and showed that the two chronic failures of approximate functionals each correspond to one violated exact condition.</p>
@@ -466,6 +557,20 @@ where $\Pi_N(\rho)$ is the set of probability measures on $\mathbb R^{3N}$ all o
 <li><b>The same structure as Lieb's Legendre transform.</b>In <a href="#lieb">Lieb's definition</a> $F_L[\rho]=\sup_v\{E(v)-\int v\rho\}$, drop the kinetic energy. Then $E(v)$ becomes the minimum of a classical energy, $\min_{\mathbf r_1\dots\mathbf r_N}[c+\sum_iv(\mathbf r_i)]$. Put $u=-v$ plus a constant chosen to make that minimum zero: the constraint $\sum u(\mathbf r_i)\le c$ appears by itself and the supremum becomes $\max\int u\rho$. Kantorovich duality is the classical limit of the Lieb functional.</li>
 </ol></details>
 <p><b>What has been proved rigorously.</b>For $N=2$ the Monge solution exists and is unique (Cotar–Friesecke–Klüppelberg). In one dimension, for any $N$, Seidl's explicit solution is indeed optimal (Colombo–De Pascale–Di Marino, 2015). In April 2026, Carvalho Corso (preprint) further characterized the pair interactions for which Seidl's ansatz holds, extended convergence of the Lieb functional to the optimal-transport limit to periodic systems in any dimension, and proved for the first time on the quantum ring and 1D interval that in the strong-correlation limit not only the energy converges to the SCE functional, but the Kohn–Sham potential itself converges to a regular Kantorovich potential. <b>What has not.</b>In three dimensions with $N\ge3$ a solution of Monge form is not guaranteed to exist in general, and the optimal measure may fail to be concentrated on a map. Numerically, direct discretization faces a $3N$-dimensional space. Entropic regularization with Sinkhorn iterations is the main tool today, and the curse of dimensionality remains.</p>
+</section>
+
+<section id="convexity" y="2024" tag="Convexity counterexample" who="S. Di Marino, M. Lewin, L. Nenna">
+<h3>When does an ensemble skip an integer?</h3>
+<p>Fix the potential. Distinguish the energy $E_K$ at exactly $K$ electrons from the minimum ensemble energy $\mathcal E(\nu)$ at mean number $\nu$. They can differ even at an integer.</p>
+<details class="deriv" open><summary>Step by step<span>Lower convex hull</span></summary>
+<ol class="steps">
+<li><b>Allow mixtures</b>Weights form convex combinations of the points $(K,E_K)$ in the plane. Minimization traces their lower convex envelope.
+[[1]]</li>
+<li><b>Test the midpoint</b>Taking $p_2=p_4=1/2$ gives $\nu=3$. The strict inequality on the right rules out minimization in the three-electron sector alone.
+[[2]]</li>
+<li><b>Scope of the example</b>The 2024 paper proves the strict inequality for six well-separated centres with small positive fractional nuclear charges. Here we derive its ensemble consequence. The potential and estimates are in the paper.</li>
+</ol></details>
+<p class="aside">Before applying <a href="#pplb">PPLB</a>, check whether the neighbouring points share a lower edge. This construction alone does not settle the case of integer nuclear charges.</p>
 </section>
 
 <section id="scan" y="2015" tag="Strongly constrained, appropriately normed" who="J. Sun, A. Ruzsinszky, J. P. Perdew">
@@ -630,7 +735,7 @@ The stationarity condition is exactly “the Kohn–Sham density equals the targ
 
 <section id="qma" y="2009" tag="A limit in principle" who="N. Schuch, F. Verstraete">
 <h3>The complexity ceiling: the universal functional is QMA-hard</h3>
-<p>The HK theorem guarantees that the universal functional exists. Schuch and Verstraete proved that it exists but almost certainly cannot be computed, and that this holds for quantum computers too.</p>
+<p>Existence says little about evaluation cost. Schuch and Verstraete study worst-case families including the Hubbard model in local magnetic fields. Here the density notation includes the variables coupled to spin fields.</p>
 <div class="tbl"><table>
 <tr><th>Complexity class</th><th>Meaning (simplified)</th></tr>
 <tr><td class="num">P</td><td>Solvable by a classical computer in polynomial time</td></tr>
@@ -647,7 +752,7 @@ The stationarity condition is exactly “the Kohn–Sham density equals the targ
 <li><b>The ground-state energy becomes convex optimization.</b>$E(v)=\min_\rho\{F[\rho]+\sum_iv_i\rho_i\}$. By <a href="#lieb">Lieb</a>, the ensemble $F$ is convex, and adding a linear term keeps it convex. Minimizing an efficiently computable convex function over a space of polynomial dimension can be done by a classical computer in polynomial time with standard convex-optimization algorithms.</li>
 <li><b>Contradiction.</b>The QMA-hard problem of step 1 could then be solved in classical polynomial time, $\mathrm{QMA}\subseteq\mathrm{P}$. Unless the basic conjectures of complexity theory all collapse, the assumption fails: there is no algorithm for $F[\rho]$ that is efficient for all densities.</li>
 </ol></details>
-<p><b>How to read this result.</b>First, it is generally believed that $\mathrm{BQP}\neq\mathrm{QMA}$, so quantum computers cannot efficiently solve all ground-state problems either, and therefore cannot efficiently deliver the universal functional. Second, this is a worst-case statement. The molecules chemists care about need not be worst cases, and nature itself cannot efficiently prepare those hardest ground states. Third, it explains precisely why the last row of the <a href="#status">status table</a> reads “unsolved”: universal, exact, efficient, pick at most two. Approximate functionals are not a stopgap. They are a necessity.</p>
+<p><b>Scope.</b> This worst-case reduction has a specified precision requirement. Ruling out efficient general classical and quantum algorithms relies on $\mathrm{P}\ne\mathrm{QMA}$ and $\mathrm{BQP}\ne\mathrm{QMA}$ respectively. Both separations remain conjectural. This <a href="#status">limit</a> does not predict the cost for a particular molecule.</p>
 </section>
 
 <section id="qc-papers" y="2020–2026" tag="All verified" who="">
@@ -676,7 +781,7 @@ The stationarity condition is exactly “the Kohn–Sham density equals the targ
 <tr><td>Machine learning</td><td>Compression of expensive data points into a cheap approximation $E_{xc}^{NN}[\rho;\theta]\approx E_{xc}[\rho]$</td><td>Guarantees of extrapolation beyond the training distribution</td></tr>
 </table></div>
 <p>At present, neural-network functionals such as <a href="#ml-skala">Skala</a> are trained mainly on data from classical high-accuracy methods such as CCSD(T), and these are precisely the methods that are unreliable for strongly correlated systems. If fault-tolerant quantum computers can one day supply those data, and the <a href="#constraints">list of exact constraints</a> is used to constrain the form of the network, a new generation of functionals may result. This crossover area is often called quantum machine learning for DFT.</p>
-<p>Its present state should be described accurately: no universal exact functional has been achieved, no general quantum advantage has been established, and the <a href="#qma">QMA theorem</a> shows that the goal “universal and efficient and exact” is itself unreachable. The reachable goal is “accurate enough on the part of density space that matters for chemistry”, and that is an empirical question. The only way to find out is to build it and look.</p>
+<p>A universal exact solution and a general quantum advantage remain unestablished. <a href="#qma">QMA hardness</a> concerns the worst case. Accuracy, cost and scaling can be tested separately on chemically relevant densities.</p>
 </section>
 
 <section id="ml-why" y="Starting point" tag="" who="">
@@ -928,7 +1033,7 @@ A global nonlocal feature (pooling over the whole molecule, for instance) would 
 <li><b>There is no guarantee of extrapolation.</b>The construction in the <a href="#ml-fit">pre-history section</a> shows that finitely many training points are compatible with infinitely many functionals. How a model behaves outside the training distribution is decided jointly by the constraints hard-wired into its architecture and by the implicit preferences of the optimization, and only the former can be proved.</li>
 <li><b>Energy and density may trade off against each other.</b>From Medvedev's warning to the error cancellation observed while fine-tuning Skala, this problem runs through the whole story. A preprint from October–November 2026 (Chen, Truhlar, He) offers a way that needs no self-consistent iterations during training: invert the reference density to obtain orbitals, predict with a single Fock-matrix build the density the functional would reach self-consistently (to first order), and use its difference from the reference density as a penalty term. For functionals that are linear in their parameters the training becomes a convex problem. Refitting the MN15 form on 1,500 reaction energies and 98 coupled-cluster densities yields <b>DCH-D4</b>, which beats MN15 across 19 held-out energy benchmarks while cutting density error across 145 external densities to roughly one twenty-second of MN15's; applying the same constraint to NN-GGA and NN-mGGA models cuts density errors roughly in half. In addition, Maitra (October 2026 preprint) stresses that even as ground-state $E_{xc}$ improves, the adiabatic approximation in time-dependent DFT still drops memory dependence on past densities and the initial state.</li>
 <li><b>There are no labels where correlation is strong.</b>The training data come from methods of the CCSD(T) type, which are unreliable precisely for multireference systems. In that region the model has not learned badly; it has had nothing to learn from. This is the gap that the <a href="#qc-ai">quantum-computing route</a> might fill.</li>
-<li><b>The complexity ceiling does not move when the model gets bigger.</b><a href="#qma">QMA hardness</a> is a statement about the problem itself and has nothing to do with the family of functions used to approximate it. A network that is at once universal, efficient and exact does not exist, any more than a formula with those properties does. What can be hoped for is this: accurate enough on the part of density space that matters for chemistry, and aware of where it is not accurate.</li>
+<li><b>Worst case.</b><a href="#qma">QMA hardness</a> also matters for learning. Counting training, data and evaluation, the usual complexity assumptions rule out an efficiency guarantee at the required precision on all inputs. Performance on specific molecular families is a separate question.</li>
 </ol>
 <p>So the relation between this route and the mathematical routes is a division of labour, not a replacement. Constraints tell the network what to do where there are no data, and data tell the network what values to take where constraints have no say. <a href="#pbe">PBE</a> sits at one end of this spectrum and Skala near the other, and both work from the same <a href="#constraints">list of constraints</a>.</p>
 </section>
@@ -960,7 +1065,7 @@ A global nonlocal feature (pooling over the whole molecule, for instance) would 
 <h3>Mathematical problems that are still open</h3>
 <ul>
 <li><b>The optimal Lieb–Oxford constant.</b>Currently $1.4442\le C_{LO}\le1.58$. It is conjectured to equal the value for the low-density uniform electron gas; compact support of any minimizer for arbitrary finite $N$ was proved in 2026, but existence and the optimal value remain open.</li>
-<li><b>Convexity of $E(N)$.</b>The straight-line condition of <a href="#pplb">PPLB</a> relies on $E(N-1)+E(N+1)\ge2E(N)$. For Coulomb systems this is a famous unproved conjecture, already listed as an open problem in Lieb's 1983 paper.</li>
+<li><b>Which potentials guarantee convexity of $E(N)$?</b>The <a href="#convexity">fractional-charge counterexample</a> separates fixed-number and ensemble energies in <a href="#pplb">PPLB</a>. Which potentials keep every integer on the lower hull?</li>
 <li><b>$v$-representability.</b>Which densities are ground-state densities of some potential? All that is known is that the ensemble $v$-representable densities are dense in $\mathcal I_N$. There is no explicit characterization.</li>
 <li><b>Differentiability.</b>$F_L$ is nowhere differentiable. The $v_{xc}=\delta E_{xc}/\delta\rho$ of the Kohn–Sham equations has to be understood in a regularized sense, and the full rigorous theory is still being developed.</li>
 <li><b>Optimal transport for many electrons in three dimensions.</b>Existence of Monge solutions for $N\ge3$, and efficient numerical algorithms for the SCE functional.</li>
@@ -973,7 +1078,7 @@ A global nonlocal feature (pooling over the whole molecule, for instance) would 
 <section id="audit" y="Appendix" tag="" who="">
 <h3>Notes on citation checking</h3>
 <ul>
-<li>The <code>utm_source</code> tracking parameters have been removed from every link in the original outline. The “References” at the end of each section give clean DOI or arXiv links.</li>
+<li>The local index and export cover DOI and arXiv records. Metadata was checked against Crossref, DOI records or arXiv abstract pages. A preprint and a journal version may both appear. Checking metadata does not verify the conclusions. The following notes describe earlier checks.</li>
 <li>The two journal papers of 2026 (RSX-r²SCAN, <i>J. Chem. Theory Comput.</i>; quantum neural network functionals, <i>Phys. Rev. A</i>) and one preprint (arXiv:2605.29774) are more recent than what common literature databases cover, and each was verified online: the first through its PubMed Central record, the other two through their arXiv pages.</li>
 <li>The history of the Lieb–Oxford constant, the two original optimal-transport papers, Schuch–Verstraete, Baker–Poulin, the 2024 <i>J. Comput. Chem.</i> paper and the Kaplan–Levy–Perdew review were all checked online for title, authors and DOI.</li>
 <li>Volumes, pages and DOIs of the remaining classic papers (1927–2020) come from standard bibliographic records and were not click-verified one by one. A few entries give only journal volume and page without a DOI. That is because I could not confirm the DOI and preferred to leave it out.</li>

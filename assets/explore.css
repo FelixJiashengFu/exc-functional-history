@@ -1,0 +1,293 @@
+.filters,
+.switches,
+.searchbox,
+.cited,
+.reference,
+.result,
+.result > a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.filters {
+  margin: 22px 0 15px;
+}
+.searchbox,
+.filters select,
+.pick {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  height: 46px;
+  border-radius: 7px;
+  padding: 0 14px;
+  font-size: 15px;
+  min-width: 0;
+}
+.searchbox {
+  flex: 1;
+  color: var(--muted);
+}
+.searchbox input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  color: var(--ink);
+  border: 0;
+  outline: none !important;
+  background: transparent;
+}
+.searchbox:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 19%, transparent);
+}
+.searchbox input::placeholder {
+  color: var(--muted);
+}
+.filters select {
+  max-width: 28%;
+}
+.switches {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.switches button,
+.pair-set button {
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.switches button[aria-pressed='true'],
+.pair-set button[aria-pressed='true'] {
+  color: var(--on);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.switches button[aria-pressed='false']:hover,
+.pair-set button:hover:not([aria-pressed='true']) {
+  color: var(--accent);
+  background: var(--subtle);
+}
+.switches button[data-clear] {
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 400;
+}
+#count {
+  font-size: 14px;
+  margin-left: auto;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.results {
+  list-style: none;
+  padding: 0;
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.results li + li {
+  border-top: 1px solid var(--line);
+}
+.result,
+.reference {
+  padding: 0 20px;
+  gap: 14px;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+.result > a {
+  flex: 1;
+  min-width: 0;
+  padding: 16px 0;
+  gap: 18px;
+  text-decoration: none;
+}
+.result-year {
+  color: var(--rc);
+  font: 600 13px/1.5 var(--mono);
+  min-width: 112px;
+  max-width: 112px;
+  flex-shrink: 0;
+}
+.result-text {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 3px;
+  color: var(--ink);
+}
+.result-text b,
+.reference div > a {
+  font-size: 18px;
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.result-text b {
+  min-width: 0;
+}
+.result-text small,
+.reference p {
+  color: var(--muted);
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.result:hover b,
+.reference div > a:hover {
+  color: var(--rc);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.result .number {
+  font: 600 16px var(--display);
+  padding-inline: 6px;
+}
+.empty {
+  text-align: center;
+  padding: 60px 18px;
+}
+.empty h2 {
+  font-size: 24px;
+}
+.empty p {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 8px 0;
+}
+.empty button {
+  margin-top: 12px;
+}
+.reference {
+  align-items: start;
+  padding-block: 20px;
+}
+.reference .result-year {
+  min-width: 50px;
+  padding-top: 4px;
+}
+.reference > div {
+  flex: 1;
+  min-width: 0;
+}
+.reference div > a {
+  color: var(--ink);
+}
+.reference p {
+  white-space: normal;
+  margin-top: 4px;
+}
+.reference code {
+  font-size: 12px;
+}
+.cited {
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.cited a {
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .filters {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .searchbox {
+    flex: 1 1 100%;
+    height: 45px;
+    padding-inline: 10px;
+    font-size: 16px;
+  }
+  .filters select {
+    height: 39px;
+    flex: 1 1 32%;
+    max-width: 100%;
+    font-size: 14px;
+    padding-inline: 8px;
+  }
+  .filters select:first-of-type {
+    flex-basis: 58%;
+  }
+  .switches {
+    gap: 2px;
+  }
+  .switches button,
+  .pair-set button {
+    padding: 7px 9px;
+    font-size: 13px;
+  }
+  #count {
+    font-size: 13px;
+  }
+  .result {
+    padding-inline: 14px;
+    gap: 4px;
+  }
+  .result > a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 5px 10px;
+    align-items: baseline;
+  }
+  .result-year {
+    min-width: 0;
+    max-width: none;
+  }
+  .result-text {
+    grid-area: 2/1/3/-1;
+  }
+  .result-text b,
+  .reference div > a {
+    font-size: 16px;
+  }
+  .result-text small,
+  .reference p {
+    font-size: 13px;
+  }
+  .result .tool,
+  .reference .tool {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+  }
+  .result > a > span:last-child:not(.number) {
+    margin-right: 36px;
+  }
+  .reference {
+    display: block;
+    padding: 14px;
+  }
+  .reference > div {
+    margin-top: 7px;
+  }
+}
+.result-text .match {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 1.55;
+}
+mark {
+  padding-inline: 1px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--gold) 22%, var(--surface));
+  font-weight: 600;
+}
+.result-text small .katex {
+  font-size: 1em;
+  vertical-align: baseline;
+  max-width: none;
+  display: inline;
+  overflow: visible;
+}

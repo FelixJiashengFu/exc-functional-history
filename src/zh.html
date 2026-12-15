@@ -1,13 +1,14 @@
 <section id="setup" y="记号" tag="" who="">
 <h3>哈密顿量、密度和 $E_{xc}$ 的定义</h3>
+<p>如果知道电子在空间中的分布，能否直接算出分子的基态能量？先把能量拆开，看看 $E_{xc}$ 需要补上哪一部分。一个可以手算的检验是<a href="#hydrogen">只放一个电子</a>。</p>
 <p>$N$ 个电子在外势 $v(\mathbf r)$ 中的哈密顿量是</p>
 $$\hat H_v=\hat T+\hat V_{ee}+\hat V,\qquad \hat T=-\frac12\sum_{i=1}^N\nabla_i^2,\quad \hat V_{ee}=\sum_{i<j}\frac{1}{|\mathbf r_i-\mathbf r_j|},\quad \hat V=\sum_{i=1}^N v(\mathbf r_i).$$
-<p>电子密度是波函数对其余坐标积分后的结果：</p>
+<p>把归一化波函数的模平方对其余电子的位置积分，再对所有自旋求和，就得到电子密度。</p>
 $$\rho(\mathbf r)=N\sum_{\sigma_1\cdots\sigma_N}\int|\Psi(\mathbf r\sigma_1,\mathbf r_2\sigma_2,\dots,\mathbf r_N\sigma_N)|^2\,d\mathbf r_2\cdots d\mathbf r_N .$$
 <p>后面会证明存在一个与外势无关的<b>普适泛函</b> $F[\rho]$，使得基态能量 $E_0=\min_\rho\{F[\rho]+\int v\rho\}$。把 $F$ 里我们会算的部分剥掉：</p>
 $$\boxed{E_{xc}[\rho]\;=\;F[\rho]-T_s[\rho]-E_H[\rho]},\qquad E_H[\rho]=\frac12\iint\frac{\rho(\mathbf r)\rho(\mathbf r')}{|\mathbf r-\mathbf r'|}\,d\mathbf r\,d\mathbf r' ,$$
-<p>其中 $T_s[\rho]$ 是具有相同密度的无相互作用体系的动能。所以 $E_{xc}$ 是一个「差额」：它装着交换（泡利原理）、关联（电子互相躲避），外加真实动能与 $T_s$ 的差。它通常只占总能量的百分之几，却决定了化学键能的大部分精度。物理学家把所有不会算的东西扫进一个符号，然后花了一百年研究这个符号。</p>
-<p>常用的派生量：密度参数 $r_s=(3/4\pi\rho)^{1/3}$，费米波矢 $k_F=(3\pi^2\rho)^{1/3}$，约化梯度 $s=|\nabla\rho|/(2k_F\rho)$，自旋极化 $\zeta=(\rho_\uparrow-\rho_\downarrow)/\rho$。全文采用原子单位 $\hbar=m_e=e=4\pi\varepsilon_0=1$，能量单位是 Hartree。</p>
+<p>其中 $T_s[\rho]$ 是具有相同密度的无相互作用体系的动能。所以 $E_{xc}$ 是一个「差额」：它装着交换（泡利原理）、关联（电子互相躲避），外加真实动能与 $T_s$ 的差。计算化学键能时，要把分子能量与分离原子的能量相减。这一项即使只有很小的误差，也可能明显改变相减的结果。</p>
+<p>常用的派生量：密度参数 $r_s=[3/(4\pi\rho)]^{1/3}$，费米波矢 $k_F=(3\pi^2\rho)^{1/3}$，约化梯度 $s=|\nabla\rho|/(2k_F\rho)$，自旋极化 $\zeta=(\rho_\uparrow-\rho_\downarrow)/\rho$。全文采用原子单位 $\hbar=m_e=e=4\pi\varepsilon_0=1$，能量单位是 Hartree。</p>
 </section>
 
 <section id="tf" y="1927" tag="均匀电子气 · 动能" who="L. H. Thomas；E. Fermi（各自独立）">
@@ -43,16 +44,16 @@ $$E_x=-\frac12\sum_{\sigma}\iint\frac{|\gamma_\sigma(\mathbf r,\mathbf r')|^2}{|
 这里用了 $\gamma_\uparrow=\gamma_\downarrow=\gamma/2$。</li>
 <li><b>平面波的密度矩阵。</b>均匀电子气的轨道是平面波 $e^{i\mathbf k\cdot\mathbf r}/\sqrt{V}$，填到 $k_F$。令 $\mathbf s=\mathbf r-\mathbf r'$：
 $$\gamma(s)=2\int_{|\mathbf k|<k_F}\frac{d^3k}{(2\pi)^3}e^{i\mathbf k\cdot\mathbf s}=\frac{1}{4\pi^3}\cdot4\pi\int_0^{k_F}k^2\frac{\sin ks}{ks}\,dk=\frac{1}{\pi^2}\frac{\sin k_Fs-k_Fs\cos k_Fs}{s^3}.$$</li>
-<li><b>用密度改写。</b>令 $x=k_Fs$，并用 $\rho=k_F^3/3\pi^2$：
+<li><b>用密度改写。</b>令 $x=k_Fs$，并用 $\rho=k_F^3/(3\pi^2)$：
 $$\gamma(s)=3\rho\,\frac{\sin x-x\cos x}{x^3}.$$
 $s\to0$ 时括号趋于 $1/3$，于是 $\gamma(0)=\rho$，符合预期。</li>
 <li><b>单位体积的交换能。</b>
 $$e_x=-\frac14\int\frac{\gamma(s)^2}{s}\,d^3s=-\frac{9\rho^2}{4}\cdot\frac{4\pi}{k_F^2}\int_0^\infty\frac{(\sin x-x\cos x)^2}{x^5}\,dx .$$
 这个积分等于 $\tfrac14$。证明：记 $u=\sin x-x\cos x$，则 $u'=x\sin x$。两次分部积分（边界项都为零）给出
 $$\int_0^\infty\frac{u^2}{x^5}dx=\frac12\int_0^\infty\frac{u\sin x}{x^3}dx=\frac14\int_0^\infty\frac{\tfrac12\sin2x-x\cos2x}{x^2}dx=\frac14\Big[-\frac{\sin2x}{2x}\Big]_0^\infty=\frac14 .$$</li>
-<li><b>收尾。</b>于是 $e_x=-\dfrac{9\pi\rho^2}{4k_F^2}$。再用一次 $\rho=k_F^3/3\pi^2$：
+<li><b>收尾。</b>于是 $e_x=-\dfrac{9\pi\rho^2}{4k_F^2}$。再用一次 $\rho=k_F^3/(3\pi^2)$：
 $$e_x=-\frac{3k_F}{4\pi}\rho=-\frac34\Big(\frac3\pi\Big)^{1/3}\rho^{4/3}.$$
-每个电子的交换能 $\varepsilon_x=-3k_F/4\pi=-0.4582/r_s$。</li>
+每个电子的交换能 $\varepsilon_x=-3k_F/(4\pi)=-0.4582/r_s$。</li>
 </ol></details>
 <p class="aside">1951 年 Slater 为了简化 Hartree–Fock，把交换势换成正比于 $\rho^{1/3}$ 的局域势，后来带上可调系数 $\alpha$ 成为 X$\alpha$ 方法。那是一个经验参数，所以它属于另一条路线。但 $\rho^{4/3}$ 这个指数不是经验的：它是库仑相互作用在长度标度变换下的必然结果，后面 <a href="#scaling">1985 年的标度关系</a>会严格证明这一点。</p>
 </section>
@@ -116,6 +117,23 @@ $$E=\sum_i^{occ}\varepsilon_i-E_H[\rho]+E_{xc}[\rho]-\int v_{xc}\rho .$$
 轨道能量之和不是总能量，需要扣掉重复计算的部分。</li>
 </ol></details>
 <p>同一篇论文里 Kohn 和 Sham 就建议用均匀电子气的 $\varepsilon_{xc}$ 逐点近似 $E_{xc}$，即 LDA。他们自己预言这对化学键不会太好用。结果它好用得出乎所有人意料，原因要等十年后的<a href="#ac">绝热连接</a>才说得清。</p>
+</section>
+
+<section id="hydrogen" y="1s" tag="单电子算例" who="">
+<h3>一个电子为什么会有 Hartree 能？</h3>
+<p>取固定点核 $+Z$ 和一个自旋向上的电子。电子对的数目为零，但密度与自身的经典库仑积分大于零。用氢原子和类氢离子的精确基态密度就能算出要抵消的数。</p>
+<details class="deriv" open><summary>逐步推导<span>类氢离子</span></summary>
+<ol class="steps">
+<li><b>归一化</b>把球壳体积计入径向概率密度 $P_Z$。
+$$\rho_Z(r)=\frac{Z^3}{\pi}e^{-2Zr},\quad P_Z(r)=4\pi r^2\rho_Z(r),\quad \int_0^\infty P_Z(r)\,dr=1.$$</li>
+<li><b>先做角积分</b>球壳间的平均库仑核是 $1/\max(r,t)$。由对称性只取 $t<r$，正好消去因子 $1/2$。
+$$E_H=\int_0^\infty\frac{P_Z(r)}r\left[1-e^{-2Zr}(1+2Zr+2Z^2r^2)\right]dr=\frac{5Z}{16}.$$</li>
+<li><b>精确抵消</b>令 $V_{ee}=0$，由<a href="#sic">单电子条件</a>得
+$$E_x=-E_H=-5Z/16,\quad E_c=0,\quad E_{xc}=E_x.$$</li>
+<li><b>只近似交换</b>用<a href="#scaling">自旋标度</a>和 <a href="#dirac">Dirac 公式</a>。积分用 $\int_0^\infty r^2e^{-ar}dr=2/a^3$。
+$$E_x^{\rm LSDA}=-2^{1/3}C_x\int \rho_Z^{4/3}\,d^3r=-2^{1/3}C_x\frac{27Z}{64\pi^{1/3}}.$$</li>
+</ol></details>
+<p class="aside">$Z=1$ 时，$E_H+E_x^{\rm LSDA}\approx0.0445$ Hartree。这个残差只检验精确密度上的交换项，未计近似关联和密度松弛。</p>
 </section>
 
 <section id="ac" y="1974–1976" tag="精确积分表达式" who="Harris 与 Jones；Langreth 与 Perdew；Gunnarsson 与 Lundqvist">
@@ -214,17 +232,30 @@ $$E_{xc}^{SIC}=E_{xc}^{approx}[\rho_\uparrow,\rho_\downarrow]-\sum_{i\sigma}\Big
 <p>它对单电子体系精确，但依赖于轨道的选取，不再是密度的显式泛函。同一篇论文还给出了 LDA 关联能的 PZ81 参数化。</p>
 </section>
 
+<section id="b3lyp" y="1993–1994" tag="经验杂化" who="A. D. Becke · P. J. Stephens, F. J. Devlin, C. F. Chabalowski, M. J. Frisch">
+<h3>拆开 B3LYP 的三个系数</h3>
+<p>Becke 在 1993 年提出三参数杂化形式。Stephens 等在 1994 年使用 LYP 关联并保留这组系数。可以从均匀电子气的局域近似开始，逐项替换。</p>
+<details class="deriv" open><summary>逐步推导<span>B3LYP</span></summary>
+<ol class="steps">
+<li><b>交换</b>用 20% 的 Fock 交换替代局域交换，再加 72% 的 B88 梯度修正。
+$$E_x=0.80E_x^{\rm LSDA}+0.20E_x^{\rm Fock}+0.72\underbrace{(E_x^{\rm B88}-E_x^{\rm LSDA})}_{\Delta E_x^{\rm B88}}.$$</li>
+<li><b>关联</b>LYP 的权重是 81%，其余由局域 VWN 关联补足。
+$$E_c=0.19E_c^{\rm VWN}+0.81E_c^{\rm LYP},\qquad E_{xc}=E_x+E_c.$$</li>
+</ol></details>
+<p class="aside">复现实验时记下软件采用的 VWN 版本。VWN3 与 VWN5 会改变结果。对照 <a href="#pbe0">PBE0 的 25%</a>，两者确定交换比例的依据不同。</p>
+</section>
+
 <section id="pplb" y="1982" tag="精确条件" who="J. P. Perdew, R. G. Parr, M. Levy, J. L. Balduz">
 <h3>分数电子数与导数不连续性（PPLB）</h3>
 <p>把两个原子拉开到无穷远，每个原子上平均可以有非整数个电子。精确泛函对这种情况必须给出什么？</p>
-<div class="thm"><b>定理</b>　对 $N=M+\omega$（$M$ 为整数，$0\le\omega\le1$），精确基态能量是相邻整数点之间的直线：
+<div class="thm"><b>条件</b>　若整数能量序列凸，则对整数 $M$ 和 $0\le\omega\le1$，平均电子数 $N=M+\omega$ 的系综能量为
 $$E(M+\omega)=(1-\omega)E(M)+\omega E(M+1).$$
 因此 $\mu=\partial E/\partial N$ 在整数处跳变：左侧等于 $-I$，右侧等于 $-A$。交换相关势随之整体跳一个常数 $\Delta_{xc}$，真实能隙满足
 $$I-A=\varepsilon_{LUMO}-\varepsilon_{HOMO}+\Delta_{xc}.$$</div>
 <details class="deriv" open><summary>推导<span>四步</span></summary>
 <ol class="steps">
 <li><b>分数电子数只能是系综。</b>开放体系的态是不同粒子数纯态的统计混合 $\hat\Gamma=\sum_Kp_K|\Psi_K\rangle\langle\Psi_K|$，要求 $\sum_Kp_KK=M+\omega$，能量为 $\sum_Kp_KE(K)$。</li>
-<li><b>凸性决定最优混合。</b>若整数点上的 $E(K)$ 是凸的，即 $E(K-1)+E(K+1)\ge2E(K)$，那么能量最低的混合只用到相邻的两个整数 $M$ 和 $M+1$，权重为 $1-\omega$ 和 $\omega$，这就给出了分段直线。凸性等价于 $I_K\ge A_K$。对库仑体系它被所有已知实验和计算支持，但至今没有一般性证明。</li>
+<li><b>先检查凸性。</b>若对所有相关的 $K$ 有 $E(K-1)+E(K+1)\ge2E(K)$，选 $M$ 和 $M+1$ 的权重为 $1-\omega$ 和 $\omega$ 就能达到最低能量。一般情形需要取<a href="#convexity">下凸包</a>。</li>
 <li><b>斜率。</b>在 $M-1<N<M$ 上斜率是 $E(M)-E(M-1)=-I$，在 $M<N<M+1$ 上是 $E(M+1)-E(M)=-A$。由 Kohn–Sham 的欧拉方程还能得到一个精确结论：最高占据轨道能 $\varepsilon_{HOMO}=-I$。</li>
 <li><b>拆出 $\Delta_{xc}$。</b>欧拉方程 $\mu=\delta T_s/\delta\rho+v+v_H+v_{xc}$ 在整数两侧相减。$v$ 和 $v_H$ 连续；无相互作用动能项跳 $\varepsilon_{LUMO}-\varepsilon_{HOMO}$；总跳变是 $I-A$。差额只能由 $v_{xc}$ 承担：
 $$\Delta_{xc}=v_{xc}^+(\mathbf r)-v_{xc}^-(\mathbf r)=(I-A)-(\varepsilon_{LUMO}-\varepsilon_{HOMO}).$$</li>
@@ -313,7 +344,7 @@ $$E_c[\rho_\gamma]=E_c^{(2)}[\rho]+\frac1\gamma E_c^{(3)}[\rho]+\frac{1}{\gamma^
 </section>
 
 <section id="constraints" y="汇总" tag="已证明的性质" who="">
-<h3>精确约束清单：精确泛函的「体检表」</h3>
+<h3>交换相关泛函的精确约束清单</h3>
 <p>到 1990 年代中期，关于那个谁也写不出来的精确泛函，人们已经确切知道下面这些事。每一条都是定理，前面各节给出了其中大部分的证明。</p>
 <div class="tbl"><table>
 <tr><th>约束</th><th>内容</th><th>出处</th></tr>
@@ -327,7 +358,7 @@ $$E_c[\rho_\gamma]=E_c^{(2)}[\rho]+\frac1\gamma E_c^{(3)}[\rho]+\frac{1}{\gamma^
 <tr><td>Lieb–Oxford 下界</td><td>$E_{xc}\ge-C_{LO}\int\rho^{4/3}$</td><td><a href="#lo">Lieb–Oxford</a></td></tr>
 <tr><td>单电子条件</td><td>$E_x[\rho_1]=-E_H[\rho_1]$，$E_c[\rho_1]=0$</td><td><a href="#sic">Perdew–Zunger</a></td></tr>
 <tr><td>渐近行为</td><td>有限体系远处 $v_{xc}(\mathbf r)\to-1/r$</td><td>Levy–Perdew–Sahni 等</td></tr>
-<tr><td>分数电荷</td><td>$E(N)$ 在整数之间为直线</td><td><a href="#pplb">PPLB</a></td></tr>
+<tr><td>分数电荷</td><td>系综能量沿下凸包分段线性</td><td><a href="#pplb">PPLB</a></td></tr>
 <tr><td>分数自旋</td><td>简并自旋态的系综能量为常数</td><td><a href="#frac">Cohen–Mori-Sánchez–Yang</a></td></tr>
 <tr><td>强关联极限</td><td>$E_{xc}[\rho_\gamma]\to\gamma W_\infty[\rho]$（$\gamma\to0$）</td><td><a href="#sce">SCE</a></td></tr>
 <tr><td>尺寸一致性</td><td>相距无穷远的两个子体系能量相加</td><td>定义</td></tr>
@@ -336,7 +367,7 @@ $$E_c[\rho_\gamma]=E_c^{(2)}[\rho]+\frac1\gamma E_c^{(3)}[\rho]+\frac{1}{\gamma^
 </section>
 
 <section id="pbe" y="1996" tag="非经验梯度近似" who="J. P. Perdew, K. Burke, M. Ernzerhof">
-<h3>PBE：从约束里解出来的 GGA</h3>
+<h3>PBE 如何用精确约束确定参数？</h3>
 <p>论文标题是《Generalized Gradient Approximation Made Simple》。它的全部参数要么是基本常数，要么由精确约束定出，没有一个来自对分子数据的拟合。下面把每个参数是怎么「解」出来的写清楚。</p>
 <div class="thm"><b>形式</b>
 $$E_x^{PBE}=\int\rho\,\varepsilon_x^{unif}(\rho)\,F_x(s)\,d\mathbf r,\qquad F_x(s)=1+\kappa-\frac{\kappa}{1+\mu s^2/\kappa},$$
@@ -351,7 +382,7 @@ $$H\to\gamma\phi^3\ln\Big(1+\frac{\beta}{\gamma A}\Big)=\gamma\phi^3\ln\exp\Big(
 关联能被完全关掉。$A$ 的那个古怪形式就是为了让这个极限精确成立而反解出来的。</li>
 <li><b>关联，高密度标度。</b>均匀压缩 $\rho\to\rho_\lambda$ 时 $r_s\to r_s/\lambda$，$t\to\lambda^{1/2}t$。LDA 的 $\varepsilon_c^{unif}\to\gamma\phi^3\ln r_s$ 会对数发散，违反<a href="#gl">高密度极限有限</a>这条约束。而此时 $A\propto r_s$，$At^2$ 不变，$H\approx\gamma\phi^3\ln t^2+\cdots$ 贡献 $+\gamma\phi^3\ln\lambda$，与 LDA 的 $-\gamma\phi^3\ln\lambda$ 正好相消。这要求对数前的系数必须是 $\gamma=(1-\ln2)/\pi^2$，即 <a href="#ldac">Gell-Mann–Brueckner</a> 的系数。</li>
 <li><b>交换，标度与自旋。</b>$s\propto|\nabla\rho|/\rho^{4/3}$ 在均匀缩放下不变，所以 $\rho\,\varepsilon_x^{unif}F_x(s)$ 自动满足 $E_x[\rho_\gamma]=\gamma E_x[\rho]$。自旋极化情形由自旋标度关系生成。$F_x(0)=1$ 保证均匀电子气极限。</li>
-<li><b>交换，定 $\mu$。</b>LDA 对均匀电子气的线性响应描述得很好，PBE 要求保留这一点，即 $s\to0$ 时交换与关联的梯度修正相互抵消：$\varepsilon_x^{unif}\mu s^2+\beta t^2=0$（取 $\zeta=0$）。用 $\varepsilon_x^{unif}=-3k_F/4\pi$ 和 $t^2/s^2=k_F^2/k_s^2=\pi k_F/4$：
+<li><b>交换，定 $\mu$。</b>LDA 对均匀电子气的线性响应描述得很好，PBE 要求保留这一点，即 $s\to0$ 时交换与关联的梯度修正相互抵消：$\varepsilon_x^{unif}\mu s^2+\beta t^2=0$（取 $\zeta=0$）。用 $\varepsilon_x^{unif}=-3k_F/(4\pi)$ 和 $t^2/s^2=k_F^2/k_s^2=\pi k_F/4$：
 $$-\frac{3k_F}{4\pi}\mu+\beta\frac{\pi k_F}{4}=0\ \Longrightarrow\ \mu=\frac{\pi^2}{3}\beta=0.21951 .$$</li>
 <li><b>交换，定 $\kappa$。</b>$F_x$ 单调增到 $1+\kappa$。要让 <a href="#lo">Lieb–Oxford 下界</a>对任意密度都成立，一个充分条件是逐点成立。最危险的是完全自旋极化的情形，由自旋标度 $E_x[\rho,0]=\frac12E_x[2\rho]=-2^{1/3}C_x\int\rho^{4/3}F_x$。要求它不低于 $-1.679\int\rho^{4/3}$：
 $$F_x\le\frac{1.679}{2^{1/3}\times0.7386}=1.804\ \Longrightarrow\ \kappa=0.804 .$$</li>
@@ -360,8 +391,23 @@ $$F_x\le\frac{1.679}{2^{1/3}\times0.7386}=1.804\ \Longrightarrow\ \kappa=0.804 .
 <p>PBE 之前，Langreth–Mehl（1983）、Perdew–Wang（1986、1991）已经在实空间截断梯度展开的空穴，使之重新满足求和规则，这是 GGA 的起源。同期 Becke 的 B88 交换和 Lee–Yang–Parr 的 LYP 关联含有拟合参数，属于经验路线，化学界至今常用。用数据定参数这条路后来长成了<a href="#ml-fit">机器学习泛函</a>，本页另有一条路线讲它。</p>
 </section>
 
-<section id="pbe0" y="1993–1996" tag="绝热连接的应用" who="A. D. Becke（1993）；J. P. Perdew, M. Ernzerhof, K. Burke（1996）">
-<h3>杂化泛函的 $\tfrac14$ 是怎么论证的</h3>
+<section id="pbesol" y="2008" tag="固体与表面" who="J. P. Perdew, A. Ruzsinszky, G. I. Csonka, O. A. Vydrov, G. E. Scuseria, L. A. Constantin, X. Zhou, K. Burke">
+<h3>PBEsol 如何改变小梯度极限？</h3>
+<p><a href="#pbe">PBE</a> 让交换与关联的二阶梯度修正相消。PBEsol 优先恢复缓变密度的交换梯度展开，这一选择与致密固体的平衡几何密切相关。</p>
+<details class="deriv" open><summary>逐步推导<span>PBEsol</span></summary>
+<ol class="steps">
+<li><b>展开</b>固定 $\kappa=0.804$，在 $s=0$ 附近展开分母。
+$$F_x=1+\kappa-\frac{\kappa}{1+\mu s^2/\kappa}=1+\mu s^2-\frac{\mu^2}{\kappa}s^4+O(s^6).$$</li>
+<li><b>看曲率</b>两条曲线在原点相切，在大梯度处趋于同一个上限。二阶导数能区分它们。
+$$F_x''(0)=2\mu,\quad \mu_{\rm PBE}\simeq0.21951,\quad\mu_{\rm PBEsol}=10/81.$$</li>
+<li><b>关联项</b>若保留 PBE 的线性响应条件，所需的 $\beta$ 为
+$$\beta=3\mu/\pi^2\simeq0.03753.$$</li>
+</ol></details>
+<p class="aside">实际 PBEsol 取 $\beta=0.046$，兼顾电子气表面能。只画 $F_x$ 看不到关联项，也无法直接读出晶格常数。</p>
+</section>
+
+<section id="pbe0" y="1993–1999" tag="绝热连接的应用" who="A. D. Becke（1993）；J. P. Perdew, M. Ernzerhof, K. Burke（1996） · C. Adamo, V. Barone (1999)">
+<h3>PBE0 为什么混入 $\tfrac14$ 的精确交换？</h3>
 <p>绝热连接告诉我们 $E_{xc}=\int_0^1W_\lambda d\lambda$，且起点 $W_0=E_x$ 是可以用轨道精确计算的。Becke 由此提出把一部分精确交换混进来。混多少可以拟合（B3LYP 的做法），也可以论证。</p>
 <details class="deriv" open><summary>推导<span>PBE0 的混合系数，三步</span></summary>
 <ol class="steps">
@@ -374,6 +420,8 @@ $$E_{xc}^{hyb}=E_{xc}^{DFA}+\frac1n\big(E_x-E_x^{DFA}\big).$$
 Perdew、Ernzerhof、Burke 论证 $n$ 应取为使 <a href="#gl">Görling–Levy 展开</a>给出可靠结果的最低微扰阶数，对典型分子是四阶（MP4），于是 $n=4$，混合系数 $1/4$。</li>
 </ol></details>
 <p>诚实地说，这是一个物理论证，不是定理：$n=4$ 对「典型」分子合理，对别的体系未必最优。但它确实一个数据点都没拟合。Becke 最早的版本取 $W_\lambda$ 的线性插值，对应 $n=2$，即一半对一半。</p>
+<p>1999 年，Adamo 和 Barone 系统研究了将这一比例用于 <a href="#pbe">PBE</a> 的 PBE0 模型。展开括号可以看清，关联项全部保留，混合只发生在交换部分。</p>
+$$E_{xc}^{\rm PBE0}=\tfrac14 E_x^{\rm Fock}+\tfrac34 E_x^{\rm PBE}+E_c^{\rm PBE}.$$
 </section>
 
 <section id="sigma" y="2021–2024" tag="第五级 · 涨落－耗散" who="E. Trushin, A. Thierbach, A. Görling；S. Fauser, A. Förster 等">
@@ -435,6 +483,49 @@ $$W_\infty[\rho]\approx-\frac{9}{10}\Big(\frac{4\pi}{3}\Big)^{1/3}\int\rho^{4/3}
 <p>2003 年的 TPSS（Tao–Perdew–Staroverov–Scuseria）是第一个完全非经验的 meta-GGA，它利用 $\tau$ 识别单轨道区域，让氢原子的交换能精确、单电子关联能为零。</p>
 </section>
 
+<section id="hse" y="2003–2006" tag="屏蔽杂化" who="J. Heyd, G. E. Scuseria, M. Ernzerhof · A. V. Krukau, O. A. Vydrov, A. F. Izmaylov, G. E. Scuseria">
+<h3>HSE06 的 25% 在哪里？</h3>
+<p><a href="#pbe0">PBE0</a> 在所有距离上混入 Fock 交换。HSE 用屏蔽核压低远距离交换积分，在周期体系中尤其有用。</p>
+<details class="deriv" open><summary>逐步推导<span>HSE06</span></summary>
+<ol class="steps">
+<li><b>分解库仑核</b>令 $r=r_{12}$。第一项是短程（SR），第二项是长程（LR）。
+$$\frac1r=\frac{\operatorname{erfc}(\omega r)}r+\frac{\operatorname{erf}(\omega r)}r.$$</li>
+<li><b>只替换短程交换</b>HSE06 取 $\omega=0.11\,a_0^{-1}$，保留完整的 PBE 关联。
+$$E_{xc}^{\rm HSE}=E_{xc}^{\rm PBE}+\tfrac14\left[E_x^{\rm Fock,SR}(\omega)-E_x^{\rm PBE,SR}(\omega)\right].$$</li>
+</ol></details>
+<p class="aside">$\omega\to0$ 回到 PBE0，$\omega\to\infty$ 回到 PBE。<a href="#rsx">长程修正</a>则在远距离引入完整的 Fock 交换。</p>
+</section>
+
+<section id="vdw" y="2004–2010" tag="色散" who="M. Dion, H. Rydberg, E. Schröder, D. C. Langreth, B. I. Lundqvist · S. Grimme, J. Antony, S. Ehrlich, H. Krieg">
+<h3>相隔很远的片段如何关联？</h3>
+<p>两个中性、各向同性、无永久多极矩的原子在非迟滞区的远距离色散吸引，首项为 $-C_6/R^6$。密度几乎不重叠时，局域积分很难留下这样的交叉项。</p>
+<details class="deriv" open><summary>逐步推导<span>vdW-DF / D3</span></summary>
+<ol class="steps">
+<li><b>vdW-DF</b>用依赖密度的对称核耦合两个空间点。
+$$E_c^{\rm nl}=\frac12\iint \rho(\mathbf r)\Phi[\rho](\mathbf r,\mathbf r^\prime)\rho(\mathbf r^\prime)\,d^3r\,d^3r^\prime.$$</li>
+<li><b>交叉项</b>固定总密度对应的核，代入 $\rho_A+\rho_B$。两个相等的跨片段项消去 $1/2$。
+$$E_{\rm cross}=\iint\rho_A(\mathbf r)\Phi[\rho_A+\rho_B](\mathbf r,\mathbf r^\prime)\rho_B(\mathbf r^\prime)\,d^3r\,d^3r^\prime.$$</li>
+<li><b>DFT-D3</b>D3 从原子对距离和配位环境出发。这里列出二体部分，阻尼函数控制短程行为。
+$$E_{\rm disp}^{(2)}=-\sum_{A<B}\sum_{n=6,8}s_n\frac{C_n^{AB}}{R_{AB}^n}f_{{\rm damp},n}(R_{AB}).$$</li>
+</ol></details>
+<p class="aside">写计算方法时注明非局域核或 D3 的阻尼版本以及所配泛函。直接叠加两种处理可能重复计入色散。</p>
+</section>
+
+<section id="b2plyp" y="2006" tag="双杂化" who="S. Grimme">
+<h3>B2PLYP 为什么需要虚轨道？</h3>
+<p>把交换和关联分开看。Grimme 的 B2PLYP 同时在交换里引入 Fock 项，在关联里引入二阶微扰项。</p>
+<details class="deriv" open><summary>逐步推导<span>B2PLYP</span></summary>
+<ol class="steps">
+<li><b>自洽部分</b>先用下式作为交换关联部分求轨道与轨道能。
+$$E_{xc}^{\rm SCF}=0.53E_x^{\rm Fock}+0.47E_x^{\rm B88}+0.73E_c^{\rm LYP}.$$</li>
+<li><b>二阶校正</b>用正则自旋轨道，$i,j$ 已占据，$a,b$ 未占据，双竖线表示反对称化积分。
+$$E_c^{\rm PT2}=\frac14\sum_{ijab}\frac{\lvert\langle ij\Vert ab\rangle\rvert^2}{\varepsilon_i+\varepsilon_j-\varepsilon_a-\varepsilon_b}.$$</li>
+<li><b>合并</b>系数取自拟合。
+$$E_{xc}^{\rm B2PLYP}=E_{xc}^{\rm SCF}+0.27E_c^{\rm PT2}.$$</li>
+</ol></details>
+<p class="aside">当能量分母接近零，二阶校正可能失控。<a href="#ladder">天梯</a>上的位置说明需要哪些输入，无法保证强关联时的精度。</p>
+</section>
+
 <section id="frac" y="2008" tag="精确条件" who="A. J. Cohen, P. Mori-Sánchez, W. Yang">
 <h3>分数电荷与分数自旋：两类系统误差的精确刻画</h3>
 <p>杨伟涛课题组把 <a href="#pplb">PPLB</a> 的想法推到自旋上，并指出近似泛函的两大顽疾各自对应一条被违反的精确条件。</p>
@@ -466,6 +557,20 @@ $$\lim_{\hbar\to0}F_{LL}^{\hbar}[\rho]=V_{ee}^{SCE}[\rho].$$</li>
 <li><b>和 Lieb 的 Legendre 变换是同一个结构。</b>在 <a href="#lieb">Lieb 的定义</a> $F_L[\rho]=\sup_v\{E(v)-\int v\rho\}$ 中丢掉动能，$E(v)$ 变成经典能量的极小值 $\min_{\mathbf r_1\dots\mathbf r_N}[c+\sum_iv(\mathbf r_i)]$。令 $u=-v$ 加一个常数使该极小值为零，约束 $\sum u(\mathbf r_i)\le c$ 自动出现，上确界变成 $\max\int u\rho$。Kantorovich 对偶就是 Lieb 泛函的经典极限。</li>
 </ol></details>
 <p><b>已经严格证明的。</b>$N=2$ 时 Monge 解存在且唯一（Cotar–Friesecke–Klüppelberg）。一维任意 $N$ 时 Seidl 的显式解确实最优（Colombo–De Pascale–Di Marino, 2015）。2026 年 4 月，Carvalho Corso（预印本）进一步刻画了使 Seidl 猜想成立的对相互作用类别，将 Lieb 泛函向最优传输极限的收敛推广到任意维周期体系，并首次在量子环与一维区间上严格证明：强关联极限下不仅能量收敛到 SCE 泛函，连 Kohn–Sham 势本身也收敛到正则的 Kantorovich 势。<b>没有的。</b>三维 $N\ge3$ 时 Monge 形式的解一般不保证存在，最优测度可能不集中在映射上。数值上，直接离散化面对的是 $3N$ 维空间，熵正则化加 Sinkhorn 迭代是目前的主要工具，维数灾难仍在。</p>
+</section>
+
+<section id="convexity" y="2024" tag="凸性反例" who="S. Di Marino, M. Lewin, L. Nenna">
+<h3>系综为什么会跳过一个整数？</h3>
+<p>固定外势，区分恰有 $K$ 个电子的能量 $E_K$ 和平均电子数为 $\nu$ 的最低系综能量 $\mathcal E(\nu)$。两者即使在整数处也可能不同。</p>
+<details class="deriv" open><summary>逐步推导<span>能量下凸包</span></summary>
+<ol class="steps">
+<li><b>允许混合</b>权重给出平面上各点 $(K,E_K)$ 的凸组合。取最低值就得到下凸包的下边界。
+$$\mathcal E(\nu)=\inf_{p_K\ge0}\left\{\sum_Kp_KE_K:\ \sum_Kp_K=1,\ \sum_KKp_K=\nu\right\}.$$</li>
+<li><b>检验中点</b>取 $p_2=p_4=1/2$ 就有 $\nu=3$。若下式右边的严格不等式成立，纯三电子扇区就不可能给出极小值。
+$$\mathcal E(3)\le (E_2+E_4)/2<E_3.$$</li>
+<li><b>反例的范围</b>2024 年的论文用六个相距很远、核电荷为小正分数的中心证明了严格不等式。这里只推导反例的系综后果，具体势和估计见原论文。</li>
+</ol></details>
+<p class="aside">读 <a href="#pplb">PPLB</a> 时先检查相邻两点是否在同一条下边上。上述构造本身不能裁定整数核电荷的情形。</p>
 </section>
 
 <section id="scan" y="2015" tag="强约束且适当归一" who="J. Sun, A. Ruzsinszky, J. P. Perdew">
@@ -630,7 +735,7 @@ $$v_s(\mathbf r)=\varepsilon+\frac{\nabla^2\sqrt{\rho(\mathbf r)}}{2\sqrt{\rho(\
 
 <section id="qma" y="2009" tag="原则性限制" who="N. Schuch, F. Verstraete">
 <h3>复杂度的天花板：普适泛函是 QMA 困难的</h3>
-<p>HK 定理保证普适泛函存在。Schuch 和 Verstraete 证明：它存在，但几乎肯定算不动，而且这一点对量子计算机同样成立。</p>
+<p>存在性没有说明求值需要多少计算。Schuch 和 Verstraete 研究的是最坏情形，包括局域外磁场下的 Hubbard 模型。这里的密度记号也包含与自旋外场共轭的信息。</p>
 <div class="tbl"><table>
 <tr><th>复杂度类</th><th>含义（简化）</th></tr>
 <tr><td class="num">P</td><td>经典计算机可在多项式时间内求解</td></tr>
@@ -647,7 +752,7 @@ $$v_s(\mathbf r)=\varepsilon+\frac{\nabla^2\sqrt{\rho(\mathbf r)}}{2\sqrt{\rho(\
 <li><b>基态能量变成凸优化。</b>$E(v)=\min_\rho\{F[\rho]+\sum_iv_i\rho_i\}$。由 <a href="#lieb">Lieb</a>，系综意义下的 $F$ 是凸函数，加上线性项仍然凸。在多项式维数的空间里极小化一个可高效求值的凸函数，经典计算机用标准的凸优化算法在多项式时间内就能完成。</li>
 <li><b>矛盾。</b>于是第 1 步的 QMA 困难问题可以在经典多项式时间内解决，$\mathrm{QMA}\subseteq\mathrm{P}$。除非复杂度理论的基本猜想全部崩塌，否则假设不成立：不存在对所有密度都高效的 $F[\rho]$ 算法。</li>
 </ol></details>
-<p><b>怎么读这个结果。</b>第一，一般认为 $\mathrm{BQP}\neq\mathrm{QMA}$，所以量子计算机也不能高效求解所有基态问题，自然也不能高效给出普适泛函。第二，这是最坏情况的结论。化学家关心的分子未必是最坏情况，自然界自己也没法高效制备那些最难的基态。第三，它精确地解释了<a href="#status">进度表</a>最后一行为什么是「尚未解决」：通用、精确、高效，三者不可兼得。近似泛函不是权宜之计，是必然。</p>
+<p><b>结论的边界。</b>这是带精度要求的最坏情形归约。把经典和量子算法的普遍高效求解分别排除，需要假设 $\mathrm{P}\ne\mathrm{QMA}$ 和 $\mathrm{BQP}\ne\mathrm{QMA}$。这些分离尚未证明。<a href="#status">进度表</a>里的限制并不预言某个分子会多难算。</p>
 </section>
 
 <section id="qc-papers" y="2020–2026" tag="均已核实" who="">
@@ -676,7 +781,7 @@ $$v_s(\mathbf r)=\varepsilon+\frac{\nabla^2\sqrt{\rho(\mathbf r)}}{2\sqrt{\rho(\
 <tr><td>机器学习</td><td>把昂贵的数据点压缩成廉价的近似 $E_{xc}^{NN}[\rho;\theta]\approx E_{xc}[\rho]$</td><td>外推到训练分布之外的保证</td></tr>
 </table></div>
 <p>目前像 <a href="#ml-skala">Skala</a> 这样的神经网络泛函主要用 CCSD(T) 等经典高精度方法产生的数据训练，这些方法恰好在强关联体系上不可靠。如果容错量子计算机将来能补上这块数据，再用<a href="#constraints">精确约束清单</a>约束网络的形式，就可能得到新一代泛函。这个交叉方向常被称为面向 DFT 的量子机器学习。</p>
-<p>它现在的状态要说准确：没有实现通用精确泛函，没有确立普遍的量子优势，<a href="#qma">QMA 定理</a>也说明「通用且高效且精确」这个目标本身不可达。可达的目标是「在化学上重要的那部分密度空间里足够准」，而这是一个经验问题，只能做出来看。</p>
+<p>目前还没有通用精确解或普遍量子优势。<a href="#qma">QMA 困难性</a>涉及最坏情形。对化学上重要的密度，可以分别检验精度、成本和可扩展性。</p>
 </section>
 
 <section id="ml-why" y="出发点" tag="" who="">
@@ -928,7 +1033,7 @@ $$E_{xc}[\rho_A+\rho_B]=\int_{\Omega_A}e_\theta(\mathbf r;\rho_A)\,d\mathbf r+\i
 <li><b>没有外推保证。</b><a href="#ml-fit">前史一节</a>的构造说明，有限个训练点与无穷多个泛函相容。模型在训练分布之外的行为，由结构里写死的约束和优化过程的隐式偏好共同决定，其中只有前者是可以证明的。</li>
 <li><b>能量与密度可能此消彼长。</b>从 Medvedev 的警告，到 Skala 微调时观察到的误差抵消，这个问题贯穿始终。2026 年 10–11 月的一篇预印本（Chen、Truhlar、He）给出了一个不需要在训练中做自洽迭代的办法：从参考密度反演出轨道，用一次 Fock 矩阵构造预测泛函自洽后会得到的密度（一阶近似），把它与参考密度的差作为惩罚项。对参数线性的泛函，训练变成凸问题。作者据此用 1500 个反应能和 98 个耦合簇密度重新拟合 MN15 形式得到 <b>DCH-D4</b>，在 19 个留出能量集上表现优于 MN15，在 145 个外部密度上误差降为 MN15 的二十二分之一；同样用于训练 NN-GGA/NN-mGGA 时也把密度误差大约减半。此外，Maitra（2026 年 10 月预印本）也提醒：即便基态 $E_{xc}$ 不断改进，含时 DFT 的绝热近似仍然丢掉了对历史密度与初态的记忆依赖。</li>
 <li><b>强关联处没有标签。</b>训练数据来自 CCSD(T) 一类方法，它们恰好在多参考体系上不可靠。模型在那里不是学得不好，而是没有东西可学。这是<a href="#qc-ai">量子计算路线</a>可能补上的缺口。</li>
-<li><b>复杂度的上限不因模型变大而移动。</b><a href="#qma">QMA 困难性</a>是对问题本身的陈述，与用什么函数族去逼近无关。一个既通用又高效又精确的网络，和一个这样的公式一样不存在。可以期待的是：在化学上重要的那部分密度空间里足够准，并且知道自己在哪里不准。</li>
+<li><b>最坏情形。</b><a href="#qma">QMA 困难性</a>也约束学习算法。若把训练、数据和求值的成本都算入，常用的复杂度假设排除了在所有输入上高效达到指定精度的保证。这并不限制特定分子族上的表现。</li>
 </ol>
 <p>所以这条路线和数学路线的关系是分工，不是替代。约束告诉网络在没有数据的地方该怎么做，数据告诉网络在约束管不到的地方该取什么值。<a href="#pbe">PBE</a> 在这个光谱的一端，Skala 靠近另一端，两者用的是同一张<a href="#constraints">约束清单</a>。</p>
 </section>
@@ -960,7 +1065,7 @@ $$E_{xc}[\rho_A+\rho_B]=\int_{\Omega_A}e_\theta(\mathbf r;\rho_A)\,d\mathbf r+\i
 <h3>还开着口的数学问题</h3>
 <ul>
 <li><b>Lieb–Oxford 最优常数。</b>目前 $1.4442\le C_{LO}\le1.58$。猜想它等于低密度均匀电子气的值；2026 年已证明任意有限 $N$ 的极小化子（若存在）必为紧支集，但存在性与最优值仍未解决。</li>
-<li><b>$E(N)$ 的凸性。</b><a href="#pplb">PPLB</a> 的直线条件依赖 $E(N-1)+E(N+1)\ge2E(N)$。对库仑体系这是一个著名的未证明猜想，Lieb 在 1983 年的论文里就把它列为开放问题。</li>
+<li><b>$E(N)$ 的凸性在哪些外势下成立？</b><a href="#convexity">分数核电荷反例</a>说明，应用 <a href="#pplb">PPLB</a> 前要区分固定粒子数与系综能量。哪些势能保证每个整数都在下凸包上？</li>
 <li><b>$v$ 可表示性。</b>哪些密度是某个势的基态密度？只知道系综 $v$ 可表示的密度在 $\mathcal I_N$ 中稠密，没有显式刻画。</li>
 <li><b>可微性。</b>$F_L$ 处处不可微。Kohn–Sham 方程里的 $v_{xc}=\delta E_{xc}/\delta\rho$ 需要在正则化的意义下理解，完整的严格理论仍在发展。</li>
 <li><b>三维多电子的最优传输。</b>$N\ge3$ 时 Monge 解的存在性、SCE 泛函的高效数值算法。</li>
@@ -973,7 +1078,7 @@ $$E_{xc}[\rho_A+\rho_B]=\int_{\Omega_A}e_\theta(\mathbf r;\rho_A)\,d\mathbf r+\i
 <section id="audit" y="附" tag="" who="">
 <h3>引用核对说明</h3>
 <ul>
-<li>原始提纲中所有链接的 <code>utm_source</code> 跟踪参数已全部去掉，各节末尾「文献」中给出的是干净的 DOI 或 arXiv 链接。</li>
+<li>书目中的 DOI 和 arXiv 编号可在本地检索和导出。书目元数据按 Crossref、DOI 注册记录或 arXiv 摘要页核对。预印本与期刊版可能同时列出。核对元数据不能替代复核论文结论。下文保留早期版本的核对范围。</li>
 <li>2026 年的两篇期刊论文（RSX-r²SCAN，<i>J. Chem. Theory Comput.</i>；量子神经网络泛函，<i>Phys. Rev. A</i>）和一篇预印本（arXiv:2605.29774）都晚于常见文献库的收录时间，已逐一在线核实：前者见 PubMed Central 记录，后两者见 arXiv 页面。</li>
 <li>Lieb–Oxford 常数的历史、最优传输两篇原始论文、Schuch–Verstraete、Baker–Poulin、2024 年 <i>J. Comput. Chem.</i> 论文、Kaplan–Levy–Perdew 综述，均已在线核对题目、作者和 DOI。</li>
 <li>其余经典论文（1927–2020）的卷、页、DOI 来自标准文献记录，未逐条点击验证。少数只给出期刊卷页而没有 DOI 的条目，是因为我无法确认其 DOI，宁可不写。</li>

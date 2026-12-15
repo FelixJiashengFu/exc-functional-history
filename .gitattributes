@@ -1,0 +1,5 @@
+# These files are checked against their sources in CI.
+content/*.js linguist-generated=true
+/index.html linguist-generated=true
+assets/vendor/** linguist-vendored=true
+*.woff2 binary

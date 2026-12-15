@@ -1,0 +1,19 @@
+{
+  "name": "exc-functional-history",
+  "private": true,
+  "description": "Offline-first atlas of the exchange–correlation functional",
+  "scripts": {
+    "build": "python3 build.py",
+    "screenshots": "node scripts/screenshots.cjs",
+    "vendor": "node scripts/vendor.cjs",
+    "check": "python3 build.py --strict && node check.js && node --test tests/*.test.cjs",
+    "test": "npm run check && node tests/browser.cjs && node tests/crawl.cjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/source-serif-4": "5",
+    "@fontsource/ibm-plex-sans": "5",
+    "axe-core": "4.14.1",
+    "katex": "0.19.1",
+    "playwright": "1.65.2"
+  }
+}
