@@ -6,6 +6,16 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const start = pathToFileURL(path.resolve('index.html')).href;
 const name = (stem, lang, ext = 'png') => 'docs/' + stem + (lang === 'zh' ? '.zh' : '') + '.' + ext;
+// Make captures reproducible regardless of this machine's accessibility settings.
+async function glass(page, motion = 'reduce') {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Emulation.setEmulatedMedia', {
+    features: [
+      { name: 'prefers-reduced-transparency', value: 'no-preference' },
+      { name: 'prefers-reduced-motion', value: motion },
+    ],
+  });
+}
 async function ready(page, lang) {
   await page.locator('html[lang^="' + lang + '"] #node-title').waitFor();
   await page.evaluate(() => document.fonts.ready);
@@ -53,10 +63,11 @@ async function montage(browser, stem, columns, w, h, queries, scale) {
     viewport: { width: columns * (w + 12) + 12, height: Math.ceil(queries.length / columns) * (h + 12) + 12 },
     deviceScaleFactor: scale,
   });
+  await glass(page);
   const doc =
     '<!doctype html><style>body{margin:12px;display:grid;grid-template-columns:repeat(' +
     columns +
-    ',1fr);gap:12px;background:#d8e2e1}iframe{border:none}</style>' +
+    ',1fr);gap:12px;background:#d3ebff}iframe{border:none}</style>' +
     queries
       .map((q) => '<iframe src="' + start + '?' + q + '" width="' + w + '" height="' + h + '"></iframe>')
       .join('');
@@ -76,6 +87,7 @@ async function montage(browser, stem, columns, w, h, queries, scale) {
         locale: lang,
         reducedMotion: 'reduce',
       });
+      await glass(page);
       await page.goto(start + '?lang=' + lang + '#pbe');
       await ready(page, lang);
       await page.screenshot({ path: name('hero', lang) });
@@ -85,7 +97,7 @@ async function montage(browser, stem, columns, w, h, queries, scale) {
       await page.goto(start + '?lang=' + lang + '#routes');
       await ready(page, lang);
       await page.locator('.rcards').screenshot({ path: name('routes', lang) });
-      await page.setViewportSize({ width: 1190, height: 1030 });
+      await page.setViewportSize({ width: 1392, height: 1030 });
       await page.goto(start + '?lang=' + lang + '&view=lab&lab=enhance#pbe');
       await page.locator('html[lang^="' + lang + '"] #chart svg').waitFor();
       await page.click('[data-choice="1"]');
@@ -104,7 +116,7 @@ async function montage(browser, stem, columns, w, h, queries, scale) {
       await page.screenshot({ path: name('dark', lang) });
       if (process.env.FFMPEG) {
         await page.setViewportSize({ width: 1320, height: 950 });
-        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        await glass(page, 'no-preference');
         await page.goto(start + '?lang=' + lang + '#setup');
         await ready(page, lang);
         await record(page, lang);
@@ -116,8 +128,8 @@ async function montage(browser, stem, columns, w, h, queries, scale) {
       browser,
       'languages',
       3,
-      1070,
-      350,
+      1240,
+      414,
       ['zh', 'en', 'de', 'ja', 'ru', 'fr'].map((l) => 'lang=' + l + '#pbe'),
       0.55
     );

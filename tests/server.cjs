@@ -9,6 +9,7 @@ const contentTypes = {
   '.css': 'text/css',
   '.woff2': 'font/woff2',
   '.svg': 'image/svg+xml',
+  '.png': 'image/png',
 };
 async function serve() {
   const server = http.createServer((request, response) => {

@@ -139,7 +139,11 @@
     $('done').setAttribute('aria-pressed', done);
     $('done').innerHTML = icon(done ? 'check' : 'circle') + t(done ? 'read' : 'done');
     $('done').title = t(done ? 'undo' : 'done');
-    const resume = nodes.has(A.resume) && A.resume !== id;
+    A.sidebarProgress();
+    for (const n of nodes.values()) n.el.classList.toggle('read', A.read.has(n.id));
+  }
+  A.sidebarProgress = () => {
+    const resume = nodes.has(A.resume) && A.resume !== A.state.id;
     $('reading-state').innerHTML =
       '<div><b>' +
       t('progress') +
@@ -155,10 +159,9 @@
       '" max="' +
       order.length +
       '"></progress>' +
-      '<button data-filter="saved">' +
+      '<button data-filter="saved" title="' + esc(t('saved')) + '">' +
       icon('bookmark', 16) +
-      t('saved') +
-      '<span>' +
+      '<span class="sr">' + esc(t('saved')) + '</span><span>' +
       A.saved.size +
       '</span></button>' +
       (resume
@@ -174,8 +177,7 @@
       '<p>' +
       t(A.storage ? 'localOnly' : 'noStorage') +
       '</p>';
-    for (const n of nodes.values()) n.el.classList.toggle('read', A.read.has(n.id));
-  }
+  };
   function tools(id) {
     const lab = A.labFor(id),
       pair = A.pairFor(id);

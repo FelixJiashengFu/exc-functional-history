@@ -2,7 +2,8 @@
  "htmlLang": "de",
  "kicker": "1927 — 2026 · das fehlende Puzzleteil der DFT",
  "title": "Eine mathematische Geschichte des Austausch-Korrelations-Funktionals $E_{xc}[\\rho]$",
- "lede": "Von der Elektronendichte zur Austausch-Korrelationsenergie über Gleichungen, Bedingungen und Näherungen.",
+ "headline": "Geschichte des Austausch-Korrelations-Funktionals",
+ "lede": "Von der Elektronendichte zu $E_{xc}[\\rho]$ über Gleichungen, Bedingungen und Näherungen.",
  "hint": "Ziehen oder ← →",
  "footer": "Durchgehend atomare Einheiten. Mit „Skizze“ oder „Argument“ gekennzeichnete Stellen sind keine vollständigen Beweise. Dafür lese man die Originalarbeiten.",
  "refs": "Literatur",
@@ -112,6 +113,9 @@
   "vdw": "vdW-DF / D3"
  },
  "tools": {
+  "navigation": "Navigation",
+  "readHere": "Abschnitt lesen",
+  "openLab": "Zum Labor",
   "reader": "Lesen",
   "index": "Index",
   "lab": "Labor",

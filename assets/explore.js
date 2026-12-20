@@ -301,6 +301,7 @@
     if (entry) A.copy(A.bibText([entry]));
     if (bookmark) {
       A.toggle('saved', bookmark);
+      A.sidebarProgress();
       results();
       ($('results').querySelector('[data-bookmark="' + bookmark + '"]') || $('query')).focus({
         preventScroll: true,

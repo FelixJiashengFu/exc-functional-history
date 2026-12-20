@@ -3,6 +3,33 @@
   const A = Atlas,
     { $, t, esc, icon, label, nodes, routes, order, views } = A;
   const root = document.documentElement;
+  // Keep one set of controls and one tab order. A native dialog handles
+  // modal focus, Escape and returning to the menu button on small screens.
+  const compact = matchMedia('(max-width: 980px)');
+  const drawer = $('drawer');
+  const languagePicker = $('langs').closest('.lang');
+  function arrangeNavigation() {
+    drawer.close();
+    if (compact.matches) {
+      drawer.append($('sidebar'));
+      $('mobile-search').before(languagePicker);
+    } else {
+      $('dock').append($('sidebar'));
+      $('theme').before(languagePicker);
+    }
+  }
+  arrangeNavigation();
+  compact.addEventListener('change', arrangeNavigation);
+  $('menu').onclick = () => {
+    drawer.showModal();
+    $('menu').setAttribute('aria-expanded', 'true');
+    $('dismiss').focus();
+  };
+  drawer.onclose = () => $('menu').setAttribute('aria-expanded', 'false');
+  drawer.addEventListener('click', (event) => {
+    const control = event.target.closest('button,a');
+    if (event.target === drawer || (control && control.id !== 'theme')) drawer.close();
+  }, true);
   const languages = [...$('langs').options].map((o) => o.value);
   const getLanguage = (q) =>
     [
@@ -97,6 +124,8 @@
       $('theme'),
       t('theme') + ' · ' + t(theme) + ' → ' + t(themes[(themes.indexOf(theme) + 1) % themes.length])
     );
+    document.querySelector('meta[name="theme-color"]').content =
+      getComputedStyle(document.body).backgroundColor;
     if (persist) A.save('theme', theme);
     if (params().has('theme')) updateParameter('theme', theme);
   }
@@ -110,7 +139,13 @@
   function labels() {
     const ui = A.L.ui;
     root.lang = ui.htmlLang;
-    document.querySelector('.brand').href = A.readUrl('setup');
+    for (const brand of document.querySelectorAll('.brand')) brand.href = A.readUrl('setup');
+    $('menu').innerHTML = icon('menu');
+    $('dismiss').innerHTML = icon('close');
+    label($('menu'), t('navigation'));
+    label($('dismiss'), t('close'));
+    drawer.setAttribute('aria-label', t('navigation'));
+    $('views').setAttribute('aria-label', t('navigation'));
     $('langs').value = A.lang;
     $('langs').setAttribute('aria-label', t('language'));
     $('globe').innerHTML = icon('globe', 16);
@@ -120,27 +155,33 @@
           '<button data-view="' + view + '">' + icon(view, 17) + '<span>' + t(view) + '</span></button>'
       )
       .join('');
-    $('search').innerHTML = icon('search', 18) + '<kbd>/</kbd>';
-    label($('search'), t('search') + ' (/)');
+    const shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
+    $('search').innerHTML = icon('search', 17) + esc(t('search')) + '<kbd>' + shortcut + '</kbd>';
+    $('mobile-search').innerHTML = icon('search');
+    $('search').title = t('search') + ' (' + shortcut + ', /)';
+    $('search').setAttribute('aria-keyshortcuts', 'Control+k Meta+k /');
+    label($('mobile-search'), t('search'));
+    $('read-here').innerHTML = icon('reader') + esc(t('readHere'));
+    $('try-lab').innerHTML = esc(t('openLab')) + icon('right', 16);
     $('close').innerHTML = icon('close');
     label($('close'), t('close'));
     $('top').textContent = t('top') + ' ↑';
     $('foot').textContent = ui.footer;
     $('skip').textContent = t('skip');
-    $('title').textContent = ui.title;
+    $('title').textContent = ui.headline;
     $('lede').textContent = ui.lede;
-    A.math($('title'));
+    A.math($('lede'));
     const count = Object.values(A.L.sections).reduce(
       (n, s) => n + (s.html.match(/<details/g) || []).length,
       0
     );
     $('stats').innerHTML = [
-      [routes.length, 'routes'],
-      [order.length, 'nodes'],
-      [count, 'steps'],
-      [Object.keys(A.bib).length, 'records'],
+      [routes.length, 'routes', 'data-go="routes"'],
+      [order.length, 'nodes', 'data-view="index"'],
+      [count, 'steps', 'data-filter="steps"'],
+      [Object.keys(A.bib).length, 'records', 'data-view="library"'],
     ]
-      .map(([n, key]) => '<span><b>' + n + '</b> ' + t(key) + '</span>')
+      .map(([n, key, action]) => '<button ' + action + '><b>' + n + '</b> ' + esc(t(key)) + '</button>')
       .join('');
     A.orbital();
     A.dial.label();
@@ -175,6 +216,10 @@
       b.setAttribute('aria-current', b.dataset.view === view ? 'page' : 'false');
     document.title =
       (reader ? A.L.ui.short[id] : t(view)) + ' · ' + A.L.ui.title.replace(/\$[^$]*\$/g, 'E_xc[ρ]');
+    if (!reader) {
+      for (const tab of $('tabs').children) tab.removeAttribute('aria-current');
+      A.sidebarProgress();
+    }
     if (reader) {
       $('workspace').replaceChildren();
       A.dial.activate(animate);
@@ -217,7 +262,13 @@
     );
     if (view === 'index' || view === 'library') $('query').focus({ preventScroll: true });
   }
+  $('read-here').onclick = () => {
+    $('card').focus({ preventScroll: true });
+    A.scrollTo('card');
+  };
+  $('try-lab').onclick = () => viewPage('lab', { lab: A.labFor(A.state.id) || 'enhance', p: '' });
   function search() {
+    drawer.close();
     if (!$('query')) viewPage('index');
     window.scrollTo(0, 0);
     $('query').select();
@@ -259,7 +310,7 @@
     else if (d.filter) viewPage('index', { filter: d.filter });
     else if (d.share != null) A.copy(urlFor(true));
     else if (d.bibNode) A.copy(A.bibText(A.papers[d.bibNode]));
-    else if (b.id === 'search') search();
+    else if (b.id === 'search' || b.id === 'mobile-search') search();
     else if (b.id === 'theme') applyTheme(themes[(themes.indexOf(theme) + 1) % themes.length], true);
     else if (b.id === 'close') $('viewer').close();
     else if (b.id === 'top') window.scrollTo(0, 0);
@@ -278,7 +329,7 @@
       search();
       return;
     }
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (drawer.open || e.metaKey || e.ctrlKey || e.shiftKey) return;
     if (e.key === 'Escape') {
       if ($('query')?.value) return;
       if (document.body.classList.contains('focused')) A.focusReading(false);

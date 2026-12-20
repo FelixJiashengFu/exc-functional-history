@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Explore the mathematical history of exchange–correlation in DFT, from Thomas–Fermi to neural functionals. Six languages, interactive equations and primary references.">
-<meta name="theme-color" content="#0b343c">
+<meta name="theme-color" content="#d3ebff">
 <meta property="og:title" content="Eₓc Atlas · Exchange–correlation in DFT">
 <meta property="og:description" content="A multilingual mathematical history of the exchange–correlation functional, 1927–2026.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://felixjiashengfu.github.io/exc-functional-history/docs/hero.png">
 <title>交换相关泛函的数学研究史 · Eₓc Atlas</title>
-<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/vendor/text.css">
 <link rel="stylesheet" href="assets/vendor/katex.min.css">
 <link rel="stylesheet" href="assets/site.css">
@@ -28,12 +28,29 @@ try {
 </head>
 <body data-r="0">
 <a id="skip" href="#main"></a>
-<header class="bar" id="bar">
-  <div class="wrap bar-inner">
-    <a class="brand" href="#setup" data-go="setup"><img width="34" height="34" alt="" src="assets/mark.svg"><span>E<sub>xc</sub> <b>Atlas</b></span></a>
-    <nav id="views"></nav>
+<div class="sky" aria-hidden="true"></div>
+<div id="reading-line" aria-hidden="true"></div>
+<header id="bar">
+  <button id="menu" class="tool" aria-controls="drawer" aria-expanded="false" aria-haspopup="dialog"></button>
+  <a class="brand" href="#setup" data-go="setup"><img width="60" height="60" alt="" src="assets/mark.png"><span>E<sub>xc</sub> <b>Atlas</b></span></a>
+  <button id="mobile-search" class="tool"></button>
+</header>
+<header id="dock">
+  <div id="sidebar">
+    <div class="identity">
+      <a class="brand" href="#setup" data-go="setup"><img width="60" height="60" alt="" src="assets/mark.png"><span>E<sub>xc</sub> <b>Atlas</b></span></a>
+      <button id="dismiss" class="tool"></button>
+    </div>
+    <button id="search" class="tool"></button>
+    <div class="navigation">
+      <nav id="views"></nav>
+      <aside id="rail">
+        <div class="rail-head"><h2 id="route-heading"></h2><span>01—07</span></div>
+        <nav id="tabs" aria-labelledby="route-heading"></nav>
+        <div class="reading-state" id="reading-state"></div>
+      </aside>
+    </div>
     <div class="utilities">
-      <button id="search" class="tool"></button>
       <label class="lang">
         <span id="globe"></span>
         <select id="langs" aria-label="Language">
@@ -44,18 +61,21 @@ try {
       </label>
       <button id="theme" class="tool"></button>
     </div>
-    <div id="reading-line" aria-hidden="true"></div>
   </div>
 </header>
+<dialog id="drawer"></dialog>
 <main id="main" tabindex="-1">
-  <div id="reader" hidden>
+  <div id="reader" class="wrap" hidden>
     <div id="mast" class="mast">
-      <div class="wrap mast-inner">
+      <div class="mast-inner">
         <div class="story">
           <div class="kicker"><span>DFT</span><i></i>1927 — 2026</div>
           <h1 id="title"></h1>
           <p id="lede"></p>
-          <div id="stats"></div>
+          <div class="shortcuts">
+            <button class="primary" id="read-here"></button>
+            <button class="secondary" id="try-lab"></button>
+          </div>
         </div>
         <figure id="density">
           <canvas id="field" width="1060" height="420" aria-hidden="true"></canvas>
@@ -69,12 +89,8 @@ try {
         </figure>
       </div>
     </div>
-    <div class="wrap desk">
-      <aside id="rail">
-        <div class="rail-head"><h2 id="route-heading"></h2><span>01—07</span></div>
-        <nav id="tabs" aria-labelledby="route-heading"></nav>
-        <div class="reading-state" id="reading-state"></div>
-      </aside>
+    <div id="stats"></div>
+    <div class="desk">
       <div class="paper">
         <section id="stage" class="stage">
           <div class="route-line">

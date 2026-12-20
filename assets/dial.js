@@ -143,7 +143,7 @@
     const b = e.target.closest('[data-route]');
     if (!b) return;
     const r = Number(b.dataset.route);
-    if (r === nodes.get(A.state.id).r) $('contents').click();
+    if (A.state.view === 'reader' && r === nodes.get(A.state.id).r) $('contents').click();
     else A.go(routes[r][0], 'stage');
   });
   A.step = (delta) => {

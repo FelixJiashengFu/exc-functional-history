@@ -129,6 +129,10 @@ async function run() {
     await page.goBack();
     assert.equal(await page.inputValue('#query'), '10.1103/PhysRevLett.77.3865');
     await page.fill('#query', 'PBE');
+    for (const total of [2, 1]) {
+      await page.click('[data-bookmark=pbe]');
+      assert.equal(await page.innerText('#reading-state [data-filter=saved] span:last-child'), String(total));
+    }
     assert.ok((await page.locator('#results mark').count()) > 0);
     const href = await page.locator('#results a').first().getAttribute('href');
     assert.ok(href.endsWith('#pbe') && !href.includes('view=index'));
@@ -197,7 +201,9 @@ async function run() {
       for (const w of [320, 390, 768, 1024, 1440]) {
         await page.setViewportSize({ width: w, height: 860 });
         for (const v of ['reader', 'index', 'compare', 'lab', 'library']) {
+          if (w <= 980) await page.click('#menu');
           await page.click('#views [data-view=' + v + ']');
+          assert.equal(await page.locator('#drawer').isVisible(), false);
           await widthOK(page);
           if (((i === 0 && w === 390) || (i === 1 && w === 1440)) && v !== 'library')
             await audit(page, lang + ' ' + w + ' ' + v);
@@ -222,6 +228,34 @@ async function run() {
     await page.click('#theme');
     assert.equal(await page.getAttribute('html', 'data-theme'), null);
     console.log('6 languages × 5 viewport widths × 5 views, sampled axe audits and theme OK');
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(url + '?lang=zh#pbe');
+    await topic(page, 'pbe');
+    assert.ok(await page.locator('#bar .brand img').evaluate((img) => img.naturalWidth > 0));
+    await page.click('#menu');
+    await audit(page, 'Mobile navigation');
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('#menu[aria-expanded=false]:focus');
+    await page.click('#menu');
+    await page.click('.tab[data-route="0"]');
+    await topic(page, 'setup');
+    await page.click('#read-here');
+    assert.equal(await page.locator('#card:focus').count(), 1);
+    await page.click('#try-lab');
+    await page.waitForSelector('.lab-tabs [data-lab=atom][aria-current=true]');
+    await page.click('#mobile-search');
+    assert.equal(await page.locator('#query:focus').count(), 1);
+    await page.click('#menu');
+    await page.click('.tab[data-route="0"]');
+    await topic(page, 'setup');
+    await page.click('#stats [data-filter=steps]');
+    await page.waitForSelector('[data-subset=steps][aria-pressed=true]');
+    await page.click('#menu');
+    await page.setViewportSize({ width: 1440, height: 860 });
+    await page.waitForSelector('#dock #views');
+    assert.equal(await page.locator('#drawer').isVisible(), false);
+    console.log('Mobile navigation, focus, shortcuts and resize OK');
 
     await page.goto(origin + '/embed.html');
     const frame = page.frameLocator('iframe');

@@ -2,7 +2,8 @@
  "htmlLang": "fr",
  "kicker": "1927 — 2026 · la pièce manquante de la DFT",
  "title": "Une histoire mathématique de la fonctionnelle d'échange-corrélation $E_{xc}[\\rho]$",
- "lede": "De la densité électronique à l’énergie d’échange-corrélation par les équations, contraintes et approximations.",
+ "headline": "Histoire de la fonctionnelle d’échange-corrélation",
+ "lede": "De la densité électronique à $E_{xc}[\\rho]$ par les équations, les contraintes et les approximations.",
  "hint": "Glisser ou utiliser ← →",
  "footer": "Unités atomiques partout. Les passages marqués « squelette » ou « argument » ne sont pas des démonstrations complètes. Pour celles-ci, lisez les articles d'origine.",
  "refs": "Références",
@@ -112,6 +113,9 @@
   "vdw": "vdW-DF / D3"
  },
  "tools": {
+  "navigation": "Navigation",
+  "readHere": "Lire la section",
+  "openLab": "Ouvrir le labo",
   "reader": "Lecture",
   "index": "Index",
   "lab": "Labo",

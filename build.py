@@ -240,6 +240,7 @@ def build(strict=False):
         for route in ui["routes"]:
             collect(route["q"])
         collect(ui["title"])
+        collect(ui["lede"])
         js = encode({"ui": ui, "sections": sections})
         output[f"content/{lang}.js"] = f"window.EXC.{lang}={js};\n"
         print(lang, len(sections), "sections")

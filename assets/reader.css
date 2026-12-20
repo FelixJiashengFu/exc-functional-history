@@ -1,15 +1,6 @@
-/* Routes and the rotating timeline */
-.desk {
-  display: grid;
-  grid-template-columns: 236px minmax(0, 1fr);
-  gap: 36px;
-  align-items: start;
-  padding-top: 28px;
-}
+/* Route navigation in the desktop sidebar and mobile drawer */
 #rail {
-  position: sticky;
-  top: calc(var(--header) + 24px);
-  min-width: 0;
+  margin-top: clamp(10px, 1.5vh, 24px);
 }
 .rail-head,
 .route-line,
@@ -19,12 +10,12 @@
   justify-content: space-between;
 }
 .rail-head {
-  padding: 3px 2px 14px;
-  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  padding: 0 12px 6px;
 }
 .rail-head h2 {
-  font: 600 14px/1.4 var(--body);
-  letter-spacing: 0.01em;
+  font: 620 12.5px/1.4 var(--body);
+  letter-spacing: .01em;
 }
 .rail-head span,
 .tab small,
@@ -36,25 +27,25 @@
 }
 #tabs {
   display: grid;
-  gap: 5px;
-  margin: 12px 0 23px;
-  position: relative;
+  margin-bottom: 10px;
 }
 .tab {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 6px;
   text-align: left;
-  font-size: 14.5px;
-  min-height: 46px;
-  font-weight: 600;
-  padding: 9px 12px 9px 8px;
-  border-radius: 7px;
+  font-size: 13.5px;
+  min-height: clamp(34px, 4.1vh, 44px);
+  font-weight: 500;
+  padding: 6px 10px 6px 7px;
+  border-radius: 22px;
   line-height: 1.3;
   overflow-wrap: anywhere;
   hyphens: manual;
 }
 .tab small {
+  flex: none;
+  white-space: nowrap;
   margin-left: auto;
   font-weight: 400;
 }
@@ -62,34 +53,60 @@
 .route-line strong {
   color: var(--rc);
   font: 700 16px/1.35 var(--display);
-  min-width: 32px;
+  min-width: 27px;
   text-align: center;
 }
-.tab:is(:hover, [aria-current='true']) {
+#tabs .tab[aria-current='true'] {
   color: var(--rc);
-  background: color-mix(in srgb, var(--rc) 9%, var(--surface));
-}
-.tab[aria-current='true'] {
-  box-shadow: inset 3px 0 var(--rc);
 }
 .tab[aria-current='true'] small {
   color: var(--rc);
 }
 #reading-state {
-  border-top: 1px solid var(--line);
-  padding: 18px 4px 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 8px;
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  padding: 8px 10px 10px;
   color: var(--muted);
   font-size: 13px;
 }
+#reading-state > div {
+  gap: 4px;
+  flex-wrap: wrap;
+}
+#reading-state div span {
+  white-space: nowrap;
+  font-size: 11px;
+}
 #reading-state b {
-  font-size: 14px;
+  font-size: 13px;
   color: var(--ink);
 }
+#reading-state [data-filter] {
+  grid-area: 1 / 2;
+  min-height: 30px;
+  color: var(--accent);
+  background: var(--subtle);
+  gap: 3px;
+  border-radius: 12px;
+  padding-inline: 6px;
+}
+#reading-state [data-filter]:hover {
+  box-shadow: 0 0 0 1px var(--accent);
+}
+#reading-state :is(progress, .resume, p) { grid-column: 1 / -1 }
 #reading-state progress {
+  min-width: 0;
   display: block;
   width: 100%;
   height: 5px;
-  margin: 11px 0 14px;
+  margin: 6px 0 5px;
+  border-radius: 4px;
+  overflow: hidden;
   appearance: none;
   border: 0;
   background: var(--line);
@@ -106,6 +123,7 @@ progress::-webkit-progress-value {
   align-items: center;
   gap: 8px;
   min-height: 34px;
+  min-width: 0;
   width: 100%;
   font-size: 14px;
   white-space: nowrap;
@@ -121,17 +139,25 @@ progress::-webkit-progress-value {
   color: var(--accent);
 }
 #reading-state p {
-  margin: 10px 0 0;
-  font-size: 12px;
-  line-height: 1.55;
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
 }
+/* A shallow dial above the paper */
 .stage {
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+  overflow: hidden;
   isolation: isolate;
   position: relative;
   min-width: 0;
 }
 .route-line {
-  min-height: 28px;
+  padding: 12px 22px 4px;
+  min-height: 44px;
   gap: 12px;
 }
 #contents {
@@ -171,7 +197,9 @@ progress::-webkit-progress-value {
   --center: 52px;
   position: relative;
   overflow: clip;
-  height: 143px;
+  height: 148px;
+  background-image: radial-gradient(color-mix(in srgb, var(--accent) 11%, transparent) .85px, transparent 1px);
+  background-size: 17px 17px;
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
@@ -199,6 +227,7 @@ progress::-webkit-progress-value {
 }
 .ring {
   border: 1px solid var(--line);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--rc) 6%, var(--surface)), var(--glass) 110px);
 }
 .ticks {
   inset: 4px;
@@ -306,7 +335,7 @@ progress::-webkit-progress-value {
   z-index: 1;
   inset-block: 0;
   width: 79px;
-  background: linear-gradient(to right, var(--paper) 38%, transparent);
+  background: linear-gradient(to right, var(--glass) 38%, transparent);
   pointer-events: none;
 }
 #instrument::before {
@@ -325,7 +354,9 @@ progress::-webkit-progress-value {
   display: grid;
   place-items: center;
   background: var(--surface);
-  border: 1px solid var(--line);
+  color: var(--accent);
+  border: 1px solid var(--edge);
+  box-shadow: var(--lift);
   border-radius: 50%;
 }
 .arrow:hover {
@@ -333,10 +364,10 @@ progress::-webkit-progress-value {
   color: var(--rc);
 }
 #prev {
-  left: 4px;
+  left: 15px;
 }
 #next {
-  right: 4px;
+  right: 15px;
 }
 .toc button {
   display: flex;
@@ -364,11 +395,11 @@ progress::-webkit-progress-value {
 
 /* The reading column */
 #card {
-  background: var(--surface);
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--rc);
-  padding: 22px clamp(24px, 3vw, 44px) 28px;
+  background: color-mix(in srgb, var(--surface) 60%, var(--glass));
+  border-radius: var(--radius);
+  border: 1px solid var(--edge);
+  box-shadow: var(--shadow);
+  padding: 22px clamp(24px, 3vw, 46px) 34px;
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -398,7 +429,7 @@ progress::-webkit-progress-value {
   font-weight: 500;
 }
 #odo {
-  font: 700 21px/1.3 var(--display);
+  font: 700 20px/1.3 var(--body);
   color: var(--rc);
   overflow: hidden;
   flex-shrink: 0;
@@ -450,7 +481,7 @@ progress::-webkit-progress-value {
 }
 .quick button:not(#toggle-steps) {
   padding: 6px 11px;
-  border-radius: 5px;
+  border-radius: 20px;
   background: color-mix(in srgb, var(--rc) 7%, var(--surface));
   text-align: left;
 }
@@ -487,26 +518,27 @@ progress::-webkit-progress-value {
   margin-top: 10px;
 }
 .thm {
+  border-radius: 0 14px 14px 0;
   border-left: 3px solid var(--rc);
   background: color-mix(in srgb, var(--rc) 5%, var(--surface));
   padding: 14px 20px;
   margin: 18px 0;
 }
 .thm > b:first-child {
-  font-family: var(--display);
+  font-family: var(--body);
   color: var(--rc);
   margin-right: 0.4em;
 }
 details.deriv {
   margin: 18px 0;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 14px;
 }
 details.deriv > summary {
   padding: 12px 18px;
   font-weight: 600;
   background: var(--paper);
-  border-radius: 7px;
+  border-radius: 14px;
   list-style-position: inside;
   font-size: 16px;
 }
@@ -653,7 +685,7 @@ td.num {
   padding: 16px;
   border: 1px solid var(--line);
   border-left: 3px solid var(--rc);
-  border-radius: 5px;
+  border-radius: 14px;
 }
 .rcard:hover {
   background: var(--paper);
@@ -707,7 +739,7 @@ td.num {
   font-size: 14px;
   font-weight: 600;
   margin: 24px auto 0;
-  border-radius: 6px;
+  border-radius: 30px;
 }
 #done[aria-pressed='true'],
 #done:hover {
@@ -739,136 +771,26 @@ td.num {
 .c-nav a:hover b {
   text-decoration: underline;
 }
-.focused :is(.mast, #rail, #stage) {
+.focused :is(.mast, #stats, #rail, #stage) {
   display: none;
 }
 .focused .desk {
-  display: block;
+  margin-inline: auto;
   max-width: 850px;
 }
 .focused #card {
   padding-inline: clamp(20px, 4vw, 55px);
 }
-@media (max-width: 1080px) {
-  .desk {
-    grid-template-columns: 202px minmax(0, 1fr);
-    gap: 20px;
-  }
-  .tab {
-    font-size: 14px;
-    gap: 7px;
-  }
-  .tab .roman {
-    min-width: 27px;
-    font-size: 15px;
-  }
-}
-@media (max-width: 900px) {
-  .desk {
-    display: block;
-    padding-top: 0;
-  }
-  #rail {
-    position: static;
-  }
-  .rail-head {
-    display: none;
-  }
-  #tabs {
-    display: flex;
-    overflow: auto;
-    scrollbar-width: none;
-    margin: 0 calc(-1 * var(--gutter)) 13px;
-    padding: 12px var(--gutter);
-    border-bottom: 1px solid var(--line);
-  }
-  .tab {
-    white-space: nowrap;
-    flex-shrink: 0;
-    min-height: 39px;
-    padding: 6px 12px;
-  }
-  .tab[aria-current='true'] {
-    box-shadow: inset 0 -2px var(--rc);
-  }
-  .tab .roman {
-    min-width: 0;
-  }
-  .tab small {
-    display: none;
-  }
-  #reading-state {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0 0 14px;
-    border: 0;
-    padding: 0;
-  }
-  #reading-state > div {
-    gap: 7px;
-    white-space: nowrap;
-  }
-  #reading-state progress {
-    margin: 0;
-    max-width: 100px;
-  }
-  #reading-state button {
-    width: auto;
-    margin-left: auto;
-    font-size: 13px;
-  }
-  #reading-state button.resume {
-    max-width: 46%;
-    margin-left: 0;
-  }
-  #reading-state p {
-    display: none;
-  }
-  .focused .desk {
-    padding-top: 14px;
-  }
+@media (max-height: 830px) {
+  #rail { margin-top: 6px }
+  .tab { min-height: 34px; padding-block: 5px }
+  #tabs { margin-bottom: 10px }
+  #reading-state { padding-block: 8px }
 }
 @media (max-width: 680px) {
-  #hint,
-  #reading-state b,
-  #reading-state button.resume {
-    display: none;
-  }
-  .desk {
-    position: relative;
-  }
-  #tabs {
-    padding-block: 8px;
-    margin-bottom: 8px;
-  }
-  .tab {
-    font-size: 13px;
-    min-height: 36px;
-    padding: 6px 10px;
-  }
-  .tab .roman {
-    font-size: 14px;
-  }
-  #reading-state {
-    position: absolute;
-    top: 59px;
-    right: 0;
-    z-index: 3;
-    margin: 0;
-  }
-  #reading-state > div,
-  #reading-state progress {
-    display: none;
-  }
-  #reading-state button {
-    gap: 4px;
-    font-size: 12px;
-    min-height: 32px;
-  }
-  .route-line {
-    padding-right: 96px;
-  }
+  #hint { display: none }
+  .route-line { padding: 10px 14px 2px; min-height: 42px }
+  .stage { margin-bottom: 12px }
   #contents {
     font-size: 13px;
     gap: 4px;
@@ -881,19 +803,21 @@ td.num {
     font-size: 11px;
   }
   #instrument {
-    height: 119px;
+    height: 110px;
     --center: 45px;
-    margin-inline: calc(-1 * var(--gutter));
+
   }
   #instrument::before,
   #instrument::after {
     width: 46px;
   }
   .arrow {
-    width: 32px;
-    height: 32px;
+    width: 35px;
+    height: 35px;
     top: calc(var(--center) - 13px);
   }
+  #prev { left: 6px }
+  #next { right: 6px }
   .nd .short,
   .nd[aria-current='step'] .short {
     font-size: 12px;
@@ -1001,11 +925,14 @@ td.num {
     background: white !important;
     color: black;
   }
-  :is(.mast, .bar, .actions, .quick, #rail, #stage, footer, .tool, .src button, .related, #done, .c-nav) {
+  :is(.mast, #bar, #dock, .sky, #stats, #reading-line, .actions, .quick, #rail, #stage, footer, .tool, .src button, .related, #done, .c-nav) {
     display: none !important;
   }
+  body,
+  #main,
   .desk,
   #card {
+    box-shadow: none;
     display: block;
     border: 0;
     padding: 0;

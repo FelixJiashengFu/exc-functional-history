@@ -2,7 +2,8 @@
  "htmlLang": "en",
  "kicker": "1927 — 2026 · the missing piece of DFT",
  "title": "A mathematical history of the exchange–correlation functional $E_{xc}[\\rho]$",
- "lede": "Follow the equations, constraints and approximations that connect electron density to exchange and correlation.",
+ "headline": "A history of the exchange–correlation functional",
+ "lede": "Trace the equations, constraints and approximations that connect electron density to $E_{xc}[\\rho]$.",
  "hint": "Drag or use ← →",
  "footer": "Atomic units throughout. Passages marked “sketch” or “argument” are not complete proofs. For those, read the original papers.",
  "refs": "References",
@@ -112,6 +113,9 @@
   "vdw": "vdW-DF / D3"
  },
  "tools": {
+  "navigation": "Navigation",
+  "readHere": "Read this topic",
+  "openLab": "Open lab",
   "reader": "Read",
   "index": "Index",
   "lab": "Lab",

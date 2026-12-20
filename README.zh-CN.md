@@ -1,4 +1,5 @@
 <div align="center">
+<img width="118" height="118" src="assets/mark.png" alt="翻开的图册与电子密度双峰素描">
 <h1>E<sub>xc</sub> Atlas</h1>
 <p><strong>交换－相关泛函的数学研究史</strong><br>
 从 Thomas–Fermi 到机器学习泛函，1927–2026</p>
@@ -6,9 +7,9 @@
 <p><a href="https://felixjiashengfu.github.io/exc-functional-history/?lang=zh"><strong>打开中文版 ↗</strong></a> &nbsp; · &nbsp; <a href="README.md">English</a> &nbsp; · &nbsp; <a href="https://github.com/FelixJiashengFu/exc-functional-history/archive/refs/heads/main.zip">下载离线版</a></p>
 
 <a href="https://github.com/FelixJiashengFu/exc-functional-history/actions/workflows/check.yml"><img alt="构建与浏览器测试" src="https://github.com/FelixJiashengFu/exc-functional-history/actions/workflows/check.yml/badge.svg?branch=main"></a>
-<img alt="六种语言" src="https://img.shields.io/badge/语言-6-066b67?style=flat-square">
+<img alt="六种语言" src="https://img.shields.io/badge/语言-6-005ac7?style=flat-square">
 <img alt="56 个节点" src="https://img.shields.io/badge/节点-56-35569d?style=flat-square">
-<img alt="42 段推导" src="https://img.shields.io/badge/推导-42-905517?style=flat-square">
+<img alt="42 段推导" src="https://img.shields.io/badge/推导-42-006968?style=flat-square">
 <img alt="八个交互实验" src="https://img.shields.io/badge/交互实验-8-5e4a94?style=flat-square">
 
 <a href="https://felixjiashengfu.github.io/exc-functional-history/?lang=zh#pbe"><img src="docs/hero.zh.png" alt="转盘停在 1996 年的 PBE 节点，正文讲解如何用精确约束确定参数" width="100%"></a>
@@ -48,11 +49,13 @@ $$E_{xc}[\rho] = F[\rho] - T_s[\rho] - E_H[\rho]$$
 | [单比特 VQE](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh&view=lab&lab=vqe#vqe) | 改变旋转角，能否逼近二能级哈密顿量的最低本征值？ |
 | [核岭回归](https://felixjiashengfu.github.io/exc-functional-history/?lang=zh&view=lab&lab=krr#ml-krr) | 五个合成样本拟合得很准，点与点之间的预测就可信吗？ |
 
-最后三项采用教学模型。网站不执行真实分子计算。页首展示氢原子轨道的密度截面，各图单独缩放，便于比较形状。
+最后三项采用教学模型。网站不执行真实分子计算。页首的曲面展示氢原子轨道在 z = 0 平面上的概率密度。点选 1s、2pₓ 或 3dₓᵧ 即可切换。每幅图单独缩放，适合比较形状。
 
 ## 一只转盘，七条路线
 
 横向拖动转盘，或用 <kbd>←</kbd> <kbd>→</kbd> 逐节阅读。点路线标题打开本路线目录。按 <kbd>/</kbd> 或 <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> 搜索正文、作者、公式和文献。索引可以识别 `r²SCAN` 和 `r2scan` 等不同写法。浏览器返回键可以回到之前的节点或筛选结果。
+
+在侧栏选择研究路线。手机上点左上角的菜单按钮即可打开侧栏。点击页首的「42 逐步推导」可筛出 41 个含推导的章节，其中 Hohenberg–Kohn 定理一章包含两段推导。点击「进入实验」可打开与当前章节相关的实验。没有配套实验的章节默认打开交换增强因子。
 
 <img src="docs/dial.zh.gif" alt="转盘从存在与定义转到泛函构造、机器学习，再回到第一条路线" width="100%">
 
@@ -111,7 +114,7 @@ npm test
 - `src/zh.html` 存放基准正文和全部行间公式。译文用 `[[1]]`、`[[2]]` 等标记引用本节行间公式。行内数学由各语言分别编写。界面和自测文字位于 `src/ui.*.json`。
 - `src/refs.json` 存放文末参考文献，`src/bibliography.json` 保存 DOI 与 arXiv 元数据。每条书目都应能回到正文。
 - 页面模板和交互代码位于 `src/index.html` 与 `assets/`。`build.py` 仅用 Python 标准库，生成带内容版本号的 `index.html` 和 `content/*.js`。这些产物需要一并提交。默认构建可在缺译时提示并回退中文，严格模式要求六语完整。
-- `npm run check` 校验结构、链接、六语正文和界面中共 6,875 处公式、八个实验的公式及数值模型。`npm test` 还会在浏览器中验证交互，并以两种宽度遍历六种语言的 56 个节点。
+- `npm run check` 校验结构、链接、六语正文和界面中共 6,881 处公式、八个实验的公式及数值模型。`npm test` 还会在浏览器中验证交互，并以两种宽度遍历六种语言的 56 个节点。
 - `npm run vendor` 更新本地 KaTeX、Source Serif 4、IBM Plex Sans 及其许可文件，之后需重新构建。`npm run screenshots` 生成界面截图。把 `FFMPEG` 指向 FFmpeg 可执行文件即可同时录制转盘动图。
 - GitHub Pages 从 `main` 根目录发布。[检查工作流](.github/workflows/check.yml)验证构建产物和浏览器行为，仓库权限为只读。
 

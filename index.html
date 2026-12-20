@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Explore the mathematical history of exchange–correlation in DFT, from Thomas–Fermi to neural functionals. Six languages, interactive equations and primary references.">
-<meta name="theme-color" content="#0b343c">
+<meta name="theme-color" content="#d3ebff">
 <meta property="og:title" content="Eₓc Atlas · Exchange–correlation in DFT">
 <meta property="og:description" content="A multilingual mathematical history of the exchange–correlation functional, 1927–2026.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://felixjiashengfu.github.io/exc-functional-history/docs/hero.png">
 <title>交换相关泛函的数学研究史 · Eₓc Atlas</title>
-<link rel="icon" type="image/svg+xml" href="assets/mark.svg?v=36802a36ce01">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=0412d215ebe2">
 <link rel="stylesheet" href="assets/vendor/text.css?v=e02b8088285d">
 <link rel="stylesheet" href="assets/vendor/katex.min.css?v=1a18155222e8">
-<link rel="stylesheet" href="assets/site.css?v=9fdf5740f0ef">
-<link rel="stylesheet" href="assets/reader.css?v=79ce1bb653be">
-<link rel="stylesheet" href="assets/explore.css?v=4d806df2c7d3">
-<link rel="stylesheet" href="assets/lab.css?v=7e38e9f2b70a">
+<link rel="stylesheet" href="assets/site.css?v=90c1e34d21dc">
+<link rel="stylesheet" href="assets/reader.css?v=953503881df8">
+<link rel="stylesheet" href="assets/explore.css?v=efaeadb1431b">
+<link rel="stylesheet" href="assets/lab.css?v=3f3a54b47e90">
 <script>
 try {
   const q = new URLSearchParams(location.search);
@@ -28,12 +28,29 @@ try {
 </head>
 <body data-r="0">
 <a id="skip" href="#main"></a>
-<header class="bar" id="bar">
-  <div class="wrap bar-inner">
-    <a class="brand" href="#setup" data-go="setup"><img width="34" height="34" alt="" src="assets/mark.svg?v=36802a36ce01"><span>E<sub>xc</sub> <b>Atlas</b></span></a>
-    <nav id="views"></nav>
+<div class="sky" aria-hidden="true"></div>
+<div id="reading-line" aria-hidden="true"></div>
+<header id="bar">
+  <button id="menu" class="tool" aria-controls="drawer" aria-expanded="false" aria-haspopup="dialog"></button>
+  <a class="brand" href="#setup" data-go="setup"><img width="60" height="60" alt="" src="assets/mark.png?v=7607ac20954e"><span>E<sub>xc</sub> <b>Atlas</b></span></a>
+  <button id="mobile-search" class="tool"></button>
+</header>
+<header id="dock">
+  <div id="sidebar">
+    <div class="identity">
+      <a class="brand" href="#setup" data-go="setup"><img width="60" height="60" alt="" src="assets/mark.png?v=7607ac20954e"><span>E<sub>xc</sub> <b>Atlas</b></span></a>
+      <button id="dismiss" class="tool"></button>
+    </div>
+    <button id="search" class="tool"></button>
+    <div class="navigation">
+      <nav id="views"></nav>
+      <aside id="rail">
+        <div class="rail-head"><h2 id="route-heading"></h2><span>01—07</span></div>
+        <nav id="tabs" aria-labelledby="route-heading"></nav>
+        <div class="reading-state" id="reading-state"></div>
+      </aside>
+    </div>
     <div class="utilities">
-      <button id="search" class="tool"></button>
       <label class="lang">
         <span id="globe"></span>
         <select id="langs" aria-label="Language">
@@ -44,18 +61,21 @@ try {
       </label>
       <button id="theme" class="tool"></button>
     </div>
-    <div id="reading-line" aria-hidden="true"></div>
   </div>
 </header>
+<dialog id="drawer"></dialog>
 <main id="main" tabindex="-1">
-  <div id="reader" hidden>
+  <div id="reader" class="wrap" hidden>
     <div id="mast" class="mast">
-      <div class="wrap mast-inner">
+      <div class="mast-inner">
         <div class="story">
           <div class="kicker"><span>DFT</span><i></i>1927 — 2026</div>
           <h1 id="title"></h1>
           <p id="lede"></p>
-          <div id="stats"></div>
+          <div class="shortcuts">
+            <button class="primary" id="read-here"></button>
+            <button class="secondary" id="try-lab"></button>
+          </div>
         </div>
         <figure id="density">
           <canvas id="field" width="1060" height="420" aria-hidden="true"></canvas>
@@ -69,12 +89,8 @@ try {
         </figure>
       </div>
     </div>
-    <div class="wrap desk">
-      <aside id="rail">
-        <div class="rail-head"><h2 id="route-heading"></h2><span>01—07</span></div>
-        <nav id="tabs" aria-labelledby="route-heading"></nav>
-        <div class="reading-state" id="reading-state"></div>
-      </aside>
+    <div id="stats"></div>
+    <div class="desk">
       <div class="paper">
         <section id="stage" class="stage">
           <div class="route-line">
@@ -115,17 +131,17 @@ window.addEventListener('load', () => {
 <noscript>请启用 JavaScript 以阅读本站。 Please enable JavaScript to load the atlas.</noscript>
 <script src="assets/vendor/katex.min.js?v=fa140498b8cf"></script>
 <script src="assets/vendor/auto-render.min.js?v=e5372d199bcd"></script>
-<script src="content/shared.js?v=d5637b68a3f9"></script>
-<script src="content/zh.js?v=a5dfecbfce8f"></script>
+<script src="content/shared.js?v=d62e7a4eb007"></script>
+<script src="content/zh.js?v=b7811d3362d9"></script>
 <script src="assets/models.js?v=5b8e31562055"></script>
-<script src="assets/core.js?v=7459be4b5d19"></script>
-<script src="assets/orbital.js?v=eee9c66b6e52"></script>
-<script src="assets/dial.js?v=79f832df7599"></script>
-<script src="assets/reader.js?v=6b9fea87071a"></script>
+<script src="assets/core.js?v=2809c13e233c"></script>
+<script src="assets/orbital.js?v=5186e4cec3cf"></script>
+<script src="assets/dial.js?v=f75402643c3b"></script>
+<script src="assets/reader.js?v=c9f7cdd82178"></script>
 <script src="assets/search.js?v=54d2c23bfca3"></script>
-<script src="assets/explore.js?v=2f2742dfbf82"></script>
+<script src="assets/explore.js?v=40d4e3406ada"></script>
 <script src="assets/practice.js?v=b443bf7f909e"></script>
 <script src="assets/lab.js?v=b000f212f56b"></script>
-<script src="assets/site.js?v=3c33a959d629"></script>
+<script src="assets/site.js?v=4b5a9d73d924"></script>
 </body>
 </html>

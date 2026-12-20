@@ -1,4 +1,5 @@
 <div align="center">
+<img width="118" height="118" src="assets/mark.png" alt="A pencil sketch of two density peaks rising from an open book">
 <h1>E<sub>xc</sub> Atlas</h1>
 <p><strong>A mathematical history of the exchange–correlation functional</strong><br>
 Density functional theory from Thomas–Fermi to machine learning, 1927–2026</p>
@@ -6,9 +7,9 @@ Density functional theory from Thomas–Fermi to machine learning, 1927–2026</
 <p><a href="https://felixjiashengfu.github.io/exc-functional-history/?lang=en"><strong>Open the atlas ↗</strong></a> &nbsp; · &nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp; · &nbsp; <a href="https://github.com/FelixJiashengFu/exc-functional-history/archive/refs/heads/main.zip">Offline ZIP</a></p>
 
 <a href="https://github.com/FelixJiashengFu/exc-functional-history/actions/workflows/check.yml"><img alt="Build and browser tests" src="https://github.com/FelixJiashengFu/exc-functional-history/actions/workflows/check.yml/badge.svg?branch=main"></a>
-<img alt="6 languages" src="https://img.shields.io/badge/languages-6-066b67?style=flat-square">
+<img alt="6 languages" src="https://img.shields.io/badge/languages-6-005ac7?style=flat-square">
 <img alt="56 topics" src="https://img.shields.io/badge/topics-56-35569d?style=flat-square">
-<img alt="42 derivations" src="https://img.shields.io/badge/derivations-42-905517?style=flat-square">
+<img alt="42 derivations" src="https://img.shields.io/badge/derivations-42-006968?style=flat-square">
 <img alt="8 interactive labs" src="https://img.shields.io/badge/labs-8-5e4a94?style=flat-square">
 
 <a href="https://felixjiashengfu.github.io/exc-functional-history/?lang=en#pbe"><img src="docs/hero.png" alt="The PBE chapter on the dial, with neighbouring developments on either side" width="100%"></a>
@@ -48,11 +49,13 @@ $$E_{xc}[\rho] = F[\rho] - T_s[\rho] - E_H[\rho]$$
 | [One-qubit VQE](https://felixjiashengfu.github.io/exc-functional-history/?lang=en&view=lab&lab=vqe#vqe) | Approach the smallest eigenvalue of a two-level Hamiltonian. |
 | [Kernel ridge regression](https://felixjiashengfu.github.io/exc-functional-history/?lang=en&view=lab&lab=krr#ml-krr) | Refit five synthetic samples and inspect an interpolation point. |
 
-The last three are teaching models. The site runs no molecular simulation. The header shows hydrogen orbital density slices scaled individually for shape comparison.
+The last three are teaching models. The site runs no molecular simulation. Select 1s, 2pₓ or 3dₓᵧ in the header to see a slice of the hydrogen probability density at z = 0. Each surface is scaled separately for shape comparison.
 
 ## Read across seven routes
 
 Drag the dial or use <kbd>←</kbd> and <kbd>→</kbd>. Select the route title for its contents. Use <kbd>/</kbd> or <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> to search. The index recognises variants such as `r²SCAN` and `r2scan`. The browser’s back button returns to the previous topic or filtered list.
+
+Choose a route in the sidebar. On mobile, open it with the menu button at the top left. Select **42 Derivations** to see the 41 topics with worked steps. The Hohenberg–Kohn chapter includes two derivations. **Open lab** opens the experiment linked to the current topic, or the exchange experiment when no lab is linked.
 
 <img src="docs/dial.gif" alt="Switching between the definitions, construction and machine learning routes" width="100%">
 
@@ -111,7 +114,7 @@ npm test
 - Edit `src/zh.html` for the canonical display equations. Other languages use `[[1]]`, `[[2]]` and so on within each topic. Inline mathematics is authored per language. `src/ui.*.json` holds labels and exercises.
 - Edit `src/refs.json` for endnotes and `src/bibliography.json` for DOI and arXiv metadata. Each record must link to a topic.
 - Edit `src/index.html` and `assets/` for the interface. `build.py` uses only the Python standard library and writes `index.html` and `content/*.js` with content-based versions. Commit these outputs. Normal builds allow a reported Chinese fallback. Strict builds require all six languages.
-- `npm run check` validates structure, link targets, 6,875 formula occurrences across the six readers, the eight lab expressions and the numeric models. `npm test` also exercises the browser and visits all 56 topics in six languages at two widths.
+- `npm run check` validates structure, link targets, 6,881 formula occurrences across the six readers, the eight lab expressions and the numeric models. `npm test` also exercises the browser and visits all 56 topics in six languages at two widths.
 - `npm run vendor` refreshes the bundled KaTeX, Source Serif 4 and IBM Plex Sans files and licences. Run the build afterwards. `npm run screenshots` captures the interface. Set `FFMPEG` to an FFmpeg executable to also record the dial.
 - GitHub Pages serves the root of `main`. The [check workflow](.github/workflows/check.yml) verifies generated files and browser behaviour. It has read-only repository access.
 
