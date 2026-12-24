@@ -188,6 +188,17 @@
   "volume": "11",
   "pages": "8208-8215"
  },
+ "10.1021/acs.jpclett.5c03648": {
+  "title": "Counterexamples to the Convexity of the Energy for Coulomb Particles",
+  "authors": [
+   "Martínez González, Marco",
+   "Ayers, Paul W."
+  ],
+  "year": "2026",
+  "journal": "The Journal of Physical Chemistry Letters",
+  "volume": "17",
+  "pages": "2524-2529"
+ },
  "10.1021/j100096a001": {
   "title": "Ab Initio Calculation of Vibrational Absorption and Circular Dichroism Spectra Using Density Functional Force Fields",
   "authors": [
@@ -1411,6 +1422,16 @@
   "authors": [
    "Majumdar, Atreyee",
    "Ramakrishnan, Raghunathan"
+  ],
+  "year": "2026"
+ },
+ "arXiv:2612.19320": {
+  "title": "Planar counter-examples to the convexity conjecture of electronic structure theory: A step toward experimental realisation of a surprising phenomenon",
+  "authors": [
+   "Gould, Tim",
+   "Burgess, Andrew C.",
+   "O'Regan, David D.",
+   "Kronik, Leeor"
   ],
   "year": "2026"
  },
