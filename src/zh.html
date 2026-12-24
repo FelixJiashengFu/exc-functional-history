@@ -217,14 +217,14 @@ $$E_{xc}^{SIC}=E_{xc}^{approx}[\rho_\uparrow,\rho_\downarrow]-\sum_{i\sigma}\Big
 <section id="pplb" y="1982" tag="精确条件" who="J. P. Perdew, R. G. Parr, M. Levy, J. L. Balduz">
 <h3>分数电子数与导数不连续性（PPLB）</h3>
 <p>把两个原子拉开到无穷远，每个原子上平均可以有非整数个电子。精确泛函对这种情况必须给出什么？</p>
-<div class="thm"><b>定理</b>　对 $N=M+\omega$（$M$ 为整数，$0\le\omega\le1$），精确基态能量是相邻整数点之间的直线：
+<div class="thm"><b>定理</b>　对 $N=M+\omega$（$M$ 为整数，$0\le\omega\le1$），只要整数点的能量成凸序列，精确基态能量就是相邻整数点之间的直线：
 $$E(M+\omega)=(1-\omega)E(M)+\omega E(M+1).$$
 因此 $\mu=\partial E/\partial N$ 在整数处跳变：左侧等于 $-I$，右侧等于 $-A$。交换相关势随之整体跳一个常数 $\Delta_{xc}$，真实能隙满足
 $$I-A=\varepsilon_{LUMO}-\varepsilon_{HOMO}+\Delta_{xc}.$$</div>
 <details class="deriv" open><summary>推导<span>四步</span></summary>
 <ol class="steps">
 <li><b>分数电子数只能是系综。</b>开放体系的态是不同粒子数纯态的统计混合 $\hat\Gamma=\sum_Kp_K|\Psi_K\rangle\langle\Psi_K|$，要求 $\sum_Kp_KK=M+\omega$，能量为 $\sum_Kp_KE(K)$。</li>
-<li><b>凸性决定最优混合。</b>若整数点上的 $E(K)$ 是凸的，即 $E(K-1)+E(K+1)\ge2E(K)$，那么能量最低的混合只用到相邻的两个整数 $M$ 和 $M+1$，权重为 $1-\omega$ 和 $\omega$，这就给出了分段直线。凸性等价于 $I_K\ge A_K$。对库仑体系它被所有已知实验和计算支持，但至今没有一般性证明。</li>
+<li><b>凸性决定最优混合。</b>若整数点上的 $E(K)$ 是凸的，即 $E(K-1)+E(K+1)\ge2E(K)$，那么能量最低的混合只用到相邻的两个整数 $M$ 和 $M+1$，权重为 $1-\omega$ 和 $\omega$，这就给出了分段直线。凸性等价于 $I_K\ge A_K$。已知的原子和普通分子都满足它，但它并不总成立：2024 年找到了分数核电荷的反例，2026 年又有了整数核电荷的反例。那时精确能量是整数点能量的下凸包。</li>
 <li><b>斜率。</b>在 $M-1<N<M$ 上斜率是 $E(M)-E(M-1)=-I$，在 $M<N<M+1$ 上是 $E(M+1)-E(M)=-A$。由 Kohn–Sham 的欧拉方程还能得到一个精确结论：最高占据轨道能 $\varepsilon_{HOMO}=-I$。</li>
 <li><b>拆出 $\Delta_{xc}$。</b>欧拉方程 $\mu=\delta T_s/\delta\rho+v+v_H+v_{xc}$ 在整数两侧相减。$v$ 和 $v_H$ 连续；无相互作用动能项跳 $\varepsilon_{LUMO}-\varepsilon_{HOMO}$；总跳变是 $I-A$。差额只能由 $v_{xc}$ 承担：
 $$\Delta_{xc}=v_{xc}^+(\mathbf r)-v_{xc}^-(\mathbf r)=(I-A)-(\varepsilon_{LUMO}-\varepsilon_{HOMO}).$$</li>
@@ -880,9 +880,9 @@ $$E_{xc}^{\theta}[\rho]\ \ge\ -F_{\max}\,C_x\int\rho^{4/3}\,d\mathbf r,\qquad C_
 <tr><th>问题</th><th>Skala 的回答</th></tr>
 <tr><td>模型看什么</td><td>积分格点上的 meta-GGA 特征。先经过逐点的局域网络，再通过一层放在原子中心的粗格点交换信息，由此得到非局域特征。信息传递用一个在 5 bohr 之外衰减到零的包络函数截断</td></tr>
 <tr><td>什么是写死的</td><td>增强因子经过一个值域为 $(0,2)$ 的 sigmoid，由此保证 Lieb–Oxford 型下界（<a href="#ml-cons">上一节构造 3</a>）。有限作用范围保证大小一致性</td></tr>
-<tr><td>拿什么训练</td><td>约 15 万个反应能，标签达到 CCSD(T)/CBS 或更高水平。最大的一块是约 8 万个原子化能（MSR-ACC/TAE）。与测试基准重叠的分子已剔除</td></tr>
+<tr><td>拿什么训练</td><td>约 15 万个反应能（Skala-1.0），标签达到 CCSD(T)/CBS 或更高水平。最大的一块是约 8 万个原子化能（MSR-ACC/TAE）。与测试基准重叠的分子已剔除</td></tr>
 <tr><td>怎么训练</td><td>先在固定的 B3LYP 密度上预训练，再在自洽密度上微调，微调时不对自洽迭代回传（依据见<a href="#ml-diff">可微 Kohn–Sham 一节第 1 步</a>）</td></tr>
-<tr><td>规模</td><td>论文版本约 27.6 万个参数。色散用固定的 D3 修正，不是学出来的</td></tr>
+<tr><td>规模</td><td>Skala-1.0 约 27.6 万个参数。色散用固定的 D3 修正，不是学出来的</td></tr>
 </table></div>
 <details class="deriv" open><summary>推导<span>有限作用范围为什么给出大小一致性</span></summary>
 <ol class="steps">
@@ -892,8 +892,8 @@ $$E_{xc}^{\theta}[\rho]\ \ge\ -F_{\max}\,C_x\int\rho^{4/3}\,d\mathbf r,\qquad C_
 $$E_{xc}[\rho_A+\rho_B]=\int_{\Omega_A}e_\theta(\mathbf r;\rho_A)\,d\mathbf r+\int_{\Omega_B}e_\theta(\mathbf r;\rho_B)\,d\mathbf r=E_{xc}[\rho_A]+E_{xc}[\rho_B].$$
 全局的非局域特征（例如对整个分子做池化）会破坏这一步。截断是为这条约束付的代价：超过作用范围的关联，模型原则上看不见。</li>
 </ol></details>
-<p><b>结果。</b>论文报告：在原子化能基准 W4-17 上达到化学精度（约 1 kcal/mol），误差大约是 ωB97M-V 的一半；偶极矩的误差低于 B3LYP；计算量保持在 meta-GGA 的水平。在主族化学综合基准 GMTKN55 上，论文第六版（2026 年 4 月）的摘要给出 2.8 kcal/mol，并称超过了目前最好的杂化泛函。</p>
-<p><b>Skala 1.1。</b>代码仓库在 2026 年 4 月加入对 Skala-1.1 的支持。微软研究院 2026 年 8 月 20 日的博客说，新版本的训练数据是首个公开版本的 2.5 倍，新增了电子亲和能、非共价团簇等类别。模型卡片给出的参数量约 38.5 万，GMTKN55 的 WTMAD-2 为 2.59 kcal/mol。这个数字与上面的 2.8 出处不同，口径未必一致。它已接入 PySCF（含 GPU 版本）、ASE 和 CP2K，博客称 GPU 上的耗时与 r²SCAN 相当。</p>
+<p><b>结果。</b>论文报告：在原子化能基准 W4-17 上达到化学精度（约 1 kcal/mol），误差大约是 ωB97M-V 的一半；偶极矩的误差低于 B3LYP；计算量保持在 meta-GGA 的水平。在主族化学综合基准 GMTKN55 上，这个首版（Skala-1.0）的 WTMAD-2 是 3.89 kcal/mol，接近对比中最好的杂化泛函（ωB97M-V，3.23）。论文第六版（2026 年 4 月）改为报告新版 Skala-1.1：2.80 kcal/mol，比表中每个杂化泛函都小。</p>
+<p><b>Skala 1.1。</b>代码仓库在 2026 年 4 月加入对 Skala-1.1 的支持。微软研究院 2026 年 8 月 20 日的博客说，新版本的训练数据是首个公开版本的 2.5 倍，新增了电子亲和能、非共价团簇等类别。模型卡片给出的参数量约 38.5 万，GMTKN55 的 WTMAD-2 为 2.59 kcal/mol。上面的 2.80 来自论文第六版的表 1，说的也是 Skala-1.1：同一个模型，两处给出的数字不同。它已接入 PySCF（含 GPU 版本）、ASE 和 CP2K，博客称 GPU 上的耗时与 r²SCAN 相当。</p>
 <p><b>它自己承认的边界。</b>色散没有学。多参考和强关联体系不在训练数据里，因为这类体系的高精度标签本身就难以大规模产生。自洽收敛不如传统泛函平滑。重元素和分布外的测试集上，多数情况只做到不差于 GGA。论文还记录了一个值得注意的现象：微调时间过长，模型会学会利用误差抵消，反应能继续变好，自洽密度却开始变差。模型卡片的措辞也很克制：它不是生产级模型，能量差比单个分子的总能量可靠。2026 年下半年起，独立研究组开始系统测试 Skala 在周期性固态与激发态上的外推边界，见<a href="#ml-2026">下一节</a>。</p>
 </section>
 
@@ -960,7 +960,7 @@ $$E_{xc}[\rho_A+\rho_B]=\int_{\Omega_A}e_\theta(\mathbf r;\rho_A)\,d\mathbf r+\i
 <h3>还开着口的数学问题</h3>
 <ul>
 <li><b>Lieb–Oxford 最优常数。</b>目前 $1.4442\le C_{LO}\le1.58$。猜想它等于低密度均匀电子气的值；2026 年已证明任意有限 $N$ 的极小化子（若存在）必为紧支集，但存在性与最优值仍未解决。</li>
-<li><b>$E(N)$ 的凸性。</b><a href="#pplb">PPLB</a> 的直线条件依赖 $E(N-1)+E(N+1)\ge2E(N)$。对库仑体系这是一个著名的未证明猜想，Lieb 在 1983 年的论文里就把它列为开放问题。</li>
+<li><b>$E(N)$ 在哪些体系里是凸的？</b><a href="#pplb">PPLB</a> 的直线条件依赖 $E(N-1)+E(N+1)\ge2E(N)$。“所有库仑体系都满足它”曾是一个著名的猜想，Lieb 在 1983 年的论文里就把它列为开放问题。现在知道它不总成立：Di Marino、Lewin 和 Nenna 在 2024 年给出分数核电荷的反例，Martínez González 和 Ayers 在 2026 年给出整数核电荷的反例。已知的原子和普通分子都满足它；哪些体系一定满足，还没有答案。</li>
 <li><b>$v$ 可表示性。</b>哪些密度是某个势的基态密度？只知道系综 $v$ 可表示的密度在 $\mathcal I_N$ 中稠密，没有显式刻画。</li>
 <li><b>可微性。</b>$F_L$ 处处不可微。Kohn–Sham 方程里的 $v_{xc}=\delta E_{xc}/\delta\rho$ 需要在正则化的意义下理解，完整的严格理论仍在发展。</li>
 <li><b>三维多电子的最优传输。</b>$N\ge3$ 时 Monge 解的存在性、SCE 泛函的高效数值算法。</li>
