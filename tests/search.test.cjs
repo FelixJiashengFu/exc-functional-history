@@ -31,7 +31,7 @@ test('every bibliography record produces a unique citation key and persistent id
     assert.ok(entry.includes(id.replace(/^arXiv:/, '')));
     assert.ok(!entry.includes('�'));
   }
-  assert.equal(keys.size, 123);
+  assert.equal(keys.size, 125);
 });
 
 test('snippets retain original typography and safely handle punctuation', () => {

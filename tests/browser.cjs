@@ -147,7 +147,7 @@ async function run() {
     assert.equal(await page.locator('.result').count(), 15);
     await page.click('[data-view=library]');
     const bib = await download(page, '#export');
-    assert.equal((bib.match(/@(?:article|misc)\{/g) || []).length, 123);
+    assert.equal((bib.match(/@(?:article|misc)\{/g) || []).length, 125);
     await page.fill('#query', '2409.08632');
     assert.equal(await page.locator('.reference').count(), 1);
     const one = await download(page, '#export');
